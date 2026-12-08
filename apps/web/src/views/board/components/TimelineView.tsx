@@ -13,7 +13,7 @@ import {
   startOfWeek,
   subWeeks,
 } from "date-fns";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   HiChevronLeft,
   HiChevronRight,
@@ -68,6 +68,8 @@ const TimelineView = ({
 }: TimelineViewProps) => {
   const { dateLocale } = useLocalisation();
   const [anchorDate, setAnchorDate] = useState(() => new Date());
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const didInitialScroll = useRef(false);
 
   const cardHref = (cardPublicId: string) =>
     isTemplate
@@ -91,6 +93,30 @@ const TimelineView = ({
 
   const dayKeys = useMemo(() => days.map((day) => format(day, "yyyy-MM-dd")), [days]);
   const dayKeySet = useMemo(() => new Set(dayKeys), [dayKeys]);
+
+  const scrollToToday = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el || dayKeys.length === 0) return;
+    const idx = dayKeys.indexOf(format(new Date(), "yyyy-MM-dd"));
+    if (idx === -1) return;
+    const target =
+      192 + idx * DAY_COLUMN_WIDTH - el.clientWidth / 2 + DAY_COLUMN_WIDTH / 2;
+    el.scrollTo({ left: Math.max(0, target) });
+  }, [dayKeys]);
+
+  // The grid is weeks wide; land on today on first open, not the far left.
+  useEffect(() => {
+    if (didInitialScroll.current) return;
+    didInitialScroll.current = true;
+    const frame = requestAnimationFrame(() => scrollToToday());
+    return () => cancelAnimationFrame(frame);
+  }, [scrollToToday]);
+
+  const goToToday = useCallback(() => {
+    setAnchorDate(new Date());
+    // Days recompute after the state update; scroll once rendered.
+    setTimeout(() => scrollToToday(), 50);
+  }, [scrollToToday]);
 
   const scheduledByList = useMemo(() => {
     const today = startOfToday();
@@ -143,7 +169,7 @@ const TimelineView = ({
           <span className={dividerClasses} />
           <button
             type="button"
-            onClick={() => setAnchorDate(new Date())}
+            onClick={goToToday}
             className="px-3 py-1.5 text-xs font-semibold text-light-1000 hover:bg-light-200 dark:text-dark-1000 dark:hover:bg-dark-200"
           >
             {t`Today`}
@@ -160,7 +186,7 @@ const TimelineView = ({
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-x-auto">
+      <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col overflow-x-auto">
         <div style={{ minWidth: 192 + days.length * DAY_COLUMN_WIDTH }}>
           {/* Time axis */}
           <div className="grid" style={{ gridTemplateColumns: `12rem repeat(${days.length}, minmax(0, 1fr))` }}>

@@ -23,6 +23,7 @@ export default function CardPreview({ card, cardPrefix }: CardPreviewProps) {
       dueDate={card.dueDate ?? null}
       coverColor={card.coverColor ?? null}
       coverImageUrl={card.coverImageUrl ?? null}
+      cardPublicId={card.publicId}
     />
   );
 }

@@ -10,62 +10,6 @@ export const getBoardBackgroundKey = (boardPublicId: string) =>
   `kan:board-background:${boardPublicId}`;
 
 export const APP_BACKGROUND_KEY = "kan:app-background";
-export const WALLPAPER_SCOPES_KEY = "kan:wallpaper-scopes";
-
-export type WallpaperScope = "boards" | "other";
-export const WALLPAPER_SCOPE_OPTIONS: { id: WallpaperScope; label: string }[] = [
-  { id: "boards", label: "Boards without their own wallpaper" },
-  { id: "other", label: "Other screens" },
-];
-export const DEFAULT_WALLPAPER_SCOPES: WallpaperScope[] = ["other"];
-
-function readScopes(): WallpaperScope[] {
-  try {
-    const raw = window.localStorage.getItem(WALLPAPER_SCOPES_KEY);
-    if (!raw) return DEFAULT_WALLPAPER_SCOPES;
-    const parsed = JSON.parse(raw) as string[];
-    const valid = parsed.filter(
-      (v): v is WallpaperScope => v === "boards" || v === "other",
-    );
-    return valid.length > 0 ? valid : DEFAULT_WALLPAPER_SCOPES;
-  } catch {
-    return DEFAULT_WALLPAPER_SCOPES;
-  }
-}
-
-export function useWallpaperScopes() {
-  const [scopes, setScopes] = useState<WallpaperScope[]>(DEFAULT_WALLPAPER_SCOPES);
-
-  useEffect(() => {
-    setScopes(readScopes());
-    const refresh = () => setScopes(readScopes());
-    window.addEventListener("kan:wallpaper", refresh);
-    return () => window.removeEventListener("kan:wallpaper", refresh);
-  }, []);
-
-  const toggleScope = useCallback((scope: WallpaperScope) => {
-    setScopes((current) => {
-      const next = current.includes(scope)
-        ? current.filter((s) => s !== scope)
-        : [...current, scope];
-      const finalScopes =
-        next.length > 0 ? next : DEFAULT_WALLPAPER_SCOPES;
-      try {
-        window.localStorage.setItem(
-          WALLPAPER_SCOPES_KEY,
-          JSON.stringify(finalScopes),
-        );
-      } catch {
-        // Private mode — keep in-memory only.
-      }
-      window.dispatchEvent(new CustomEvent("kan:wallpaper"));
-      return finalScopes;
-    });
-  }, []);
-
-  return { scopes, toggleScope };
-}
-
 function useStoredBackground(storageKey: string | null) {
   const [background, setBackgroundState] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);

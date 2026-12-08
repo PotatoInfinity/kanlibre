@@ -110,7 +110,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        355
+        356
       ]
     ],
     "translation": "{0} | {1}"
@@ -174,7 +174,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        78
       ]
     ],
     "translation": "{0} er føjet til dine favoritter."
@@ -190,7 +190,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        78
+        79
       ]
     ],
     "translation": "{0} er fjernet fra dine favoritter."
@@ -222,7 +222,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        895
+        1026
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -496,6 +496,30 @@
     ],
     "translation": "Kundeansvarlig"
   },
+  "EE0AWC": {
+    "message": "Action type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        662
+      ]
+    ],
+    "translation": ""
+  },
+  "w4Xxhc": {
+    "message": "action(s)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        500
+      ]
+    ],
+    "translation": ""
+  },
   "7L01XJ": {
     "message": "Actions",
     "placeholders": {},
@@ -535,7 +559,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        546
+        552
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -579,6 +603,30 @@
       ]
     ],
     "translation": "Tilføj et kort"
+  },
+  "3jrIJ3": {
+    "message": "Add a name and one action before saving.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        237
+      ]
+    ],
+    "translation": ""
+  },
+  "lMKAwl": {
+    "message": "Add action",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        711
+      ]
+    ],
+    "translation": ""
   },
   "qtE5nt": {
     "message": "Add an item...",
@@ -708,11 +756,31 @@
     ],
     "translation": "Tilføj detaljer..."
   },
+  "Va3xJe": {
+    "message": "Add field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        497
+      ],
+      [
+        "src/views/card/components/CustomFields.tsx",
+        521
+      ]
+    ],
+    "translation": ""
+  },
   "lyqwgn": {
     "message": "Add label",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        76
+      ],
       [
         "src/views/card/components/LabelSelector.tsx",
         128
@@ -748,6 +816,18 @@
     ],
     "translation": "Tilføj medlem"
   },
+  "Dl5lVI": {
+    "message": "Add option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        212
+      ]
+    ],
+    "translation": ""
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -755,7 +835,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        224
+        232
       ]
     ],
     "translation": "Føj til favoritter"
@@ -934,7 +1014,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        75
       ]
     ],
     "translation": "Føjet til favoritter"
@@ -1246,6 +1326,54 @@
     ],
     "translation": "Årligt"
   },
+  "VAmJyA": {
+    "message": "Any label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        595
+      ]
+    ],
+    "translation": ""
+  },
+  "koXAED": {
+    "message": "Any member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        610
+      ]
+    ],
+    "translation": ""
+  },
+  "OiAeYk": {
+    "message": "Any source list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        625
+      ]
+    ],
+    "translation": ""
+  },
+  "eVFpDr": {
+    "message": "Any target list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        640
+      ]
+    ],
+    "translation": ""
+  },
   "3bqt9U": {
     "message": "Anyone with this link can join your workspace",
     "placeholders": {},
@@ -1365,7 +1493,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        356
+        300
       ]
     ],
     "translation": ""
@@ -1389,7 +1517,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        204
+        212
       ]
     ],
     "translation": "Arkivér tavle"
@@ -1399,6 +1527,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        80
+      ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         436
@@ -1437,7 +1569,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        161
+        162
       ]
     ],
     "translation": ""
@@ -1646,6 +1778,18 @@
     ],
     "translation": ""
   },
+  "LCG7DJ": {
+    "message": "Assign member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        78
+      ]
+    ],
+    "translation": ""
+  },
   "lXGdbb": {
     "message": "Assigned",
     "placeholders": {},
@@ -1673,6 +1817,30 @@
       ]
     ],
     "translation": "tildelte <0>{0}</0> til kortet"
+  },
+  "iU3XRS": {
+    "message": "Assigned to me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        190
+      ]
+    ],
+    "translation": ""
+  },
+  "ojKCLU": {
+    "message": "Assignee",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        227
+      ]
+    ],
+    "translation": ""
   },
   "JUce1S": {
     "message": "Assignees",
@@ -1750,6 +1918,22 @@
     ],
     "translation": ""
   },
+  "FFv0Vh": {
+    "message": "Automation",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        442
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        184
+      ]
+    ],
+    "translation": ""
+  },
   "1rWxEw": {
     "message": "Awaiting Customer",
     "placeholders": {},
@@ -1774,6 +1958,18 @@
     ],
     "translation": "Tilbage"
   },
+  "eDk7C-": {
+    "message": "Backdrop across the app. Boards with their own wallpaper keep it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        48
+      ]
+    ],
+    "translation": ""
+  },
   "6JA6R_": {
     "message": "Backdrop for screens outside boards. Tick boards to also use it where a board has no wallpaper of its own.",
     "placeholders": {},
@@ -1784,7 +1980,8 @@
         51
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "GtJbUa": {
     "message": "Background",
@@ -1793,7 +1990,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        429
+        373
       ]
     ],
     "translation": ""
@@ -1805,7 +2002,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        304
+        248
       ]
     ],
     "translation": ""
@@ -1817,7 +2014,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        253
+        197
       ]
     ],
     "translation": ""
@@ -1829,15 +2026,15 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        253
+        197
       ],
       [
         "src/views/board/components/BoardBackground.tsx",
-        261
+        205
       ],
       [
         "src/views/board/components/BoardBackground.tsx",
-        293
+        237
       ]
     ],
     "translation": ""
@@ -2029,7 +2226,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        862
+        998
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2037,7 +2234,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        355
+        356
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2053,7 +2250,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        64
       ]
     ],
     "translation": "Tavle arkiveret"
@@ -2065,7 +2262,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        797
+        933
       ]
     ],
     "translation": ""
@@ -2077,15 +2274,15 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        255
+        199
       ],
       [
         "src/views/board/components/BoardBackground.tsx",
-        262
+        206
       ],
       [
         "src/views/board/components/BoardBackground.tsx",
-        294
+        238
       ]
     ],
     "translation": ""
@@ -2097,7 +2294,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        305
+        249
       ]
     ],
     "translation": ""
@@ -2133,7 +2330,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        150
+        151
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2177,7 +2374,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        885
+        1016
       ]
     ],
     "translation": ""
@@ -2225,7 +2422,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        253
+        261
       ]
     ],
     "translation": ""
@@ -2249,7 +2446,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        64
+        65
       ]
     ],
     "translation": "Tavle fjernet fra arkivet"
@@ -2285,7 +2482,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        123
+        124
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2358,10 +2555,6 @@
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         157
-      ],
-      [
-        "src/views/settings/AccountSettings.tsx",
-        67
       ]
     ],
     "translation": "Tavler"
@@ -2852,6 +3045,10 @@
         169
       ],
       [
+        "src/views/board/components/AutomationModal.tsx",
+        731
+      ],
+      [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         44
       ],
@@ -2929,7 +3126,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        355
+        356
       ]
     ],
     "translation": "Kort"
@@ -2997,7 +3194,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        983
+        1126
       ]
     ],
     "translation": ""
@@ -3009,11 +3206,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        418
+        419
       ],
       [
         "src/views/card/index.tsx",
-        480
+        481
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -3113,7 +3310,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        193
+        201
       ]
     ],
     "translation": ""
@@ -3125,11 +3322,11 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        418
+        362
       ],
       [
         "src/views/board/components/BoardBackground.tsx",
-        419
+        363
       ]
     ],
     "translation": ""
@@ -3141,11 +3338,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        107
+        86
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        119
+        98
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3165,7 +3362,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        99
+        78
       ]
     ],
     "translation": "Skift appens skriftstørrelse."
@@ -3177,7 +3374,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        71
       ]
     ],
     "translation": "Skift dine sprogindstillinger."
@@ -3214,6 +3411,18 @@
     ],
     "translation": ""
   },
+  "lE7VXn": {
+    "message": "Check that every action has a target selected.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        273
+      ]
+    ],
+    "translation": ""
+  },
   "5IXWmO": {
     "message": "Check your inbox",
     "placeholders": {},
@@ -3233,6 +3442,18 @@
       ]
     ],
     "translation": "Tjek din indbakke"
+  },
+  "G1XxbZ": {
+    "message": "Checkbox",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        517
+      ]
+    ],
+    "translation": ""
   },
   "GnRmu4": {
     "message": "Checklist name",
@@ -3352,6 +3573,10 @@
         224
       ],
       [
+        "src/views/board/index.tsx",
+        1220
+      ],
+      [
         "src/views/boards/components/BoardsList.tsx",
         114
       ]
@@ -3385,11 +3610,15 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        295
+        292
       ],
       [
         "src/components/WhatsNew.tsx",
         116
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        446
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3401,7 +3630,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        409
+        410
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3521,6 +3750,18 @@
       ]
     ],
     "translation": "Fuldført"
+  },
+  "Bij4lQ": {
+    "message": "Complete checklists",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        81
+      ]
+    ],
+    "translation": ""
   },
   "Lt-ZP3": {
     "message": "completed a checklist item",
@@ -3829,7 +4070,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        134
+        135
       ]
     ],
     "translation": "Kopiér link til tavle"
@@ -3869,7 +4110,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        141
+        142
       ]
     ],
     "translation": ""
@@ -4101,14 +4342,26 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        165
+        170
       ],
       [
         "src/views/board/index.tsx",
-        1061
+        1204
       ]
     ],
     "translation": "Opret ny liste"
+  },
+  "8ixQpY": {
+    "message": "Create rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        734
+      ]
+    ],
+    "translation": ""
   },
   "A5hiCy": {
     "message": "Create template",
@@ -4213,7 +4466,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        317
+        261
       ]
     ],
     "translation": ""
@@ -4249,7 +4502,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        361
+        305
       ]
     ],
     "translation": ""
@@ -4265,6 +4518,18 @@
       ]
     ],
     "translation": "Brugerdefinerede tavleskabeloner"
+  },
+  "oPwQt4": {
+    "message": "Custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        348
+      ]
+    ],
+    "translation": ""
   },
   "2M84k3": {
     "message": "Custom permissions",
@@ -4354,6 +4619,22 @@
       [
         "src/views/card/components/ChecklistItemRow.tsx",
         345
+      ],
+      [
+        "src/views/card/components/CustomFields.tsx",
+        515
+      ]
+    ],
+    "translation": ""
+  },
+  "jdsYXw": {
+    "message": "days from now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        427
       ]
     ],
     "translation": ""
@@ -4437,11 +4718,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        126
+        105
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        134
+        113
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4457,7 +4738,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        235
+        243
       ]
     ],
     "translation": "Slet tavle"
@@ -4506,6 +4787,18 @@
     ],
     "translation": "Slet kommentar"
   },
+  "x2p4_4": {
+    "message": "Delete field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        585
+      ]
+    ],
+    "translation": ""
+  },
   "lYT7pQ": {
     "message": "Delete list",
     "placeholders": {},
@@ -4518,6 +4811,18 @@
     ],
     "translation": "Slet liste"
   },
+  "39Aq_E": {
+    "message": "Delete rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        514
+      ]
+    ],
+    "translation": ""
+  },
   "DFjdv0": {
     "message": "Delete template",
     "placeholders": {},
@@ -4525,7 +4830,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        235
+        243
       ]
     ],
     "translation": "Slet skabelon"
@@ -4709,7 +5014,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        79
+        58
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4862,6 +5167,10 @@
       [
         "src/views/boards/components/TemplateBoards.tsx",
         68
+      ],
+      [
+        "src/views/card/components/CustomFields.tsx",
+        356
       ]
     ],
     "translation": "Færdig"
@@ -4914,6 +5223,18 @@
     ],
     "translation": ""
   },
+  "iKQcPM": {
+    "message": "Dropdown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        516
+      ]
+    ],
+    "translation": ""
+  },
   "XicmhT": {
     "message": "Due date",
     "placeholders": {},
@@ -4925,7 +5246,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        190
+        263
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -4933,7 +5254,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        148
+        149
       ]
     ],
     "translation": "Forfaldsdato"
@@ -4945,7 +5266,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        168
       ]
     ],
     "translation": "Forfalder næste måned"
@@ -4957,7 +5278,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        136
+        163
       ]
     ],
     "translation": "Forfalder i næste uge"
@@ -4969,7 +5290,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        126
+        153
       ]
     ],
     "translation": "Forfalder i dag"
@@ -4981,7 +5302,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        131
+        158
       ]
     ],
     "translation": "Forfalder i morgen"
@@ -5002,6 +5323,18 @@
     ],
     "translation": "Duplikér kort"
   },
+  "dBHekM": {
+    "message": "e.g. Move done cards to review",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        554
+      ]
+    ],
+    "translation": ""
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -5010,6 +5343,10 @@
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
         42
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        510
       ],
       [
         "src/views/settings/components/WebhookList.tsx",
@@ -5041,7 +5378,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        188
+        196
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -5165,7 +5502,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        82
+        61
       ]
     ],
     "translation": "E-mail"
@@ -5209,6 +5546,26 @@
       ]
     ],
     "translation": "E-mailsynlighed"
+  },
+  "N2S1rs": {
+    "message": "Empty",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        380
+      ],
+      [
+        "src/views/card/components/CustomFields.tsx",
+        394
+      ],
+      [
+        "src/views/card/components/CustomFields.tsx",
+        448
+      ]
+    ],
+    "translation": ""
   },
   "SUXBxp": {
     "message": "Engineering",
@@ -5878,6 +6235,18 @@
     ],
     "translation": "Feedback sendt"
   },
+  "nrXDdR": {
+    "message": "Field name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        504
+      ]
+    ],
+    "translation": ""
+  },
   "F6m23G": {
     "message": "File uploads",
     "placeholders": {},
@@ -5897,7 +6266,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        237
+        310
       ]
     ],
     "translation": "Filter"
@@ -5945,7 +6314,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        98
+        77
       ]
     ],
     "translation": "Skriftstørrelse"
@@ -6162,7 +6531,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1043
+        1186
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -6618,7 +6987,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        269
+        213
       ]
     ],
     "translation": ""
@@ -6850,7 +7219,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        283
+        227
       ]
     ],
     "translation": ""
@@ -7135,7 +7504,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        183
+        191
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7143,7 +7512,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        172
+        245
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -7163,7 +7532,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        128
+        129
       ]
     ],
     "translation": "Etiketter"
@@ -7199,7 +7568,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        91
+        70
       ]
     ],
     "translation": "Sprog"
@@ -7311,7 +7680,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        107
+        108
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7347,7 +7716,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        119
+        120
       ]
     ],
     "translation": "Liste"
@@ -7391,7 +7760,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        181
+        254
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
@@ -7435,6 +7804,18 @@
       ]
     ],
     "translation": "Indlæser rettigheder..."
+  },
+  "H0vi2Z": {
+    "message": "Loading rules…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        456
+      ]
+    ],
+    "translation": ""
   },
   "Z3FXyt": {
     "message": "Loading...",
@@ -7528,10 +7909,22 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        172
+        173
       ]
     ],
     "translation": "Gør til skabelon"
+  },
+  "y-6pGj": {
+    "message": "Manage fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        356
+      ]
+    ],
+    "translation": ""
   },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
@@ -7704,7 +8097,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        163
+        236
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -7716,7 +8109,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        138
+        139
       ],
       [
         "src/views/members/index.tsx",
@@ -7833,6 +8226,18 @@
     ],
     "translation": ""
   },
+  "J4-OTA": {
+    "message": "Move to list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        75
+      ]
+    ],
+    "translation": ""
+  },
   "S3wq2O": {
     "message": "Move to workspace",
     "placeholders": {},
@@ -7840,7 +8245,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        215
+        223
       ]
     ],
     "translation": "Flyt til arbejdsområde"
@@ -7908,6 +8313,10 @@
       [
         "src/components/LabelForm.tsx",
         152
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        544
       ],
       [
         "src/views/board/components/NewTemplateForm.tsx",
@@ -8079,10 +8488,22 @@
       ],
       [
         "src/views/board/index.tsx",
-        951
+        1094
       ]
     ],
     "translation": "Ny liste"
+  },
+  "CwwBeU": {
+    "message": "New option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        194
+      ]
+    ],
+    "translation": ""
   },
   "-MdEsf": {
     "message": "New password is required",
@@ -8107,6 +8528,18 @@
       ]
     ],
     "translation": "Den nye adgangskode skal være forskellig fra den nuværende"
+  },
+  "yBF5J5": {
+    "message": "New rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        534
+      ]
+    ],
+    "translation": ""
   },
   "G1Gw0v": {
     "message": "New template",
@@ -8316,6 +8749,18 @@
     ],
     "translation": ""
   },
+  "CsnnRR": {
+    "message": "No cards match your filters",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        1213
+      ]
+    ],
+    "translation": ""
+  },
   "TSFysD": {
     "message": "No cover",
     "placeholders": {},
@@ -8335,7 +8780,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        173
       ]
     ],
     "translation": "Ingen datoer"
@@ -8387,7 +8832,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1039
+        1182
       ]
     ],
     "translation": "Ingen lister"
@@ -8399,7 +8844,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1044
+        1187
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -8412,6 +8857,18 @@
       [
         "src/views/board/archived/index.tsx",
         217
+      ]
+    ],
+    "translation": ""
+  },
+  "UwvrGq": {
+    "message": "No members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        209
       ]
     ],
     "translation": ""
@@ -8456,6 +8913,18 @@
     ],
     "translation": "Der er endnu ikke fundet nogen roller for dette arbejdsområde."
   },
+  "rT-pvT": {
+    "message": "No rules yet. Rules run automatically when cards change.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        464
+      ]
+    ],
+    "translation": ""
+  },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
     "placeholders": {},
@@ -8475,7 +8944,19 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        238
+        182
+      ]
+    ],
+    "translation": ""
+  },
+  "HptUxX": {
+    "message": "Number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        514
       ]
     ],
     "translation": ""
@@ -8547,7 +9028,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        127
+        106
       ]
     ],
     "translation": "Når du sletter din konto, kan du ikke gå tilbage. Denne handling kan ikke fortrydes."
@@ -8572,6 +9053,66 @@
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
         360
+      ]
+    ],
+    "translation": ""
+  },
+  "31Z0Xu": {
+    "message": "Only cards assigned to",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        603
+      ]
+    ],
+    "translation": ""
+  },
+  "Lz_9d7": {
+    "message": "Only cards moved from",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        618
+      ]
+    ],
+    "translation": ""
+  },
+  "d_aXZL": {
+    "message": "Only cards moved to",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        633
+      ]
+    ],
+    "translation": ""
+  },
+  "106Buz": {
+    "message": "Only cards with label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        588
+      ]
+    ],
+    "translation": ""
+  },
+  "TCTXHW": {
+    "message": "Only if (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        585
       ]
     ],
     "translation": ""
@@ -8672,6 +9213,18 @@
     ],
     "translation": ""
   },
+  "7KcJ0c": {
+    "message": "Option colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        188
+      ]
+    ],
+    "translation": ""
+  },
   "BzEFor": {
     "message": "or",
     "placeholders": {},
@@ -8718,7 +9271,8 @@
         68
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "ddrz1m": {
     "message": "Overdue",
@@ -8727,7 +9281,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        121
+        148
       ]
     ],
     "translation": "Overskredet"
@@ -8775,7 +9329,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        285
+        282
       ]
     ],
     "translation": "Adgangskode allerede indstillet"
@@ -8867,7 +9421,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        284
+        228
       ]
     ],
     "translation": ""
@@ -8879,7 +9433,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        347
+        291
       ]
     ],
     "translation": ""
@@ -8899,7 +9453,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        90
+        115
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -9127,7 +9681,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        239
+        183
       ]
     ],
     "translation": ""
@@ -9251,7 +9805,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        86
+        87
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9275,11 +9829,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        314
+        430
       ],
       [
         "src/views/board/index.tsx",
-        379
+        495
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9338,6 +9892,10 @@
         84
       ],
       [
+        "src/views/card/components/CustomFields.tsx",
+        263
+      ],
+      [
         "src/views/card/components/DeleteCardConfirmation.tsx",
         57
       ],
@@ -9379,11 +9937,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        239
+        240
       ],
       [
         "src/views/card/index.tsx",
-        253
+        254
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9458,6 +10016,22 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/AutomationModal.tsx",
+        176
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        198
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        291
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        309
+      ],
+      [
         "src/views/members/components/InviteMemberForm.tsx",
         140
       ],
@@ -9475,7 +10049,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        112
+        113
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -9643,7 +10217,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        335
+        279
       ]
     ],
     "translation": ""
@@ -9667,7 +10241,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        45
+        42
       ]
     ],
     "translation": "Profilbillede"
@@ -9691,7 +10265,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        129
+        130
       ]
     ],
     "translation": ""
@@ -9816,6 +10390,18 @@
     ],
     "translation": "Fjern"
   },
+  "SZhGCZ": {
+    "message": "Remove action",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        684
+      ]
+    ],
+    "translation": ""
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -9859,10 +10445,22 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        224
+        232
       ]
     ],
     "translation": "Fjern fra favoritter"
+  },
+  "_7FPnu": {
+    "message": "Remove label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        77
+      ]
+    ],
+    "translation": ""
   },
   "99VIgC": {
     "message": "Remove member",
@@ -9875,6 +10473,18 @@
       ]
     ],
     "translation": "Fjern medlem"
+  },
+  "00Lxnh": {
+    "message": "Remove option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        170
+      ]
+    ],
+    "translation": ""
   },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
@@ -9954,7 +10564,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        75
+        76
       ]
     ],
     "translation": "Fjernet fra favoritter"
@@ -10107,7 +10717,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        369
+        313
       ]
     ],
     "translation": ""
@@ -10228,6 +10838,54 @@
     ],
     "translation": "Rolle opdateret"
   },
+  "8pzuIg": {
+    "message": "Rule deleted",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        301
+      ]
+    ],
+    "translation": ""
+  },
+  "LtZMdW": {
+    "message": "Rule needs a name and at least one action",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        236
+      ]
+    ],
+    "translation": ""
+  },
+  "0gAaYO": {
+    "message": "Rule saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        262
+      ]
+    ],
+    "translation": ""
+  },
+  "vT1FMu": {
+    "message": "Rules are limited to 10 actions.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        715
+      ]
+    ],
+    "translation": ""
+  },
   "YEOVrT": {
     "message": "SAML SSO",
     "placeholders": {},
@@ -10289,6 +10947,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        734
+      ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
         372
@@ -10367,6 +11029,30 @@
       ]
     ],
     "translation": "Søg i tavler og kort..."
+  },
+  "JTYvAw": {
+    "message": "Search cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        1057
+      ]
+    ],
+    "translation": ""
+  },
+  "NE0czk": {
+    "message": "Search cards...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        1056
+      ]
+    ],
+    "translation": ""
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -10524,6 +11210,42 @@
     ],
     "translation": "Vælg mindst én hændelse"
   },
+  "1o-7uE": {
+    "message": "Select label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        382
+      ]
+    ],
+    "translation": ""
+  },
+  "d-Axn_": {
+    "message": "Select list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        361
+      ]
+    ],
+    "translation": ""
+  },
+  "oBTjaY": {
+    "message": "Select member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        402
+      ]
+    ],
+    "translation": ""
+  },
   "rYUZIe": {
     "message": "Select source",
     "placeholders": {},
@@ -10655,7 +11377,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        111
+        90
       ]
     ],
     "translation": "Indstil en adgangskode for at aktivere login med adgangskode."
@@ -10665,6 +11387,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        79
+      ],
       [
         "src/views/board/components/CardDueDateModal.tsx",
         20
@@ -10687,11 +11413,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        107
+        86
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        119
+        98
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -10751,7 +11477,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        41
+        38
       ]
     ],
     "translation": "Indstillinger | Konto"
@@ -11188,7 +11914,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        256
+        200
       ]
     ],
     "translation": ""
@@ -11204,7 +11930,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        375
+        319
       ]
     ],
     "translation": ""
@@ -11216,11 +11942,11 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        376
+        320
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        75
+        54
       ]
     ],
     "translation": ""
@@ -11392,11 +12118,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        862
+        998
       ],
       [
         "src/views/board/index.tsx",
-        904
+        1035
       ]
     ],
     "translation": "Skabelon"
@@ -11456,7 +12182,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        123
       ]
     ],
     "translation": ""
@@ -11569,6 +12295,18 @@
     ],
     "translation": "Udtalelser"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        513
+      ]
+    ],
+    "translation": ""
+  },
   "nhMhRr": {
     "message": "Thank you for your feedback!",
     "placeholders": {},
@@ -11588,7 +12326,19 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        270
+        214
+      ]
+    ],
+    "translation": ""
+  },
+  "4XONaH": {
+    "message": "The automation rule was removed.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        302
       ]
     ],
     "translation": ""
@@ -11600,7 +12350,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        67
       ]
     ],
     "translation": "Tavlen er blevet arkiveret."
@@ -11628,7 +12378,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        67
+        68
       ]
     ],
     "translation": "Tavlen er fjernet fra arkivet."
@@ -11660,7 +12410,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        984
+        1127
       ]
     ],
     "translation": ""
@@ -11783,6 +12533,18 @@
     ],
     "translation": "Tema"
   },
+  "2cfDce": {
+    "message": "Then do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        651
+      ]
+    ],
+    "translation": ""
+  },
   "Yf9FAx": {
     "message": "They won't be able to access this workspace.",
     "placeholders": {},
@@ -11878,7 +12640,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        424
+        425
       ]
     ],
     "translation": ""
@@ -12151,6 +12913,18 @@
     ],
     "translation": "Vis/skjul menu"
   },
+  "7WbqaQ": {
+    "message": "Toggle rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        476
+      ]
+    ],
+    "translation": ""
+  },
   "L5WQLg": {
     "message": "Token is required",
     "placeholders": {},
@@ -12267,6 +13041,18 @@
     ],
     "translation": ""
   },
+  "M1j67a": {
+    "message": "Try a different search or clear the filters",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        1216
+      ]
+    ],
+    "translation": ""
+  },
   "cga9uy": {
     "message": "Try Kan free",
     "placeholders": {},
@@ -12350,7 +13136,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        252
+        253
       ]
     ],
     "translation": "Kunne ikke tilføje etiket"
@@ -12363,6 +13149,18 @@
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
         38
+      ]
+    ],
+    "translation": ""
+  },
+  "887Wwx": {
+    "message": "Unable to clear custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        288
       ]
     ],
     "translation": ""
@@ -12402,7 +13200,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        112
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -12450,6 +13248,18 @@
       ]
     ],
     "translation": "Kunne ikke oprette tjekliste"
+  },
+  "tMIe7G": {
+    "message": "Unable to create custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        302
+      ]
+    ],
+    "translation": ""
   },
   "TztLaN": {
     "message": "Unable to create list",
@@ -12563,6 +13373,30 @@
     ],
     "translation": "Kunne ikke slette kommentar"
   },
+  "U0uwr_": {
+    "message": "Unable to delete custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        329
+      ]
+    ],
+    "translation": ""
+  },
+  "jxQs-V": {
+    "message": "Unable to delete rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        308
+      ]
+    ],
+    "translation": ""
+  },
   "23nvb2": {
     "message": "Unable to delete webhook",
     "placeholders": {},
@@ -12607,6 +13441,22 @@
       [
         "src/views/board/archived/index.tsx",
         211
+      ]
+    ],
+    "translation": ""
+  },
+  "BPbvj8": {
+    "message": "Unable to load rules",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        175
+      ],
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        197
       ]
     ],
     "translation": ""
@@ -12663,6 +13513,30 @@
     ],
     "translation": "Kunne ikke nulstille rettigheder"
   },
+  "tZgo8T": {
+    "message": "Unable to save custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        279
+      ]
+    ],
+    "translation": ""
+  },
+  "15r7CD": {
+    "message": "Unable to save rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        272
+      ]
+    ],
+    "translation": ""
+  },
   "A8jqN7": {
     "message": "Unable to send feedback",
     "placeholders": {},
@@ -12710,7 +13584,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        86
       ]
     ],
     "translation": "Kunne ikke opdatere tavle"
@@ -12750,7 +13624,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        378
+        494
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -12758,7 +13632,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        239
       ]
     ],
     "translation": "Kunne ikke opdatere kort"
@@ -12811,6 +13685,18 @@
     ],
     "translation": ""
   },
+  "d76KIX": {
+    "message": "Unable to update custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CustomFields.tsx",
+        322
+      ]
+    ],
+    "translation": ""
+  },
   "C56tim": {
     "message": "Unable to update due date",
     "placeholders": {},
@@ -12842,7 +13728,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        313
+        429
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -12895,6 +13781,18 @@
     ],
     "translation": "Kunne ikke opdatere rolle"
   },
+  "s9_uN9": {
+    "message": "Unable to update rule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        290
+      ]
+    ],
+    "translation": ""
+  },
   "V1o9Jo": {
     "message": "Unable to update webhook",
     "placeholders": {},
@@ -12914,7 +13812,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        432
+        433
       ]
     ],
     "translation": ""
@@ -12926,7 +13824,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        204
+        212
       ]
     ],
     "translation": "Fjern tavle fra arkiv"
@@ -13270,7 +14168,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        335
+        279
       ]
     ],
     "translation": ""
@@ -13454,7 +14352,7 @@
     "origin": [
       [
         "src/views/board/components/BoardBackground.tsx",
-        361
+        305
       ]
     ],
     "translation": ""
@@ -13783,6 +14681,66 @@
     ],
     "translation": "Hvad er forskellen på Kan og Trello?"
   },
+  "1ZF9KQ": {
+    "message": "When",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        563
+      ]
+    ],
+    "translation": ""
+  },
+  "yxHTKx": {
+    "message": "When a card is created",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        68
+      ]
+    ],
+    "translation": ""
+  },
+  "1sWhDH": {
+    "message": "When a card is moved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        69
+      ]
+    ],
+    "translation": ""
+  },
+  "6j2AQs": {
+    "message": "When a due date is set",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        70
+      ]
+    ],
+    "translation": ""
+  },
+  "okAgZx": {
+    "message": "When checklists are completed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        71
+      ]
+    ],
+    "translation": ""
+  },
   "msdGrv": {
     "message": "Works with any MCP client",
     "placeholders": {},
@@ -14050,7 +15008,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        47
       ]
     ],
     "translation": ""
@@ -14122,7 +15080,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        110
+        89
       ]
     ],
     "translation": "Du er ved at ændre din adgangskode."
@@ -14166,11 +15124,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        938
+        1081
       ],
       [
         "src/views/board/index.tsx",
-        1050
+        1193
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -14294,7 +15252,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        287
+        284
       ]
     ],
     "translation": "Din konto har allerede en adgangskode. Du kan ændre den under dine kontoindstillinger."
@@ -14310,6 +15268,18 @@
       ]
     ],
     "translation": "Din konto er blevet slettet."
+  },
+  "MaR65d": {
+    "message": "Your automation rule is now active.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/AutomationModal.tsx",
+        263
+      ]
+    ],
+    "translation": ""
   },
   "c4nMcR": {
     "message": "Your avatar",

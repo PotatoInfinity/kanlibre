@@ -337,6 +337,13 @@
       "when": 1796728067325,
       "tag": "20261208110747_AddCardCoversAndChecklistItemMeta",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796735231102,
+      "tag": "20261208130711_AddCustomFieldsAndAutomationRules",
+      "breakpoints": true
     }
   ]
 }

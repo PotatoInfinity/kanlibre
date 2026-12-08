@@ -14,6 +14,7 @@ import CircularProgress from "~/components/CircularProgress";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { getAvatarUrl } from "~/utils/helpers";
+import { CustomFieldBadges } from "../../card/components/CustomFields";
 
 const Card = ({
   title,
@@ -28,6 +29,7 @@ const Card = ({
   dueDate: dueDateIso,
   coverColor,
   coverImageUrl,
+  cardPublicId,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -62,6 +64,7 @@ const Card = ({
   dueDate?: string | null;
   coverColor?: string | null;
   coverImageUrl?: string | null;
+  cardPublicId?: string | null;
 }) => {
   const { dateLocale } = useLocalisation();
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
@@ -115,6 +118,7 @@ const Card = ({
         </span>
       )}
       <span className="wrap-break-word">{title}</span>
+      {cardPublicId ? <CustomFieldBadges cardPublicId={cardPublicId} /> : null}
       {labels.length ||
       members.length ||
       cardSummary.checklistItemCount > 0 ||

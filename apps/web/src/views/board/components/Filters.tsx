@@ -6,10 +6,12 @@ import {
   HiOutlineSquare3Stack3D,
   HiOutlineTag,
   HiOutlineUserCircle,
+  HiOutlineUsers,
 } from "react-icons/hi2";
 import { IoFilterOutline } from "react-icons/io5";
 
 import type { BoardDetailDtoOutputWorkspaceMembersItemStatus } from "@kan/api-client/hooks";
+import { authClient } from "@kan/auth/client";
 
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
@@ -20,6 +22,13 @@ import {
   formatToArray,
   getAvatarUrl,
 } from "~/utils/helpers";
+import {
+  ASSIGNEE_ME,
+  ASSIGNEE_NONE,
+  clearBoardFilterQuery,
+  hasActiveBoardFilters,
+  parseBoardFilters,
+} from "../boardFilterParams";
 import { getBoardFilterMembers } from "../memberFilters";
 
 interface Member {
@@ -43,12 +52,20 @@ interface List {
   name: string;
 }
 
+const EMPTY_CARD_COUNTS = {
+  labels: new Map<string, number>(),
+  members: new Map<string, number>(),
+  lists: new Map<string, number>(),
+};
+
 const Filters = ({
   position = "right",
   labels,
   members,
   assignedMemberPublicIds,
   lists,
+  cardCounts = EMPTY_CARD_COUNTS,
+  search = "",
   isLoading,
 }: {
   position?: "left" | "right";
@@ -56,27 +73,34 @@ const Filters = ({
   members: Member[];
   assignedMemberPublicIds?: ReadonlySet<string>;
   lists: List[];
+  cardCounts?: {
+    labels: ReadonlyMap<string, number>;
+    members: ReadonlyMap<string, number>;
+    lists: ReadonlyMap<string, number>;
+  };
+  search?: string;
   isLoading: boolean;
 }) => {
   const router = useRouter();
   const { i18n } = useLingui();
+  const { data: session } = authClient.useSession();
+
+  const filters = parseBoardFilters(router.query);
+  const filtersActive = hasActiveBoardFilters(filters);
 
   const clearFilters = async () => {
     try {
       await router.push({
         pathname: router.pathname,
-        query: {
-          ...router.query,
-          members: [],
-          labels: [],
-          lists: [],
-          dueDate: [],
-        },
+        query: clearBoardFilterQuery(router.query),
       });
     } catch (error) {
       console.error(error);
     }
   };
+
+  const withCount = (name: string, count: number | undefined) =>
+    count === undefined ? name : `${name} (${count})`;
 
   const formattedMembers = getBoardFilterMembers(
     members,
@@ -84,10 +108,13 @@ const Filters = ({
     i18n.locale,
   ).map((member) => ({
     key: member.publicId,
-    value: `${formatMemberDisplayName(
-      member.user?.name ?? null,
-      member.user?.email ?? null,
-    )}${member.status === "paused" ? ` (${t`Paused`})` : ""}`,
+    value: withCount(
+      `${formatMemberDisplayName(
+        member.user?.name ?? null,
+        member.user?.email ?? null,
+      )}${member.status === "paused" ? ` (${t`Paused`})` : ""}`,
+      cardCounts.members.get(member.publicId),
+    ),
     selected: !!router.query.members?.includes(member.publicId),
     leftIcon: (
       <Avatar
@@ -104,14 +131,14 @@ const Filters = ({
 
   const formattedLabels = labels.map((label) => ({
     key: label.publicId,
-    value: label.name,
+    value: withCount(label.name, cardCounts.labels.get(label.publicId)),
     selected: !!router.query.labels?.includes(label.publicId),
     leftIcon: <LabelIcon colourCode={label.colourCode} />,
   }));
 
   const formattedLists = lists.map((list) => ({
     key: list.publicId,
-    value: list.name,
+    value: withCount(list.name, cardCounts.lists.get(list.publicId)),
     selected: !!router.query.lists?.includes(list.publicId),
   }));
 
@@ -148,14 +175,60 @@ const Filters = ({
     },
   ];
 
+  const myFilterMember = members.find(
+    (member) =>
+      member.user &&
+      session?.user.email &&
+      member.user.email === session.user.email,
+  );
+
+  // Client-only filters: applied over the loaded cards in resolveBoard, never
+  // sent to the board API.
+  const assigneeItems = [
+    {
+      key: ASSIGNEE_ME,
+      value: t`Assigned to me`,
+      selected: filters.assignee.includes(ASSIGNEE_ME),
+      leftIcon: myFilterMember?.user ? (
+        <Avatar
+          size="2xs"
+          name={myFilterMember.user.name ?? ""}
+          imageUrl={
+            myFilterMember.user.image
+              ? getAvatarUrl(myFilterMember.user.image)
+              : undefined
+          }
+          email={myFilterMember.user.email}
+        />
+      ) : (
+        <HiOutlineUserCircle size={16} />
+      ),
+    },
+    {
+      key: ASSIGNEE_NONE,
+      value: t`No members`,
+      selected: filters.assignee.includes(ASSIGNEE_NONE),
+      leftIcon: <HiOutlineUsers size={16} />,
+    },
+  ];
+
   const filterCounts = {
     members: formatToArray(router.query.members).length,
     labels: formatToArray(router.query.labels).length,
     lists: formatToArray(router.query.lists).length,
     dueDate: formatToArray(router.query.dueDate).length,
+    assignee: filters.assignee.length,
+    search: search.trim() ? 1 : 0,
   };
 
   const groups = [
+    {
+      key: "assignee",
+      label: t`Assignee`,
+      icon: <HiOutlineUserCircle size={16} />,
+      items: assigneeItems,
+      selectedCount: filterCounts.assignee,
+    },
     ...(formattedMembers.length
       ? [
           {
@@ -229,7 +302,7 @@ const Filters = ({
         groups={groups}
         handleSelect={handleSelect}
         position={position}
-        onClear={numOfFilters > 0 ? clearFilters : undefined}
+        onClear={filtersActive ? clearFilters : undefined}
       >
         <Button variant="secondary" size="sm" disabled={isLoading}>
           <span className="flex items-center gap-2">

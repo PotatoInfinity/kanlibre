@@ -40,6 +40,7 @@ import { ActivitySortOrderToggle } from "./components/ActivitySortOrderToggle";
 import { AttachmentThumbnails } from "./components/AttachmentThumbnails";
 import { AttachmentUpload } from "./components/AttachmentUpload";
 import Checklists from "./components/Checklists";
+import CustomFields from "./components/CustomFields";
 import { CoverSelector } from "./components/CoverSelector";
 import { DeleteCardConfirmation } from "./components/DeleteCardConfirmation";
 import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirmation";
@@ -520,6 +521,11 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     cardPublicId={cardId}
                     activeChecklistForm={activeChecklistForm}
                     setActiveChecklistForm={setActiveChecklistForm}
+                    viewOnly={!canEdit}
+                  />
+                  <CustomFields
+                    cardPublicId={cardId}
+                    boardPublicId={board?.publicId ?? ""}
                     viewOnly={!canEdit}
                   />
                   {!isTemplate && (

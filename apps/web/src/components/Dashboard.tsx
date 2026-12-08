@@ -21,7 +21,6 @@ import { useModal } from "~/providers/modal";
 import {
   BoardBackgroundLayer,
   useAppBackground,
-  useWallpaperScopes,
 } from "~/views/board/components/BoardBackground";
 import { useWorkspace, WorkspaceProvider } from "~/providers/workspace";
 import { ChangePasswordFormConfirmation } from "~/views/settings/components/ChangePasswordConfirmation";
@@ -164,9 +163,7 @@ export default function Dashboard({
 
   const isDarkMode = resolvedTheme === "dark";
   const { background: appBackground } = useAppBackground();
-  const { scopes: wallpaperScopes } = useWallpaperScopes();
-  const showAppWallpaper =
-    !!appBackground && wallpaperScopes.includes("other");
+  const showAppWallpaper = !!appBackground;
 
   return (
     <>

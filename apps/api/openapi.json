@@ -239,6 +239,211 @@
         ]
       }
     },
+    "/boards/{boardPublicId}/rules": {
+      "get": {
+        "operationId": "getBoardRules",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleListResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List a board's automation rules",
+        "tags": [
+          "Automation"
+        ]
+      },
+      "post": {
+        "operationId": "createBoardRule",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRuleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Create a board automation rule",
+        "tags": [
+          "Automation"
+        ]
+      }
+    },
+    "/rules/{rulePublicId}": {
+      "patch": {
+        "operationId": "updateBoardRule",
+        "parameters": [
+          {
+            "name": "rulePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRuleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Update a board automation rule",
+        "tags": [
+          "Automation"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteBoardRule",
+        "parameters": [
+          {
+            "name": "rulePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Delete a board automation rule",
+        "tags": [
+          "Automation"
+        ]
+      }
+    },
     "/workspaces/{workspacePublicId}/boards": {
       "get": {
         "operationId": "getBoards",
@@ -2324,6 +2529,382 @@
           }
         ],
         "summary": "Add a checklist to a card",
+        "tags": [
+          "Cards"
+        ]
+      }
+    },
+    "/boards/{boardPublicId}/custom-fields": {
+      "get": {
+        "operationId": "listCustomFields",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldListResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List a board's custom field definitions",
+        "tags": [
+          "Boards"
+        ]
+      },
+      "post": {
+        "operationId": "createCustomField",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCustomFieldDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Add a custom field definition to a board",
+        "tags": [
+          "Boards"
+        ]
+      }
+    },
+    "/boards/custom-fields/{fieldPublicId}": {
+      "patch": {
+        "operationId": "updateCustomField",
+        "parameters": [
+          {
+            "name": "fieldPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomFieldDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Rename, re-option or reorder a custom field",
+        "tags": [
+          "Boards"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteCustomField",
+        "parameters": [
+          {
+            "name": "fieldPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Delete a custom field and its values",
+        "tags": [
+          "Boards"
+        ]
+      }
+    },
+    "/cards/{cardPublicId}/custom-fields": {
+      "get": {
+        "operationId": "getCardCustomFields",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardCustomFieldsResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get a card's custom field definitions and values",
+        "tags": [
+          "Cards"
+        ]
+      }
+    },
+    "/cards/{cardPublicId}/custom-fields/{fieldPublicId}": {
+      "put": {
+        "operationId": "setCardCustomFieldValue",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fieldPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetCustomFieldValueDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldValueResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Set a custom field value on a card",
+        "tags": [
+          "Cards"
+        ]
+      },
+      "delete": {
+        "operationId": "unsetCardCustomFieldValue",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fieldPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteCustomFieldResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Clear a custom field value on a card",
         "tags": [
           "Cards"
         ]
@@ -5797,6 +6378,799 @@
           "size"
         ]
       },
+      "RuleListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "boardPublicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "trigger": {
+                  "type": "string",
+                  "enum": [
+                    "card_created",
+                    "card_moved",
+                    "due_date_set",
+                    "checklist_completed"
+                  ]
+                },
+                "conditions": {
+                  "type": "object",
+                  "properties": {
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    },
+                    "memberPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    },
+                    "fromListPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    },
+                    "toListPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "additionalProperties": false,
+                  "nullable": true
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "move_to_list"
+                            ]
+                          },
+                          "listPublicId": {
+                            "type": "string",
+                            "minLength": 12
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "listPublicId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "add_label"
+                            ]
+                          },
+                          "labelPublicId": {
+                            "type": "string",
+                            "minLength": 12
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "labelPublicId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "remove_label"
+                            ]
+                          },
+                          "labelPublicId": {
+                            "type": "string",
+                            "minLength": 12
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "labelPublicId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "assign_member"
+                            ]
+                          },
+                          "memberPublicId": {
+                            "type": "string",
+                            "minLength": 12
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "memberPublicId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "set_due_date"
+                            ]
+                          },
+                          "daysFromNow": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3650
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "daysFromNow"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "archive_card"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "complete_checklists"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "publicId",
+                "boardPublicId",
+                "name",
+                "enabled",
+                "trigger",
+                "conditions",
+                "actions",
+                "createdAt",
+                "updatedAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "CreateRuleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Rule name."
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "card_created",
+              "card_moved",
+              "due_date_set",
+              "checklist_completed"
+            ],
+            "description": "Event that fires the rule."
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "labelPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "memberPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "fromListPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "toListPublicId": {
+                "type": "string",
+                "minLength": 12
+              }
+            },
+            "description": "Optional conditions; all set fields must match.",
+            "nullable": true
+          },
+          "actions": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "move_to_list"
+                      ]
+                    },
+                    "listPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "listPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "add_label"
+                      ]
+                    },
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "labelPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "remove_label"
+                      ]
+                    },
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "labelPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "assign_member"
+                      ]
+                    },
+                    "memberPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "memberPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "set_due_date"
+                      ]
+                    },
+                    "daysFromNow": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3650
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "daysFromNow"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "archive_card"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "complete_checklists"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              ]
+            },
+            "description": "Actions to run in order (max 10)."
+          },
+          "enabled": {
+            "description": "Whether the rule is active.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "trigger",
+          "actions"
+        ]
+      },
+      "RuleResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "boardPublicId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "card_created",
+              "card_moved",
+              "due_date_set",
+              "checklist_completed"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "labelPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "memberPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "fromListPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "toListPublicId": {
+                "type": "string",
+                "minLength": 12
+              }
+            },
+            "additionalProperties": false,
+            "nullable": true
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "move_to_list"
+                      ]
+                    },
+                    "listPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "listPublicId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "add_label"
+                      ]
+                    },
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "labelPublicId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "remove_label"
+                      ]
+                    },
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "labelPublicId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "assign_member"
+                      ]
+                    },
+                    "memberPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "memberPublicId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "set_due_date"
+                      ]
+                    },
+                    "daysFromNow": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3650
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "daysFromNow"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "archive_card"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "complete_checklists"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "publicId",
+          "boardPublicId",
+          "name",
+          "enabled",
+          "trigger",
+          "conditions",
+          "actions",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "UpdateRuleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Rule name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "trigger": {
+            "description": "Event that fires the rule.",
+            "type": "string",
+            "enum": [
+              "card_created",
+              "card_moved",
+              "due_date_set",
+              "checklist_completed"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "labelPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "memberPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "fromListPublicId": {
+                "type": "string",
+                "minLength": 12
+              },
+              "toListPublicId": {
+                "type": "string",
+                "minLength": 12
+              }
+            },
+            "description": "Optional conditions; all set fields must match. Null clears them.",
+            "nullable": true
+          },
+          "actions": {
+            "description": "Actions to run in order (max 10).",
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "move_to_list"
+                      ]
+                    },
+                    "listPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "listPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "add_label"
+                      ]
+                    },
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "labelPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "remove_label"
+                      ]
+                    },
+                    "labelPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "labelPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "assign_member"
+                      ]
+                    },
+                    "memberPublicId": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "memberPublicId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "set_due_date"
+                      ]
+                    },
+                    "daysFromNow": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3650
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "daysFromNow"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "archive_card"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "complete_checklists"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              ]
+            }
+          },
+          "enabled": {
+            "description": "Whether the rule is active.",
+            "type": "boolean"
+          }
+        }
+      },
       "BoardListResponseDto_Output": {
         "type": "object",
         "properties": {
@@ -8063,6 +9437,465 @@
         "required": [
           "name"
         ]
+      },
+      "CustomFieldListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "date",
+                    "dropdown",
+                    "checkbox"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "description": "Dropdown option name."
+                      },
+                      "colourCode": {
+                        "type": "string",
+                        "minLength": 7,
+                        "maxLength": 7,
+                        "description": "Option colour as a hex code, e.g. #0d9488.",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "colourCode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "nullable": true
+                },
+                "index": {
+                  "type": "number",
+                  "description": "Zero-based position on the board."
+                }
+              },
+              "required": [
+                "publicId",
+                "name",
+                "type",
+                "options",
+                "index"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "CreateCustomFieldDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Custom field name."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "date",
+              "dropdown",
+              "checkbox"
+            ],
+            "description": "Custom field type."
+          },
+          "options": {
+            "description": "Options for dropdown fields.",
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "description": "Dropdown option name."
+                },
+                "colourCode": {
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "description": "Option colour as a hex code, e.g. #0d9488.",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name",
+                "colourCode"
+              ]
+            }
+          },
+          "index": {
+            "description": "Zero-based position on the board.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "afterFieldPublicId": {
+            "description": "Put the field straight after this field. Use instead of index.",
+            "type": "string",
+            "minLength": 12
+          },
+          "beforeFieldPublicId": {
+            "description": "Put the field straight before this field. Use instead of index.",
+            "type": "string",
+            "minLength": 12
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ]
+      },
+      "CustomFieldResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "date",
+              "dropdown",
+              "checkbox"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "description": "Dropdown option name."
+                },
+                "colourCode": {
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "description": "Option colour as a hex code, e.g. #0d9488.",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name",
+                "colourCode"
+              ],
+              "additionalProperties": false
+            },
+            "nullable": true
+          },
+          "index": {
+            "type": "number",
+            "description": "Zero-based position on the board."
+          }
+        },
+        "required": [
+          "publicId",
+          "name",
+          "type",
+          "options",
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "UpdateCustomFieldDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "New field name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "options": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "description": "Dropdown option name."
+                },
+                "colourCode": {
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "description": "Option colour as a hex code, e.g. #0d9488.",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name",
+                "colourCode"
+              ]
+            },
+            "description": "New options for dropdown fields.",
+            "nullable": true
+          },
+          "index": {
+            "description": "Zero-based position on the board.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "afterFieldPublicId": {
+            "description": "Put the field straight after this field. Use instead of index.",
+            "type": "string",
+            "minLength": 12
+          },
+          "beforeFieldPublicId": {
+            "description": "Put the field straight before this field. Use instead of index.",
+            "type": "string",
+            "minLength": 12
+          }
+        }
+      },
+      "CardCustomFieldsResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "date",
+                    "dropdown",
+                    "checkbox"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "description": "Dropdown option name."
+                      },
+                      "colourCode": {
+                        "type": "string",
+                        "minLength": 7,
+                        "maxLength": 7,
+                        "description": "Option colour as a hex code, e.g. #0d9488.",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "colourCode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "nullable": true
+                },
+                "index": {
+                  "type": "number",
+                  "description": "Zero-based position on the board."
+                }
+              },
+              "required": [
+                "publicId",
+                "name",
+                "type",
+                "options",
+                "index"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fieldPublicId": {
+                  "type": "string"
+                },
+                "valueText": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "valueNumber": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "valueDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
+                "valueBool": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "valueOption": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "fieldPublicId",
+                "valueText",
+                "valueNumber",
+                "valueDate",
+                "valueBool",
+                "valueOption"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "fields",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "SetCustomFieldValueDto": {
+        "type": "object",
+        "properties": {
+          "valueText": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Value for text fields.",
+            "nullable": true
+          },
+          "valueNumber": {
+            "description": "Value for number fields.",
+            "type": "number",
+            "nullable": true
+          },
+          "valueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Value for date fields in ISO 8601.",
+            "nullable": true
+          },
+          "valueBool": {
+            "description": "Value for checkbox fields.",
+            "type": "boolean",
+            "nullable": true
+          },
+          "valueOption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Selected option name for dropdown fields.",
+            "nullable": true
+          }
+        }
+      },
+      "CustomFieldValueResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "fieldPublicId": {
+            "type": "string"
+          },
+          "valueText": {
+            "type": "string",
+            "nullable": true
+          },
+          "valueNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "valueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "valueBool": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "valueOption": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "fieldPublicId",
+          "valueText",
+          "valueNumber",
+          "valueDate",
+          "valueBool",
+          "valueOption"
+        ],
+        "additionalProperties": false
+      },
+      "DeleteCustomFieldResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ],
+        "additionalProperties": false
       },
       "CreateFeedbackDto": {
         "type": "object",

@@ -14,10 +14,15 @@ import {
   assertPermission,
 } from "@kan/server/utils/permissions";
 
+import { createLogger } from "@kan/logger";
+
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
+import { evaluateRules } from "../automation/rules.engine.js";
+
+const log = createLogger("checklist");
 
 interface ChecklistItemRow {
   publicId: string;
@@ -383,6 +388,19 @@ export class ChecklistService {
       item.checklist.card.list.board.id,
       item.checklist.card.publicId,
     );
+
+    // Automation (non-blocking)
+    if (input.completed === true) {
+      void evaluateRules(db, {
+        boardId: item.checklist.card.list.board.id,
+        cardPublicId: item.checklist.card.publicId,
+        trigger: "checklist_completed",
+        context: {},
+        actorUserId: input.userId,
+      }).catch((error) => {
+        log.error({ err: error }, "Automation evaluation failed");
+      });
+    }
 
     return toChecklistItemResponse(updatedItem);
   }

@@ -156,7 +156,7 @@ export function BoardsList({
           <Link
             href={`${isTemplate ? "templates" : "boards"}/${board.publicId}`}
             aria-label={board.name}
-            className="group relative flex h-[92px] w-full flex-col justify-between rounded-lg p-4 ring-1 ring-light-400 transition-colors ring-inset hover:bg-light-200 dark:ring-dark-300 dark:hover:bg-dark-100"
+            className="group relative flex h-[92px] w-full flex-col justify-between rounded-lg bg-light-50 p-4 ring-1 ring-light-400 transition-colors ring-inset hover:bg-light-200 dark:bg-dark-50 dark:ring-dark-300 dark:hover:bg-dark-100"
           >
             <p className="line-clamp-2 pr-7 text-sm font-medium text-neutral-900 dark:text-dark-1000">
               {board.name}

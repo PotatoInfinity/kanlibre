@@ -11,8 +11,6 @@ import Modal from "~/components/modal";
 import {
   BoardBackgroundPanel,
   useAppBackground,
-  useWallpaperScopes,
-  WALLPAPER_SCOPE_OPTIONS,
 } from "~/views/board/components/BoardBackground";
 import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
@@ -28,7 +26,6 @@ export default function AccountSettings() {
     background: appBackground,
     setBackground: setAppBackground,
   } = useAppBackground();
-  const { scopes: wallpaperScopes, toggleScope } = useWallpaperScopes();
   const { modalContentType, openModal, isOpen } = useModal();
   const isCredentialsEnabled =
     env("NEXT_PUBLIC_ALLOW_CREDENTIALS")?.toLowerCase() === "true";
@@ -48,27 +45,9 @@ export default function AccountSettings() {
           <SettingsRow
             stacked
             title={t`Workspace wallpaper`}
-            description={t`Backdrop for screens outside boards. Tick boards to also use it where a board has no wallpaper of its own.`}
+            description={t`Backdrop across the app. Boards with their own wallpaper keep it.`}
           >
             <div className="max-w-sm">
-              <div className="mb-3 flex flex-col gap-2">
-                {WALLPAPER_SCOPE_OPTIONS.map((option) => (
-                  <label
-                    key={option.id}
-                    className="flex cursor-pointer items-center gap-2 text-sm text-light-950 dark:text-dark-950"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={wallpaperScopes.includes(option.id)}
-                      onChange={() => toggleScope(option.id)}
-                      className="h-4 w-4 rounded-sm border-light-500 accent-blue-600"
-                    />
-                    {option.id === "boards"
-                      ? t`Boards`
-                      : t`Other screens`}
-                  </label>
-                ))}
-              </div>
               <BoardBackgroundPanel
                 background={appBackground}
                 onChange={setAppBackground}

@@ -31,12 +31,14 @@ import {
   HiOutlineRectangleStack,
   HiOutlineSquare3Stack3D,
 } from "react-icons/hi2";
+import { IoFilterOutline } from "react-icons/io5";
 
 import {
   useGetBoard,
   useUpdateBoard,
   useUpdateList,
 } from "@kan/api-client/hooks";
+import { authClient } from "@kan/auth/client";
 import { env } from "@kan/shared/env";
 
 import type { BoardView } from "./components/ViewToggle";
@@ -44,12 +46,13 @@ import type { DragData } from "./dnd/types";
 import type { BoardCard, BoardList } from "./types";
 import type { UpdateCardInput } from "~/utils/cardMutations";
 import Button from "~/components/Button";
+import Input from "~/components/Input";
 import { DeleteLabelConfirmation } from "~/components/DeleteLabelConfirmation";
 import { LabelForm } from "~/components/LabelForm";
 import Modal from "~/components/modal";
 import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
-import { BoardBackgroundLayer, BoardBackgroundPanel, useAppBackground, useBoardBackground, useWallpaperScopes } from "./components/BoardBackground";
+import { BoardBackgroundLayer, BoardBackgroundPanel, useAppBackground, useBoardBackground } from "./components/BoardBackground";
 import { Tooltip } from "~/components/Tooltip";
 import { EditYouTubeModal } from "~/components/YouTubeEmbed/EditYouTubeModal";
 import { useBoardEvents } from "~/hooks/useBoardEvents";
@@ -64,12 +67,14 @@ import { getApiErrorStatus } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
+import { useDebounce } from "~/hooks/useDebounce";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
 import { findCardInList } from "./boardUpdates";
 import BoardDropdown from "./components/BoardDropdown";
 import CalendarView from "./components/CalendarView";
 import TimelineView from "./components/TimelineView";
+import AutomationModal from "./components/AutomationModal";
 import { CardContextMenu } from "./components/CardContextMenu";
 import { CardDueDateModal } from "./components/CardDueDateModal";
 import CardList from "./components/CardList";
@@ -85,8 +90,9 @@ import { NewTemplateForm } from "./components/NewTemplateForm";
 import { UpdateBoardSlugForm } from "./components/UpdateBoardSlugForm";
 import ViewToggle from "./components/ViewToggle";
 import VisibilityButton from "./components/VisibilityButton";
+import { clearBoardFilterQuery } from "./boardFilterParams";
 import { createBoardCollisionDetection } from "./dnd/collision";
-import { selectResolvedBoard } from "./resolveBoard";
+import { applyClientCardFilters, selectResolvedBoard } from "./resolveBoard";
 import { useCardQuickActions } from "./useCardQuickActions";
 
 interface UpdateBoardInput {
@@ -147,7 +153,6 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const { background: boardBackground, setBackground: setBoardBackground } =
     useBoardBackground(boardId ?? undefined);
   const { background: appBackground } = useAppBackground();
-  const { scopes: wallpaperScopes } = useWallpaperScopes();
 
   const openNewListForm = useCallback(
     (publicBoardId: string) => {
@@ -247,6 +252,117 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       select: selectResolvedBoard,
     },
   });
+
+  // Client-only filters: `search` and `assignee` live in the URL like the
+  // server filters (shareable views) but are applied over the loaded cards,
+  // since the board API has no search field.
+  const clientFilters = useMemo(
+    () => ({
+      search: formatToArray(router.query.search)[0] ?? "",
+      assignee: formatToArray(router.query.assignee),
+    }),
+    [router.query.search, router.query.assignee],
+  );
+
+  const [searchInput, setSearchInput] = useState(clientFilters.search);
+  const [debouncedSearchInput] = useDebounce(searchInput, 300);
+
+  // The input follows the URL (clear-all, back/forward); the URL follows the
+  // debounced input so typing doesn't push a history entry per keystroke.
+  useEffect(() => {
+    setSearchInput(clientFilters.search);
+  }, [clientFilters.search]);
+
+  useEffect(() => {
+    const next = debouncedSearchInput.trim();
+    if (next === clientFilters.search) return;
+    const query = { ...router.query };
+    if (next) {
+      query.search = next;
+    } else {
+      delete query.search;
+    }
+    const pushSearch = async () => {
+      try {
+        await router.push({ pathname: router.pathname, query });
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    void pushSearch();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearchInput, clientFilters.search]);
+
+  const { data: session } = authClient.useSession();
+  const myMemberPublicIds = useMemo(() => {
+    const ids =
+      boardData?.workspace.members
+        .filter(
+          (member) => member.user?.id && member.user.id === session?.user.id,
+        )
+        .map((member) => member.publicId) ?? [];
+    return new Set(ids);
+  }, [boardData, session?.user.id]);
+
+  const visibleBoardData = useMemo(
+    () =>
+      boardData
+        ? applyClientCardFilters(boardData, {
+            search: clientFilters.search,
+            assignee: clientFilters.assignee,
+            myMemberPublicIds,
+          })
+        : boardData,
+    [boardData, clientFilters, myMemberPublicIds],
+  );
+
+  // Per-filter result counts, computed from the loaded (server-filtered)
+  // cards. No new endpoints: counts reflect the current result set.
+  const cardCounts = useMemo(() => {
+    const labels = new Map<string, number>();
+    const members = new Map<string, number>();
+    const lists = new Map<string, number>();
+    boardData?.lists.forEach((list) => {
+      lists.set(list.publicId, list.cards.length);
+      list.cards.forEach((card) => {
+        card.labelPublicIds.forEach((id) =>
+          labels.set(id, (labels.get(id) ?? 0) + 1),
+        );
+        card.memberPublicIds.forEach((id) =>
+          members.set(id, (members.get(id) ?? 0) + 1),
+        );
+      });
+    });
+    return { labels, members, lists };
+  }, [boardData]);
+
+  const hasActiveFilters =
+    queryParams.members.length > 0 ||
+    queryParams.labels.length > 0 ||
+    queryParams.lists.length > 0 ||
+    semanticFilters.length > 0 ||
+    clientFilters.assignee.length > 0 ||
+    clientFilters.search.trim().length > 0;
+
+  const visibleCardCount = useMemo(
+    () =>
+      visibleBoardData?.lists.reduce(
+        (total, list) => total + list.cards.length,
+        0,
+      ) ?? 0,
+    [visibleBoardData],
+  );
+
+  const clearAllFilters = async () => {
+    try {
+      await router.push({
+        pathname: router.pathname,
+        query: clearBoardFilterQuery(router.query),
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   useEffect(() => {
     if (router.isReady && boardId && !isQueryLoading) {
@@ -458,16 +574,16 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const baseCardsByList = useMemo(() => {
     const map: Record<string, BoardCard[]> = {};
-    boardData?.lists.forEach((list) => {
+    visibleBoardData?.lists.forEach((list) => {
       map[list.publicId] = list.cards;
     });
     return map;
-  }, [boardData]);
+  }, [visibleBoardData]);
 
   const cardsByList = dragCardsByList ?? baseCardsByList;
   const lists = useMemo(
-    () => dragListOrder ?? boardData?.lists ?? [],
-    [dragListOrder, boardData?.lists],
+    () => dragListOrder ?? visibleBoardData?.lists ?? [],
+    [dragListOrder, visibleBoardData?.lists],
   );
   // See the comment in CardList.tsx: dnd-kit disables the reflow
   // transition for a frame whenever the items array reference changes, so
@@ -787,6 +903,26 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         >
           <MoveBoardForm boardPublicId={boardId ?? ""} />
         </Modal>
+        {!isTemplate && boardData && (
+          <AutomationModal
+            boardPublicId={boardId ?? ""}
+            lists={(boardData.allLists.length > 0 ? boardData.allLists : boardData.lists).map((list) => ({
+              publicId: list.publicId,
+              name: list.name,
+            }))}
+            labels={boardData.labels.map((label) => ({
+              publicId: label.publicId,
+              name: label.name,
+              colourCode: label.colourCode ?? null,
+            }))}
+            members={boardData.workspace.members.map((member) => ({
+              publicId: member.publicId,
+              name: member.user?.name ?? null,
+              email: member.user?.email ?? member.email,
+            }))}
+            canEdit={canEditBoard}
+          />
+        )}
 
         {!isTemplate && (
           <Modal
@@ -862,12 +998,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         title={`${boardData?.name ?? (isTemplate ? t`Template` : t`Board`)} | ${workspace.name}`}
       />
       <div className="relative flex h-full flex-col">
-        <BoardBackgroundLayer
-          background={
-            boardBackground ??
-            (wallpaperScopes.includes("boards") ? appBackground : null)
-          }
-        />
+        <BoardBackgroundLayer background={boardBackground ?? appBackground} />
         <div className="z-10 flex w-full flex-col justify-between p-6 md:flex-row md:p-8">
           {isLoading && !boardData && (
             <div className="flex h-[2.3rem] items-center">
@@ -917,6 +1048,16 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 {boardData && (
                   <>
                     <ViewToggle view={view} onChange={handleViewChange} />
+                    <div className="hidden w-44 sm:block">
+                      <Input
+                        type="search"
+                        value={searchInput}
+                        onChange={(e) => setSearchInput(e.target.value)}
+                        placeholder={t`Search cards...`}
+                        aria-label={t`Search cards`}
+                        maxLength={100}
+                      />
+                    </div>
                     <Filters
                       labels={boardData.labels}
                       members={boardData.workspace.members.filter(
@@ -926,6 +1067,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                         new Set(boardData.assignedMemberPublicIds)
                       }
                       lists={boardData.allLists}
+                      cardCounts={cardCounts}
+                      search={clientFilters.search}
                       isLoading={!boardData}
                     />
                   </>
@@ -990,7 +1133,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           {view === "calendar" ? (
             boardData && (
               <CalendarView
-                lists={boardData.lists}
+                lists={visibleBoardData?.lists ?? []}
                 cardPrefix={boardData.workspace.cardPrefix}
                 weekStartsOn={workspace.weekStartDay}
                 isTemplate={!!isTemplate}
@@ -1007,7 +1150,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           ) : view === "timeline" ? (
             boardData && (
               <TimelineView
-                lists={boardData.lists}
+                lists={visibleBoardData?.lists ?? []}
                 cardPrefix={boardData.workspace.cardPrefix}
                 weekStartsOn={workspace.weekStartDay}
                 isTemplate={!!isTemplate}
@@ -1061,6 +1204,21 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                           {t`Create new list`}
                         </Button>
                       </Tooltip>
+                    </div>
+                  ) : visibleCardCount === 0 && hasActiveFilters ? (
+                    <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
+                      <div className="flex flex-col items-center">
+                        <IoFilterOutline className="h-10 w-10 text-light-800 dark:text-dark-800" />
+                        <p className="mt-4 mb-2 text-[14px] font-bold text-light-1000 dark:text-dark-950">
+                          {t`No cards match your filters`}
+                        </p>
+                        <p className="text-[14px] text-light-900 dark:text-dark-900">
+                          {t`Try a different search or clear the filters`}
+                        </p>
+                      </div>
+                      <Button onClick={() => void clearAllFilters()}>
+                        {t`Clear filters`}
+                      </Button>
                     </div>
                   ) : (
                     <DndContext

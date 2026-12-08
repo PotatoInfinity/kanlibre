@@ -4,6 +4,7 @@ import {
   HiArrowRightOnRectangle,
   HiEllipsisHorizontal,
   HiLink,
+  HiOutlineBolt,
   HiOutlineDocumentDuplicate,
   HiOutlineInboxStack,
   HiOutlineLink,
@@ -179,6 +180,13 @@ export default function BoardDropdown({
       : []),
     ...(!isTemplate && canEditBoard
       ? [
+          {
+            label: t`Automation`,
+            action: () => openModal("AUTOMATION"),
+            icon: (
+              <HiOutlineBolt className="h-[16px] w-[16px] text-dark-900" />
+            ),
+          },
           {
             label: t`Labels`,
             action: () => openModal("BOARD_LABELS"),

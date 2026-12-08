@@ -16,6 +16,7 @@ import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createLogger } from "@kan/logger";
+import { evaluateRules } from "../automation/rules.engine.js";
 import { mergeActivities } from "@kan/server/utils/activities";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import { assertNoNewPausedMentions } from "@kan/server/utils/mention-permissions";
@@ -277,6 +278,17 @@ export class CardService {
     });
 
     publishBoardChange(list.boardId, newCard.publicId);
+
+    // Automation (non-blocking)
+    void evaluateRules(db, {
+      boardId: list.boardId,
+      cardPublicId: newCard.publicId,
+      trigger: "card_created",
+      context: {},
+      actorUserId: userId,
+    }).catch((error) => {
+      log.error({ err: error }, "Automation evaluation failed");
+    });
 
     return this.byId({ cardPublicId: newCard.publicId, userId });
   }
@@ -1173,6 +1185,36 @@ export class CardService {
     publishBoardChange(card.boardId, input.cardPublicId);
     if (newList && newList.boardId !== card.boardId)
       publishBoardChange(newList.boardId, input.cardPublicId);
+
+    // Automation (non-blocking)
+    if (movedToList) {
+      void evaluateRules(db, {
+        boardId: movedToList.boardId,
+        cardPublicId: input.cardPublicId,
+        trigger: "card_moved",
+        context: {
+          fromListPublicId: existingCard.list.publicId,
+          toListPublicId: movedToList.publicId,
+        },
+        actorUserId: userId,
+      }).catch((error) => {
+        log.error({ err: error }, "Automation evaluation failed");
+      });
+    }
+    if (
+      input.dueDate !== undefined &&
+      previousDueDate?.getTime() !== input.dueDate?.getTime()
+    ) {
+      void evaluateRules(db, {
+        boardId: card.boardId,
+        cardPublicId: input.cardPublicId,
+        trigger: "due_date_set",
+        context: {},
+        actorUserId: userId,
+      }).catch((error) => {
+        log.error({ err: error }, "Automation evaluation failed");
+      });
+    }
 
     return this.byId(input);
   }
