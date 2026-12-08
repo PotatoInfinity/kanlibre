@@ -2,11 +2,13 @@ import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
+  NotFoundException,
 } from "@nestjs/common";
 
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
+import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import {
   assertBoardAccess,
   assertPermission,
@@ -16,6 +18,44 @@ import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
+
+interface ChecklistItemRow {
+  publicId: string;
+  title: string;
+  completed: boolean;
+  dueDate: Date | null;
+  assignedMemberPublicId: string | null;
+}
+
+const toChecklistItemResponse = (item: ChecklistItemRow) => ({
+  publicId: item.publicId,
+  title: item.title,
+  completed: item.completed,
+  dueDate: item.dueDate?.toISOString() ?? null,
+  assignedMemberPublicId: item.assignedMemberPublicId,
+});
+
+const resolveAssigneeOrThrow = async (
+  assignedMemberPublicId: string | null | undefined,
+  workspaceId: number,
+) => {
+  if (assignedMemberPublicId === undefined) return undefined;
+  if (assignedMemberPublicId === null) return null;
+  const member = await workspaceRepo.getMemberByPublicId(
+    db,
+    assignedMemberPublicId,
+    workspaceId,
+  );
+  if (!member)
+    throw new NotFoundException(
+      `Workspace member with public ID ${assignedMemberPublicId} not found`,
+    );
+  if (member.status === "paused")
+    throw new BadRequestException(
+      `Paused members cannot be assigned to checklist items`,
+    );
+  return assignedMemberPublicId;
+};
 
 @Injectable()
 export class ChecklistService {
@@ -38,7 +78,7 @@ export class ChecklistService {
       name: checklist.name,
       cardPublicId: checklist.card.publicId,
       items: (await checklistRepo.getItemsByChecklistId(db, checklist.id)).map(
-        (item, index) => ({ ...item, index }),
+        (item, index) => ({ ...toChecklistItemResponse(item), index }),
       ),
     };
   }
@@ -169,6 +209,8 @@ export class ChecklistService {
   async createItem(input: {
     checklistPublicId: string;
     title: string;
+    dueDate?: Date | null;
+    assignedMemberPublicId?: string | null;
     userId: string;
   }) {
     const checklist = await assertFound(
@@ -185,10 +227,19 @@ export class ChecklistService {
       type: checklist.card.list.board.type,
     });
 
+    const assignedMemberPublicId = await resolveAssigneeOrThrow(
+      input.assignedMemberPublicId,
+      workspaceId,
+    );
+
     const item = await checklistRepo.createItem(db, {
       title: input.title,
       createdBy: input.userId,
       checklistId: checklist.id,
+      ...(input.dueDate !== undefined ? { dueDate: input.dueDate } : {}),
+      ...(assignedMemberPublicId !== undefined
+        ? { assignedMemberPublicId }
+        : {}),
     });
 
     if (!item?.id)
@@ -203,7 +254,7 @@ export class ChecklistService {
 
     publishBoardChange(checklist.card.list.board.id, checklist.card.publicId);
 
-    return item;
+    return toChecklistItemResponse(item);
   }
 
   async updateItem(input: {
@@ -211,6 +262,8 @@ export class ChecklistService {
     userId: string;
     title?: string;
     completed?: boolean;
+    dueDate?: Date | null;
+    assignedMemberPublicId?: string | null;
     index?: number;
     afterItemPublicId?: string;
     beforeItemPublicId?: string;
@@ -219,13 +272,15 @@ export class ChecklistService {
       [
         input.title,
         input.completed,
+        input.dueDate,
+        input.assignedMemberPublicId,
         input.index,
         input.afterItemPublicId,
         input.beforeItemPublicId,
       ].every((value) => value === undefined)
     )
       throw new BadRequestException(
-        "At least one of title, completed, index, afterItemPublicId or beforeItemPublicId must be provided",
+        "At least one of title, completed, dueDate, assignedMemberPublicId, index, afterItemPublicId or beforeItemPublicId must be provided",
       );
 
     const item = await assertFound(
@@ -270,13 +325,27 @@ export class ChecklistService {
 
     const previousTitle = item.title;
 
+    const assignedMemberPublicId = await resolveAssigneeOrThrow(
+      input.assignedMemberPublicId,
+      workspaceId,
+    );
+
     let updatedItem;
 
-    if (input.title !== undefined || input.completed !== undefined) {
+    if (
+      input.title !== undefined ||
+      input.completed !== undefined ||
+      input.dueDate !== undefined ||
+      assignedMemberPublicId !== undefined
+    ) {
       updatedItem = await checklistRepo.updateItemById(db, {
         id: item.id,
         title: input.title,
         completed: input.completed,
+        ...(input.dueDate !== undefined ? { dueDate: input.dueDate } : {}),
+        ...(assignedMemberPublicId !== undefined
+          ? { assignedMemberPublicId }
+          : {}),
       });
     }
 
@@ -315,7 +384,7 @@ export class ChecklistService {
       item.checklist.card.publicId,
     );
 
-    return updatedItem;
+    return toChecklistItemResponse(updatedItem);
   }
 
   async deleteItem(input: { checklistItemPublicId: string; userId: string }) {

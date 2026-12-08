@@ -50,6 +50,8 @@ export function NewChecklistForm({ cardPublicId }: { cardPublicId: string }) {
               publicId: string;
               title: string;
               completed: boolean;
+              dueDate: string | null;
+              assignedMemberPublicId: string | null;
               index: number;
             }[],
           };

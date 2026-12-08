@@ -1,14 +1,19 @@
 {
-  "25fAUC": {
-    "placeholders": {},
+  "5-avmR": {
+    "message": " ({failedCount} failed)",
+    "placeholders": {
+      "failedCount": [
+        "failedCount"
+      ]
+    },
     "comments": [],
     "origin": [
       [
-        null,
-        33
+        "src/views/card/components/AttachmentUpload.tsx",
+        189
       ]
     ],
-    "obsolete": true
+    "translation": ""
   },
   "X0N0PA": {
     "message": " (edited)",
@@ -66,22 +71,24 @@
     ],
     "translation": "{0, plural, one {# liste} other {# liste}}"
   },
-  "J_hVSQ": {
-    "message": "{0}",
+  "LmFLot": {
+    "message": "{0} – {1}",
     "placeholders": {
       "0": [
-        "isTemplate ? \"Templates\" : \"Boards\""
+        "format(first, \"d MMM\", { locale: dateLocale })"
+      ],
+      "1": [
+        "format(last, \"d MMM yyyy\", { locale: dateLocale })"
       ]
     },
     "comments": [],
     "origin": [
       [
-        "src/views/boards/index.tsx",
-        62
+        "src/views/board/components/TimelineView.tsx",
+        120
       ]
     ],
-    "translation": "{0}",
-    "obsolete": true
+    "translation": ""
   },
   "JArWcF": {
     "message": "{0} | {1}",
@@ -103,7 +110,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "{0} | {1}"
@@ -140,6 +147,22 @@
     ],
     "translation": "Son tarihi gelen {0} kart"
   },
+  "hBzxvK": {
+    "message": "{0} files uploaded successfully.",
+    "placeholders": {
+      "0": [
+        "sorted.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        65
+      ]
+    ],
+    "translation": ""
+  },
   "mU-M00": {
     "message": "{0} has been added to your favorites.",
     "placeholders": {
@@ -151,7 +174,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        77
       ]
     ],
     "translation": "{0} favorilerinize eklendi."
@@ -167,7 +190,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        78
       ]
     ],
     "translation": "{0} favorilerinizden kaldırıldı."
@@ -183,7 +206,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        558
       ]
     ],
     "translation": "{0} etiket"
@@ -199,7 +222,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        863
+        895
       ]
     ],
     "translation": "{0} bulunamadı"
@@ -252,40 +275,6 @@
     ],
     "translation": "{boardCount, plural, one {Panoyu içe aktar (1)} other {Panoları içe aktar ({boardCount})}}"
   },
-  "7sdSkl": {
-    "message": "{magicLinkRecipient} adresine bir bağlantı gönderdik",
-    "placeholders": {
-      "magicLinkRecipient": [
-        "magicLinkRecipient"
-      ]
-    },
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        60
-      ]
-    ],
-    "translation": "{magicLinkRecipient} adresine bir bağlantı gönderdik",
-    "obsolete": true
-  },
-  "jbGGzf": {
-    "message": "{partnerName} lisansınızı etkinleştirmek için giriş yapın veya hesap oluşturun",
-    "placeholders": {
-      "partnerName": [
-        "partnerName"
-      ]
-    },
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        62
-      ]
-    ],
-    "translation": "{partnerName} lisansınızı etkinleştirmek için giriş yapın veya hesap oluşturun",
-    "obsolete": true
-  },
   "yndBF-": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
     "placeholders": {
@@ -302,19 +291,6 @@
     ],
     "translation": "{projectCount, plural, one {Projeyi içe aktar (1)} other {Projeleri içe aktar ({projectCount})}}"
   },
-  "9lFfqv": {
-    "message": "/month",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        207
-      ]
-    ],
-    "translation": "/ay",
-    "obsolete": true
-  },
   "h_eDNV": {
     "message": "+ {overflowCount} more",
     "placeholders": {
@@ -330,19 +306,6 @@
       ]
     ],
     "translation": "+ {overflowCount} tane daha"
-  },
-  "aelko-": {
-    "message": "<1>Çalışma alanı ayarlarınıza</1> gidip Pro çalışma alanı aboneliği satın alarak <0>kan.bn/kan</0> gibi özel bir çalışma alanı URL'si edinebilirsiniz. Tüm abonelikler projenin geliştirilmesine destek olur!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        67
-      ]
-    ],
-    "translation": "<1>Çalışma alanı ayarlarınıza</1> gidip Pro çalışma alanı aboneliği satın alarak <0>kan.bn/kan</0> gibi özel bir çalışma alanı URL'si edinebilirsiniz. Tüm abonelikler projenin geliştirilmesine destek olur!",
-    "obsolete": true
   },
   "be30i9": {
     "message": "$0",
@@ -404,19 +367,6 @@
     ],
     "translation": "1 kullanıcı"
   },
-  "o8adVG": {
-    "message": "10mb file uploads",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        172
-      ]
-    ],
-    "translation": "10mb dosya yüklemeleri",
-    "obsolete": true
-  },
   "zeHgZY": {
     "message": "10MB file uploads",
     "placeholders": {},
@@ -428,36 +378,6 @@
       ]
     ],
     "translation": "10MB dosya yüklemeleri"
-  },
-  "gkxGkF": {
-    "message": "14 day free trial · Switch plans or cancel anytime",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        67
-      ],
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        214
-      ]
-    ],
-    "translation": "14 günlük ücretsiz deneme · İstediğiniz zaman plan değiştirin veya iptal edin",
-    "obsolete": true
-  },
-  "veIDCY": {
-    "message": "14 günlük ücretsiz denemeyi başlat",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        113
-      ]
-    ],
-    "translation": "14 günlük ücretsiz denemeyi başlat",
-    "obsolete": true
   },
   "31OyXI": {
     "message": "14-day free trial · cancel anytime",
@@ -501,20 +421,20 @@
         12
       ]
     ],
-    "translation": "404 - Sayfa Bulunamadı | kan.bn"
+    "translation": "404 - Sayfa Bulunamadı | kan.bn",
+    "obsolete": true
   },
-  "_rn4RE": {
-    "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
+  "KTnP2A": {
+    "message": "404 - Page Not Found | kanlibre",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/home/index.tsx",
-        74
+        "src/pages/404.tsx",
+        12
       ]
     ],
-    "translation": "İşlerinizi düzenlemenize, ilerlemeyi takip etmenize ve sonuç almanıza yardımcı olan güçlü ve esnek bir kanban uygulaması—hepsi tek bir yerde.",
-    "obsolete": true
+    "translation": ""
   },
   "CK1KoJ": {
     "message": "A simpler, faster alternative to Trello.",
@@ -528,61 +448,17 @@
     ],
     "translation": "Trello'ya daha basit ve daha hızlı bir alternatif."
   },
-  "YaZDYI": {
-    "message": "Abonelik yükseltilirken hata oluştu",
+  "MjnKJa": {
+    "message": "Accent used for this workspace across the app.",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        43
-      ]
-    ],
-    "translation": "Abonelik yükseltilirken hata oluştu",
-    "obsolete": true
-  },
-  "SMaFdc": {
-    "message": "Abonelikten çık",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        68
-      ],
-      [
-        "src/pages/unsubscribe/index.tsx",
-        93
-      ]
-    ],
-    "translation": "Abonelikten çık",
-    "obsolete": true
-  },
-  "jDRt4n": {
-    "message": "Abonelikten çıkmak istiyor musunuz?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
+        "src/views/settings/WorkspaceSettings.tsx",
         78
       ]
     ],
-    "translation": "Abonelikten çıkmak istiyor musunuz?",
-    "obsolete": true
-  },
-  "raHesj": {
-    "message": "Abonelikten çıktınız!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        98
-      ]
-    ],
-    "translation": "Abonelikten çıktınız!",
-    "obsolete": true
+    "translation": ""
   },
   "AeXO77": {
     "message": "Account",
@@ -632,32 +508,6 @@
     ],
     "translation": "İşlemler"
   },
-  "JEt3q7": {
-    "message": "Activate | kan.bn",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        46
-      ]
-    ],
-    "translation": "Etkinleştir | kan.bn",
-    "obsolete": true
-  },
-  "mkehy7": {
-    "message": "Activate your account",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        56
-      ]
-    ],
-    "translation": "Hesabınızı etkinleştirin",
-    "obsolete": true
-  },
   "F6pfE9": {
     "message": "Active",
     "placeholders": {},
@@ -685,7 +535,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        546
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -718,19 +568,6 @@
     ],
     "translation": "Etkinlik günlükleri"
   },
-  "UGCIzB": {
-    "message": "Add / edit label",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        54
-      ]
-    ],
-    "translation": "Etiket ekle / düzenle",
-    "obsolete": true
-  },
   "B3xxao": {
     "message": "Add a card",
     "placeholders": {},
@@ -750,7 +587,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        158
+        160
       ]
     ],
     "translation": "Öğe ekle..."
@@ -809,10 +646,6 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentUpload.tsx",
-        116
-      ],
-      [
         "src/views/card/components/Dropdown.tsx",
         129
       ]
@@ -825,8 +658,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/card/components/AttachmentUpload.tsx",
+        174
+      ],
+      [
         "src/views/card/components/Checklists.tsx",
-        202
+        204
       ]
     ],
     "translation": "Kontrol listesi öğesi ekle"
@@ -847,47 +684,17 @@
     ],
     "translation": "Yorum ekle..."
   },
-  "ngBZOd": {
-    "message": "Add comment... (type '/' to open commands or '@' to mention)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/card/components/Comment.tsx",
-        190
-      ],
-      [
-        "src/views/card/components/NewCommentForm.tsx",
-        94
-      ]
-    ],
-    "translation": "Yorum ekle... (komutları açmak için '/' veya bahsetmek için '@' yazın)",
-    "obsolete": true
-  },
-  "tsqtLt": {
-    "message": "Add description...",
+  "cw0Ria": {
+    "message": "Add description... (Markdown + $LaTeX$ supported)",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/components/Editor.tsx",
-        492
+        511
       ]
     ],
-    "translation": "Açıklama ekle..."
-  },
-  "gL_7jw": {
-    "message": "Add description... (type '/' to open commands or '@' to mention)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Editor.tsx",
-        487
-      ]
-    ],
-    "translation": "Açıklama ekle... (komutları açmak için '/' veya bahsetmek için '@' yazın)",
-    "obsolete": true
+    "translation": ""
   },
   "abUZlY": {
     "message": "Add details...",
@@ -896,7 +703,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        179
+        275
       ]
     ],
     "translation": "Ayrıntı ekle..."
@@ -948,7 +755,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        224
       ]
     ],
     "translation": "Favorilere ekle"
@@ -1127,7 +934,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        74
       ]
     ],
     "translation": "Favorilere eklendi"
@@ -1271,6 +1078,18 @@
     ],
     "translation": "MCP üzerinden yapay zeka ajanları"
   },
+  "xCF4Iu": {
+    "message": "All cards have due dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        286
+      ]
+    ],
+    "translation": ""
+  },
   "h2ztFt": {
     "message": "All Free features +",
     "placeholders": {},
@@ -1338,7 +1157,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        102
       ]
     ],
     "translation": "Çalışma alanı üyelerinin birbirlerinin e-posta adreslerini görmesine izin ver"
@@ -1539,6 +1358,18 @@
     ],
     "translation": "Başvuru sahipleri"
   },
+  "DB8zMK": {
+    "message": "Apply",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        356
+      ]
+    ],
+    "translation": ""
+  },
   "yb_fjw": {
     "message": "Approval",
     "placeholders": {},
@@ -1558,7 +1389,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        204
       ]
     ],
     "translation": "Panoyu arşivle"
@@ -1606,7 +1437,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        161
       ]
     ],
     "translation": "Arşivlenmiş kartlar"
@@ -1803,6 +1634,30 @@
     ],
     "translation": "Ajanınıza sorun…"
   },
+  "8S050t": {
+    "message": "Assign checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        293
+      ]
+    ],
+    "translation": ""
+  },
+  "lXGdbb": {
+    "message": "Assigned",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        224
+      ]
+    ],
+    "translation": ""
+  },
   "PyYD_v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
@@ -1838,14 +1693,26 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        621
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        622
       ]
     ],
     "translation": "Dosya ekle"
+  },
+  "wa4ao7": {
+    "message": "Attach image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        198
+      ]
+    ],
+    "translation": ""
   },
   "iVIGZb": {
     "message": "Attachment uploaded",
@@ -1854,10 +1721,34 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        38
+        61
       ]
     ],
     "translation": "Ek yüklendi"
+  },
+  "66npCv": {
+    "message": "Attachment URL copied to clipboard",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        193
+      ]
+    ],
+    "translation": ""
+  },
+  "HtaFSZ": {
+    "message": "Attachments uploaded",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        61
+      ]
+    ],
+    "translation": ""
   },
   "1rWxEw": {
     "message": "Awaiting Customer",
@@ -1882,6 +1773,74 @@
       ]
     ],
     "translation": "Geri"
+  },
+  "6JA6R_": {
+    "message": "Backdrop for screens outside boards. Tick boards to also use it where a board has no wallpaper of its own.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        51
+      ]
+    ],
+    "translation": ""
+  },
+  "GtJbUa": {
+    "message": "Background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        429
+      ]
+    ],
+    "translation": ""
+  },
+  "UEjkDK": {
+    "message": "Background reset",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        304
+      ]
+    ],
+    "translation": ""
+  },
+  "nmTM9F": {
+    "message": "Background set for this session",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        253
+      ]
+    ],
+    "translation": ""
+  },
+  "lsRTEs": {
+    "message": "Background updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        253
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        261
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        293
+      ]
+    ],
+    "translation": ""
   },
   "KNKCTb": {
     "message": "Backlog",
@@ -2023,18 +1982,17 @@
     ],
     "translation": "Faturalandırma portalı"
   },
-  "6mbe4b": {
-    "message": "Bireyler",
+  "wsPpyh": {
+    "message": "Block Math (LaTeX)",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/pricing/components/Pricing.tsx",
-        28
+        "src/components/Editor.tsx",
+        430
       ]
     ],
-    "translation": "Bireyler",
-    "obsolete": true
+    "translation": ""
   },
   "OLMhPm": {
     "message": "Blockquote",
@@ -2043,7 +2001,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        414
       ]
     ],
     "translation": "Alıntı bloğu"
@@ -2071,7 +2029,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        835
+        862
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2079,7 +2037,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2095,10 +2053,54 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        63
       ]
     ],
     "translation": "Pano arşivlendi"
+  },
+  "cBBSNH": {
+    "message": "Board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        797
+      ]
+    ],
+    "translation": ""
+  },
+  "XY1vAO": {
+    "message": "Board background image set.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        255
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        262
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        294
+      ]
+    ],
+    "translation": ""
+  },
+  "v6akRA": {
+    "message": "Board background restored to default.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        305
+      ]
+    ],
+    "translation": ""
   },
   "UVGutp": {
     "message": "Board labels",
@@ -2131,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        150
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2175,7 +2177,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        853
+        885
       ]
     ],
     "translation": "Pano adı"
@@ -2223,7 +2225,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        253
       ]
     ],
     "translation": "Pano seçenekleri"
@@ -2247,7 +2249,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        64
       ]
     ],
     "translation": "Pano arşivden çıkarıldı"
@@ -2283,7 +2285,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        123
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2356,6 +2358,10 @@
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         157
+      ],
+      [
+        "src/views/settings/AccountSettings.tsx",
+        67
       ]
     ],
     "translation": "Panolar"
@@ -2383,19 +2389,6 @@
       ]
     ],
     "translation": "Beyin fırtınası"
-  },
-  "ssK7k-": {
-    "message": "Bu lisans anahtarı bulunamadı. Lütfen destek ekibiyle iletişime geçin.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        121
-      ]
-    ],
-    "translation": "Bu lisans anahtarı bulunamadı. Lütfen destek ekibiyle iletişime geçin.",
-    "obsolete": true
   },
   "vXemf6": {
     "message": "Bug",
@@ -2428,36 +2421,10 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        401
+        404
       ]
     ],
     "translation": "Madde İşaretli Liste"
-  },
-  "8AwlaR": {
-    "message": "Büyümeye hazır ekipler için sınırsız üye ve özel çalışma alanı kullanıcı adı.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/select-plan/index.tsx",
-        99
-      ]
-    ],
-    "translation": "Büyümeye hazır ekipler için sınırsız üye ve özel çalışma alanı kullanıcı adı.",
-    "obsolete": true
-  },
-  "Ws-3X-": {
-    "message": "Büyüyen ekipler için sınırsız koltuk ve gelişmiş özellikler.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        75
-      ]
-    ],
-    "translation": "Büyüyen ekipler için sınırsız koltuk ve gelişmiş özellikler.",
-    "obsolete": true
   },
   "aC1R98": {
     "message": "by {archivedByName}",
@@ -2486,32 +2453,6 @@
       ]
     ],
     "translation": "Takvim"
-  },
-  "LTGE7Y": {
-    "message": "Çalışma alanı başarıyla oluşturuldu. Daha sonra ayarlardan yükseltebilirsiniz.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/NewWorkspaceForm.tsx",
-        147
-      ]
-    ],
-    "translation": "Çalışma alanı başarıyla oluşturuldu. Daha sonra ayarlardan yükseltebilirsiniz.",
-    "obsolete": true
-  },
-  "uZg2-w": {
-    "message": "Çalışma alanınıza sadece aylık $29 karşılığında süper güç katın. Şunları elde edeceksiniz:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        59
-      ]
-    ],
-    "translation": "Çalışma alanınıza sadece aylık $29 karşılığında süper güç katın. Şunları elde edeceksiniz:",
-    "obsolete": true
   },
   "t6FvJH": {
     "message": "Can add comments",
@@ -2988,7 +2929,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "Kart"
@@ -3056,7 +2997,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        951
+        983
       ]
     ],
     "translation": "Kart taşındı"
@@ -3068,11 +3009,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        418
       ],
       [
         "src/views/card/index.tsx",
-        479
+        480
       ]
     ],
     "translation": "Kart bulunamadı"
@@ -3104,7 +3045,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        415
       ]
     ],
     "translation": "Kart başlığı"
@@ -3165,6 +3106,34 @@
     ],
     "translation": "Arşivlediğiniz kartlar burada görünecek."
   },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        193
+      ]
+    ],
+    "translation": ""
+  },
+  "yCYQc7": {
+    "message": "Change board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        418
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        419
+      ]
+    ],
+    "translation": ""
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3172,11 +3141,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        107
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        119
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3196,7 +3165,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        57
+        99
       ]
     ],
     "translation": "Uygulama yazı tipi boyutunu değiştirin."
@@ -3208,7 +3177,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        92
       ]
     ],
     "translation": "Dil tercihlerinizi değiştirin."
@@ -3245,19 +3214,6 @@
     ],
     "translation": "Değişiklik günlüğü"
   },
-  "pFGfsR": {
-    "message": "Check out some of our favorite open source projects.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/oss-friends/index.tsx",
-        30
-      ]
-    ],
-    "translation": "En sevdiğimiz açık kaynaklı projelerden bazılarına göz atın.",
-    "obsolete": true
-  },
   "5IXWmO": {
     "message": "Check your inbox",
     "placeholders": {},
@@ -3285,7 +3241,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        134
+        136
       ]
     ],
     "translation": "Kontrol listesi adı"
@@ -3374,6 +3330,18 @@
     ],
     "translation": "Özel izinleri temizle"
   },
+  "UAzNjT": {
+    "message": "Clear date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        389
+      ]
+    ],
+    "translation": ""
+  },
   "u8JHrO": {
     "message": "Clear filters",
     "placeholders": {},
@@ -3417,7 +3385,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        295
       ],
       [
         "src/components/WhatsNew.tsx",
@@ -3425,7 +3393,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        426
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3433,7 +3401,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        409
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3457,7 +3425,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        419
       ]
     ],
     "translation": "Kod Bloğu"
@@ -3497,19 +3465,6 @@
       ]
     ],
     "translation": "İş birliği"
-  },
-  "AUYALh": {
-    "message": "Coming soon",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        67
-      ]
-    ],
-    "translation": "Çok yakında",
-    "obsolete": true
   },
   "dYbQ1T": {
     "message": "Comment options",
@@ -3690,19 +3645,6 @@
       ]
     ],
     "translation": "Trello'yu bağla"
-  },
-  "sDLCvT": {
-    "message": "Connect your favorite tools to streamline your workflow.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        122
-      ]
-    ],
-    "translation": "İş akışınızı kolaylaştırmak için en sevdiğiniz araçları bağlayın.",
-    "obsolete": true
   },
   "MCIXdZ": {
     "message": "Connect your GitHub account to import projects.",
@@ -3887,7 +3829,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        134
       ]
     ],
     "translation": "Pano bağlantısını kopyala"
@@ -3908,57 +3850,17 @@
     ],
     "translation": "Kart bağlantısını kopyala"
   },
-  "0utuU6": {
-    "message": "Copy checklists",
+  "y1eoq1": {
+    "message": "Copy link",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        251
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        244
       ]
     ],
-    "translation": "Kontrol listelerini kopyala",
-    "obsolete": true
-  },
-  "fDQ7hA": {
-    "message": "Copy labels",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        215
-      ]
-    ],
-    "translation": "Etiketleri kopyala",
-    "obsolete": true
-  },
-  "1bJKhj": {
-    "message": "Copy link to card",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        66
-      ]
-    ],
-    "translation": "Kartın bağlantısını kopyala",
-    "obsolete": true
-  },
-  "uvH2xS": {
-    "message": "Copy members",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        233
-      ]
-    ],
-    "translation": "Üyeleri kopyala",
-    "obsolete": true
+    "translation": ""
   },
   "FO91Ip": {
     "message": "Copy public link",
@@ -3967,7 +3869,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        141
       ]
     ],
     "translation": "Herkese açık bağlantıyı kopyala"
@@ -4000,6 +3902,18 @@
     ],
     "translation": "Temel özellikler"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        125
+      ]
+    ],
+    "translation": ""
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -4027,7 +3941,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        653
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -4055,7 +3969,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        664
       ]
     ],
     "translation": "Kart oluştur"
@@ -4067,7 +3981,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        151
+        153
       ]
     ],
     "translation": "Kontrol listesi oluştur"
@@ -4171,7 +4085,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        520
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4187,11 +4101,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        159
+        165
       ],
       [
         "src/views/board/index.tsx",
-        1016
+        1061
       ]
     ],
     "translation": "Yeni liste oluştur"
@@ -4231,7 +4145,7 @@
       ],
       [
         "src/components/WorkspaceMenu.tsx",
-        184
+        209
       ]
     ],
     "translation": "Çalışma alanı oluştur"
@@ -4292,6 +4206,18 @@
     ],
     "translation": "Avatarınızı kırpın"
   },
+  "FY-WNz": {
+    "message": "Current board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        317
+      ]
+    ],
+    "translation": ""
+  },
   "MtNNDo": {
     "message": "Current list",
     "placeholders": {},
@@ -4315,6 +4241,18 @@
       ]
     ],
     "translation": "Mevcut parola gereklidir"
+  },
+  "BnJsqB": {
+    "message": "Custom background active",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        361
+      ]
+    ],
+    "translation": ""
   },
   "nqdIhs": {
     "message": "Custom board templates",
@@ -4352,23 +4290,6 @@
     ],
     "translation": "Özel SLA"
   },
-  "7RpHg_": {
-    "message": "Custom username",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        180
-      ],
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        181
-      ]
-    ],
-    "translation": "Özel kullanıcı adı",
-    "obsolete": true
-  },
   "5Y8Qur": {
     "message": "Custom usernames require upgrading to a Team plan",
     "placeholders": {},
@@ -4396,19 +4317,6 @@
       ]
     ],
     "translation": "Özel çalışma alanı URL'si"
-  },
-  "OwneeH": {
-    "message": "Custom workspace username",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        58
-      ]
-    ],
-    "translation": "Özel çalışma alanı kullanıcı adı",
-    "obsolete": true
   },
   "n-xLOH": {
     "message": "Customer Support",
@@ -4438,6 +4346,18 @@
     ],
     "translation": "Koyu"
   },
+  "mYGY3B": {
+    "message": "Date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        345
+      ]
+    ],
+    "translation": ""
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -4462,19 +4382,6 @@
     ],
     "translation": "Size özel hesap yöneticisi"
   },
-  "P8Cunr": {
-    "message": "Default username",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        179
-      ]
-    ],
-    "translation": "Varsayılan kullanıcı adı",
-    "obsolete": true
-  },
   "cnGeoo": {
     "message": "Delete",
     "placeholders": {},
@@ -4495,6 +4402,10 @@
       [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         51
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        254
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -4526,11 +4437,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        84
+        126
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        134
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4546,7 +4457,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        235
       ]
     ],
     "translation": "Panoyu sil"
@@ -4578,7 +4489,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        193
+        195
       ]
     ],
     "translation": "Kontrol listesini sil"
@@ -4614,7 +4525,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        235
       ]
     ],
     "translation": "Şablonu sil"
@@ -4642,11 +4553,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        115
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        124
       ]
     ],
     "translation": "Çalışma alanını sil"
@@ -4798,7 +4709,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        37
+        79
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4911,19 +4822,6 @@
     ],
     "translation": "Dokümantasyon"
   },
-  "aiHZVP": {
-    "message": "Dokümanları görüntüle",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        67
-      ]
-    ],
-    "translation": "Dokümanları görüntüle",
-    "obsolete": true
-  },
   "vUr5JT": {
     "message": "Don't have an account? <0><1>Sign up</1></0>",
     "placeholders": {},
@@ -4968,6 +4866,18 @@
     ],
     "translation": "Bitti"
   },
+  "mzI_c-": {
+    "message": "Download",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        237
+      ]
+    ],
+    "translation": ""
+  },
   "R3FsF4": {
     "message": "Download failed",
     "placeholders": {},
@@ -4975,10 +4885,34 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        153
       ]
     ],
     "translation": "İndirme başarısız oldu"
+  },
+  "NTFscZ": {
+    "message": "Drag images here, paste from clipboard, or browse",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        187
+      ]
+    ],
+    "translation": ""
+  },
+  "Bj3dQe": {
+    "message": "Drop images to attach",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        186
+      ]
+    ],
+    "translation": ""
   },
   "XicmhT": {
     "message": "Due date",
@@ -4995,11 +4929,11 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        575
       ],
       [
         "src/views/card/index.tsx",
-        147
+        148
       ]
     ],
     "translation": "Bitiş tarihi"
@@ -5052,19 +4986,6 @@
     ],
     "translation": "Yarın bitiyor"
   },
-  "euc6Ns": {
-    "message": "Duplicate",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        279
-      ]
-    ],
-    "translation": "Çoğalt",
-    "obsolete": true
-  },
   "BTDPLo": {
     "message": "Duplicate card",
     "placeholders": {},
@@ -5080,32 +5001,6 @@
       ]
     ],
     "translation": "Kartı çoğalt"
-  },
-  "06EQqT": {
-    "message": "Duplicating…",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        279
-      ]
-    ],
-    "translation": "Çoğaltılıyor…",
-    "obsolete": true
-  },
-  "86XI28": {
-    "message": "E-posta tercihlerinizi onaylayın:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        81
-      ]
-    ],
-    "translation": "E-posta tercihlerinizi onaylayın:",
-    "obsolete": true
   },
   "ePK91l": {
     "message": "Edit",
@@ -5146,7 +5041,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        188
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -5270,7 +5165,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        40
+        82
       ]
     ],
     "translation": "E-posta"
@@ -5310,23 +5205,10 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        101
       ]
     ],
     "translation": "E-posta görünürlüğü"
-  },
-  "bFREhu": {
-    "message": "End of list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        194
-      ]
-    ],
-    "translation": "Listenin sonu",
-    "obsolete": true
   },
   "SUXBxp": {
     "message": "Engineering",
@@ -5704,19 +5586,6 @@
     ],
     "translation": "Profil resmi yüklenirken hata oluştu"
   },
-  "J9-zIR": {
-    "message": "Etkinleştirme sırasında bir şeyler ters gitti. Lütfen tekrar deneyin.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        73
-      ]
-    ],
-    "translation": "Etkinleştirme sırasında bir şeyler ters gitti. Lütfen tekrar deneyin.",
-    "obsolete": true
-  },
   "tst44n": {
     "message": "Events",
     "placeholders": {},
@@ -5892,7 +5761,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        45
+        74
       ]
     ],
     "translation": "Ek yüklenemedi. Lütfen tekrar deneyin."
@@ -6045,19 +5914,6 @@
     ],
     "translation": "Filtreler"
   },
-  "l31EoQ": {
-    "message": "Find answers to common questions about Kan. Can't find what you're looking for? Feel free to <0>contact us</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        150
-      ]
-    ],
-    "translation": "Kan hakkında sık sorulan sorulara yanıt bulun. Aradığınızı bulamadınız mı? Bizimle <0>iletişime geçmekten</0> çekinmeyin.",
-    "obsolete": true
-  },
   "Hd6x1U": {
     "message": "Find it under Archived cards in the board's menu.",
     "placeholders": {},
@@ -6089,23 +5945,10 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        56
+        98
       ]
     ],
     "translation": "Yazı tipi boyutu"
-  },
-  "-3TYXa": {
-    "message": "For long-term sustainability, we recognise all good open source projects need a source of revenue. Ours comes from the paid cloud offering for workspaces with multiple users and for custom workspace slugs. There's no obligation to use it, and you can self-host the software on your own infrastructure free of charge.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        41
-      ]
-    ],
-    "translation": "Uzun vadeli sürdürülebilirlik için, tüm iyi açık kaynak projelerinin bir gelir kaynağına ihtiyaç duyduğunun farkındayız. Bizim gelirimiz, birden fazla kullanıcılı çalışma alanları ve özel çalışma alanı slug'ları için sunulan ücretli bulut hizmetinden geliyor. Bu hizmeti kullanma zorunluluğu yoktur; yazılımı kendi altyapınızda ücretsiz olarak barındırabilirsiniz.",
-    "obsolete": true
   },
   "GbjlZL": {
     "message": "Forgot password | kan.bn",
@@ -6117,7 +5960,20 @@
         58
       ]
     ],
-    "translation": "Şifremi unuttum | kan.bn"
+    "translation": "Şifremi unuttum | kan.bn",
+    "obsolete": true
+  },
+  "emHWRt": {
+    "message": "Forgot password | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/forgot-password/index.tsx",
+        58
+      ]
+    ],
+    "translation": ""
   },
   "UNMVei": {
     "message": "Forgot password?",
@@ -6306,7 +6162,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        998
+        1043
       ]
     ],
     "translation": "Yeni bir liste oluşturarak başlayın"
@@ -6322,32 +6178,6 @@
       ]
     ],
     "translation": "Ücretsiz olarak başlayın"
-  },
-  "oW13KZ": {
-    "message": "Get started for free today",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Cta.tsx",
-        54
-      ]
-    ],
-    "translation": "Bugün ücretsiz olarak başlayın",
-    "obsolete": true
-  },
-  "rD6UIt": {
-    "message": "Get started on Cloud",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        78
-      ]
-    ],
-    "translation": "Cloud'da başlayın",
-    "obsolete": true
   },
   "7hktsm": {
     "message": "Getting started",
@@ -6580,7 +6410,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        379
+        382
       ]
     ],
     "translation": "Başlık 1"
@@ -6592,7 +6422,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        385
+        388
       ]
     ],
     "translation": "Başlık 2"
@@ -6604,27 +6434,10 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        391
+        394
       ]
     ],
     "translation": "Başlık 3"
-  },
-  "c3b0B0": {
-    "message": "Hemen Başlayın",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        31
-      ],
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        49
-      ]
-    ],
-    "translation": "Hemen Başlayın",
-    "obsolete": true
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -6674,19 +6487,6 @@
     ],
     "translation": "Yapay zekâ ajanları Kan ile nasıl çalışır?"
   },
-  "WI4eGo": {
-    "message": "How do I get a custom URL?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        64
-      ]
-    ],
-    "translation": "Özel URL'yi nasıl alabilirim?",
-    "obsolete": true
-  },
   "yV7o5I": {
     "message": "How do I import my Trello boards?",
     "placeholders": {},
@@ -6711,19 +6511,6 @@
     ],
     "translation": "Ekip üyelerini nasıl davet edebilirim?"
   },
-  "KuSt9W": {
-    "message": "How do I self-host?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        124
-      ]
-    ],
-    "translation": "Kendi sunucumda nasıl barındırabilirim?",
-    "obsolete": true
-  },
   "jyxL4H": {
     "message": "How does the free trial work?",
     "placeholders": {},
@@ -6735,19 +6522,6 @@
       ]
     ],
     "translation": "Ücretsiz deneme nasıl işliyor?"
-  },
-  "UeDFpo": {
-    "message": "How is the project funded?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        38
-      ]
-    ],
-    "translation": "Proje nasıl finanse ediliyor?",
-    "obsolete": true
   },
   "6S8zjx": {
     "message": "https://www.youtube.com/watch?v=...",
@@ -6837,18 +6611,17 @@
     ],
     "translation": "Bu sayfayı geliştirmeye yönelik fikirler..."
   },
-  "ANyn0x": {
-    "message": "İhtiyacınız olan her şey, sonsuza dek ücretsiz. Sınırsız pano, sınırsız liste, sınırsız kart. İstediğiniz zaman yükseltin.",
+  "xYrhQc": {
+    "message": "Image too large",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/pricing/components/Pricing.tsx",
-        33
+        "src/views/board/components/BoardBackground.tsx",
+        269
       ]
     ],
-    "translation": "İhtiyacınız olan her şey, sonsuza dek ücretsiz. Sınırsız pano, sınırsız liste, sınırsız kart. İstediğiniz zaman yükseltin.",
-    "obsolete": true
+    "translation": ""
   },
   "l3s5ri": {
     "message": "Import",
@@ -6934,19 +6707,6 @@
     ],
     "translation": "Trello'dan içe aktarma"
   },
-  "g2xBxu": {
-    "message": "Importing your Trello boards into Kan is easy. You can follow our step-by-step guide <0>here</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        49
-      ]
-    ],
-    "translation": "Trello panolarınızı Kan'a aktarmak çok kolay. Adım adım kılavuzumuzu <0>buradan</0> takip edebilirsiniz.",
-    "obsolete": true
-  },
   "02i3WU": {
     "message": "Imports",
     "placeholders": {},
@@ -7011,6 +6771,18 @@
     ],
     "translation": "Pasif"
   },
+  "8ILdxQ": {
+    "message": "Inline Math (LaTeX)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Editor.tsx",
+        424
+      ]
+    ],
+    "translation": ""
+  },
   "nbfdhU": {
     "message": "Integrations",
     "placeholders": {},
@@ -7070,6 +6842,18 @@
       ]
     ],
     "translation": "Geçersiz davet"
+  },
+  "sBZMWb": {
+    "message": "Invalid URL",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        283
+      ]
+    ],
+    "translation": ""
   },
   "MFKlMB": {
     "message": "Invite",
@@ -7175,32 +6959,6 @@
     ],
     "translation": "Üye davet etmek için Team planı gerekir. Çalışma alanınızı yükseltmek üzere yönlendirileceksiniz."
   },
-  "zt_6cS": {
-    "message": "İş birliği yapıp birlikte daha hızlı ilerlemek isteyen küçük ekipler için en iyisi.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/select-plan/index.tsx",
-        91
-      ]
-    ],
-    "translation": "İş birliği yapıp birlikte daha hızlı ilerlemek isteyen küçük ekipler için en iyisi.",
-    "obsolete": true
-  },
-  "UoSI-i": {
-    "message": "İş birliğine ihtiyaç duyan küçük ve büyüyen ekipler için en iyisi",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        53
-      ]
-    ],
-    "translation": "İş birliğine ihtiyaç duyan küçük ve büyüyen ekipler için en iyisi",
-    "obsolete": true
-  },
   "WozTuy": {
     "message": "Is Kan open source?",
     "placeholders": {},
@@ -7239,7 +6997,20 @@
         18
       ]
     ],
-    "translation": "Çalışma alanına katıl | kan.bn"
+    "translation": "Çalışma alanına katıl | kan.bn",
+    "obsolete": true
+  },
+  "6yakXw": {
+    "message": "Join workspace | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/invite/index.tsx",
+        18
+      ]
+    ],
+    "translation": ""
   },
   "wM8xd8": {
     "message": "Junior",
@@ -7305,19 +7076,6 @@
     ],
     "translation": "Kan, Trello'yu harika yapan sadeliği gereksiz karmaşıklık olmadan korur. Açık kaynaklıdır, yapay zeka ajanları için yerleşik bir MCP sunucusuna sahiptir ve pano sayısı gibi temel özellikleri ücretli planların arkasına kilitlemez."
   },
-  "LrcnbT": {
-    "message": "Kan'ı kendi altyapınızda barındırın. Verileri üzerinde tam kontrole ihtiyaç duyan kuruluşlar için idealdir.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        69
-      ]
-    ],
-    "translation": "Kan'ı kendi altyapınızda barındırın. Verileri üzerinde tam kontrole ihtiyaç duyan kuruluşlar için idealdir.",
-    "obsolete": true
-  },
   "HfhsLQ": {
     "message": "Kan's built-in MCP server lets agents work on your boards alongside your team.",
     "placeholders": {},
@@ -7342,32 +7100,6 @@
     ],
     "translation": "Ekipler ve ajanlar için Kanban"
   },
-  "Xjj_kS": {
-    "message": "Kanban reimagined",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        136
-      ]
-    ],
-    "translation": "Kanban'a yeni bir bakış",
-    "obsolete": true
-  },
-  "aWDhU5": {
-    "message": "Kanban, ekiple daha iyidir. İş birliği yapmak isteyen küçük ve büyüyen ekipler için mükemmel.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        51
-      ]
-    ],
-    "translation": "Kanban, ekiple daha iyidir. İş birliği yapmak isteyen küçük ve büyüyen ekipler için mükemmel.",
-    "obsolete": true
-  },
   "JbXXUW": {
     "message": "Keep in mind that this action is irreversible.",
     "placeholders": {},
@@ -7384,32 +7116,6 @@
     ],
     "translation": "Bu işlemin geri alınamaz olduğunu unutmayın."
   },
-  "vAR_I8": {
-    "message": "Kendi altyapınızda çalıştırın",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        72
-      ]
-    ],
-    "translation": "Kendi altyapınızda çalıştırın",
-    "obsolete": true
-  },
-  "ppaRWv": {
-    "message": "Kendi Sunucunda Barındır",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        64
-      ]
-    ],
-    "translation": "Kendi Sunucunda Barındır",
-    "obsolete": true
-  },
   "h7MgpO": {
     "message": "Keyboard Shortcuts",
     "placeholders": {},
@@ -7422,19 +7128,6 @@
     ],
     "translation": "Klavye Kısayolları"
   },
-  "-OhFss": {
-    "message": "Kullanım sınırı olmadan ücretsiz olarak başlayın. Ekip çalışması için ekibinizin büyüklüğüne uygun bir plana geçin.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        92
-      ]
-    ],
-    "translation": "Ücretsiz olarak, kullanım sınırı olmadan başlayın. İş birliği için ekibinizin boyutuna uygun bir plana geçin.",
-    "obsolete": true
-  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
@@ -7442,7 +7135,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        183
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7454,7 +7147,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        524
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7470,7 +7163,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        128
       ]
     ],
     "translation": "Etiketler"
@@ -7506,49 +7199,10 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        49
+        91
       ]
     ],
     "translation": "Dil"
-  },
-  "8Is1ih": {
-    "message": "Lansman teklifi",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        159
-      ]
-    ],
-    "translation": "Lansman teklifi",
-    "obsolete": true
-  },
-  "sDuhfK": {
-    "message": "Lansman teklifi: Pro ile sınırsız kullanıcı yalnızca $29/ay",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        98
-      ]
-    ],
-    "translation": "Lansman teklifi: Pro ile sınırsız kullanıcı yalnızca $29/ay",
-    "obsolete": true
-  },
-  "EEHmPC": {
-    "message": "Lansman teklifi: Pro ile sınırsız üye edinin",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/members/index.tsx",
-        276
-      ]
-    ],
-    "translation": "Lansman teklifi: Pro ile sınırsız üye edinin",
-    "obsolete": true
   },
   "k7rCa_": {
     "message": "Large",
@@ -7657,11 +7311,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        107
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         387
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        192
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7678,97 +7336,6 @@
     ],
     "translation": "Bağlantı kopyalandı"
   },
-  "HOMO91": {
-    "message": "Lisans anahtarı sağlanmadı. Lütfen etkinleştirmeyi tekrar deneyin.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        123
-      ]
-    ],
-    "translation": "Lisans anahtarı sağlanmadı. Lütfen etkinleştirmeyi tekrar deneyin.",
-    "obsolete": true
-  },
-  "aDzbuM": {
-    "message": "Lisans etkinleştirildi",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        112
-      ]
-    ],
-    "translation": "Lisans etkinleştirildi",
-    "obsolete": true
-  },
-  "K3LUJr": {
-    "message": "Lisans etkinleştirilemedi",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        126
-      ]
-    ],
-    "translation": "Lisans etkinleştirilemedi",
-    "obsolete": true
-  },
-  "r-dxEH": {
-    "message": "Lisans etkinleştirme sırasında bir şeyler ters gitti.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        129
-      ]
-    ],
-    "translation": "Lisans etkinleştirme sırasında bir şeyler ters gitti.",
-    "obsolete": true
-  },
-  "ygpeZ8": {
-    "message": "Lisansınız başarıyla etkinleştirildi.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        113
-      ]
-    ],
-    "translation": "Lisansınız başarıyla etkinleştirildi.",
-    "obsolete": true
-  },
-  "-A6Wuq": {
-    "message": "Lisansınız etkin değil. Lütfen hesabınızı kontrol edin.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        122
-      ]
-    ],
-    "translation": "Lisansınız etkin değil. Lütfen hesabınızı kontrol edin.",
-    "obsolete": true
-  },
-  "4dGN6E": {
-    "message": "Lisansınızı etkinleştirmek için giriş yapın veya hesap oluşturun",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        67
-      ]
-    ],
-    "translation": "Lisansınızı etkinleştirmek için giriş yapın veya hesap oluşturun",
-    "obsolete": true
-  },
   "2BBAbc": {
     "message": "List",
     "placeholders": {},
@@ -7780,7 +7347,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        119
       ]
     ],
     "translation": "Liste"
@@ -7891,7 +7458,20 @@
         34
       ]
     ],
-    "translation": "Giriş Yap | kan.bn"
+    "translation": "Giriş Yap | kan.bn",
+    "obsolete": true
+  },
+  "mFPkHD": {
+    "message": "Login | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/login/index.tsx",
+        34
+      ]
+    ],
+    "translation": ""
   },
   "nOhz3x": {
     "message": "Logout",
@@ -7916,19 +7496,6 @@
       ]
     ],
     "translation": "Uzun vadeli"
-  },
-  "RHZu7R": {
-    "message": "Loved by teams worldwide",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Testimonials.tsx",
-        235
-      ]
-    ],
-    "translation": "Dünya genelindeki ekiplerin favorisi",
-    "obsolete": true
   },
   "O9jVbx": {
     "message": "Low Priority",
@@ -7961,27 +7528,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        172
       ]
     ],
     "translation": "Şablon oluştur"
-  },
-  "hB02vO": {
-    "message": "Manage members",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMembersModal.tsx",
-        33
-      ],
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        42
-      ]
-    ],
-    "translation": "Üyeleri yönet",
-    "obsolete": true
   },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
@@ -8158,7 +7708,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        482
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8166,7 +7716,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        138
       ],
       [
         "src/views/members/index.tsx",
@@ -8283,32 +7833,6 @@
     ],
     "translation": "Şuraya taşı"
   },
-  "51UCsN": {
-    "message": "Move to another list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        48
-      ]
-    ],
-    "translation": "Başka bir listeye taşı",
-    "obsolete": true
-  },
-  "J4-OTA": {
-    "message": "Move to list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMoveListModal.tsx",
-        79
-      ]
-    ],
-    "translation": "Listeye taşı",
-    "obsolete": true
-  },
   "S3wq2O": {
     "message": "Move to workspace",
     "placeholders": {},
@@ -8316,7 +7840,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        215
       ]
     ],
     "translation": "Çalışma alanına taşı"
@@ -8491,7 +8015,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        410
       ]
     ],
     "translation": "Yeni kart"
@@ -8503,7 +8027,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        118
+        120
       ]
     ],
     "translation": "Yeni kontrol listesi"
@@ -8555,7 +8079,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        919
+        951
       ]
     ],
     "translation": "Yeni liste"
@@ -8692,6 +8216,18 @@
     ],
     "translation": "Gelecek hafta"
   },
+  "fOiTMr": {
+    "message": "Next weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        154
+      ]
+    ],
+    "translation": ""
+  },
   "_glL9Q": {
     "message": "No {0}",
     "placeholders": {
@@ -8780,18 +8316,17 @@
     ],
     "translation": "Süresi dolan kart yok"
   },
-  "OpNhRn": {
-    "message": "No credit card required",
+  "TSFysD": {
+    "message": "No cover",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/home/index.tsx",
-        88
+        "src/views/card/components/CoverSelector.tsx",
+        171
       ]
     ],
-    "translation": "Kredi kartı gerekmez",
-    "obsolete": true
+    "translation": ""
   },
   "MK16u2": {
     "message": "No dates",
@@ -8812,7 +8347,11 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        154
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        176
       ]
     ],
     "translation": "Bu ek için indirme URL'si mevcut değil."
@@ -8848,7 +8387,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        994
+        1039
       ]
     ],
     "translation": "Liste yok"
@@ -8860,7 +8399,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        999
+        1044
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
@@ -8929,6 +8468,18 @@
     ],
     "translation": "Yapılandırılmış webhook yok. Bildirim almak için bir webhook ekleyin."
   },
+  "1m5qrS": {
+    "message": "Not an image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        238
+      ]
+    ],
+    "translation": ""
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -8996,7 +8547,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        127
       ]
     ],
     "translation": "Hesabınızı sildiğinizde geri dönüş yoktur. Bu işlem geri alınamaz."
@@ -9008,7 +8559,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        116
       ]
     ],
     "translation": "Çalışma alanınızı sildiğinizde geri dönüş yoktur. Bu işlem geri alınamaz."
@@ -9025,6 +8576,18 @@
     ],
     "translation": "Panolarınızdan biri"
   },
+  "dqedNm": {
+    "message": "Open (show in finder)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        230
+      ]
+    ],
+    "translation": ""
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -9032,10 +8595,22 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        45
+        56
       ]
     ],
     "translation": "Komut menüsünü aç"
+  },
+  "FcfTPi": {
+    "message": "Open failed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        175
+      ]
+    ],
+    "translation": ""
   },
   "Alx2_L": {
     "message": "Open in new tab",
@@ -9097,19 +8672,6 @@
     ],
     "translation": "Açık kaynak dostları"
   },
-  "qfUS_w": {
-    "message": "Open Source Friends",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/oss-friends/index.tsx",
-        27
-      ]
-    ],
-    "translation": "Açık Kaynak Dostları",
-    "obsolete": true
-  },
   "BzEFor": {
     "message": "or",
     "placeholders": {},
@@ -9129,7 +8691,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        409
       ]
     ],
     "translation": "Sıralı Liste"
@@ -9146,22 +8708,17 @@
     ],
     "translation": "Güçlü filtreleme araçlarıyla kartları hızla düzenleyin ve bulun."
   },
-  "Un80BR": {
-    "message": "OSS Friends",
+  "OuMAAv": {
+    "message": "Other screens",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/home/components/Footer.tsx",
-        43
-      ],
-      [
-        "src/views/oss-friends/index.tsx",
-        21
+        "src/views/settings/AccountSettings.tsx",
+        68
       ]
     ],
-    "translation": "OSS Dostları",
-    "obsolete": true
+    "translation": ""
   },
   "ddrz1m": {
     "message": "Overdue",
@@ -9187,62 +8744,6 @@
     ],
     "translation": "Geçersiz kılmalar temizlendi"
   },
-  "GAD3Dx": {
-    "message": "Özel alan adı",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        74
-      ]
-    ],
-    "translation": "Özel alan adı",
-    "obsolete": true
-  },
-  "ZDPJBc": {
-    "message": "Özel kullanıcı adları için Pro plana yükseltme yapmanız gerekir",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/workspace-details/index.tsx",
-        241
-      ]
-    ],
-    "translation": "Özel kullanıcı adları için Pro plana yükseltme yapmanız gerekir",
-    "obsolete": true
-  },
-  "A42Dqn": {
-    "message": "Özel markalama",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        172
-      ],
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        83
-      ]
-    ],
-    "translation": "Özel marka kimliği",
-    "obsolete": true
-  },
-  "u2-JIh": {
-    "message": "Özel URL'ler için Pro plana yükseltme yapmanız gerekir",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/NewWorkspaceForm.tsx",
-        283
-      ]
-    ],
-    "translation": "Özel URL'ler için Pro plana yükseltme yapmanız gerekir",
-    "obsolete": true
-  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -9254,32 +8755,6 @@
       ]
     ],
     "translation": "Sayfa bulunamadı"
-  },
-  "YhvWXb": {
-    "message": "Pano analitiği",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        85
-      ]
-    ],
-    "translation": "Pano analitiği",
-    "obsolete": true
-  },
-  "TmvrjU": {
-    "message": "Pano URL'si en az 3 karakter uzunluğunda olmalıdır",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/UpdateBoardSlugForm.tsx",
-        42
-      ]
-    ],
-    "translation": "Pano URL'si en az 3 karakter uzunluğunda olmalıdır",
-    "obsolete": true
   },
   "Uworke": {
     "message": "Part-time",
@@ -9300,7 +8775,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        285
       ]
     ],
     "translation": "Parola zaten ayarlanmış"
@@ -9384,6 +8859,30 @@
       ]
     ],
     "translation": "Parolalar eşleşmiyor"
+  },
+  "A7Fj8s": {
+    "message": "Paste an https:// image URL or data URL.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        284
+      ]
+    ],
+    "translation": ""
+  },
+  "2SXFU_": {
+    "message": "Paste image URL...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        347
+      ]
+    ],
+    "translation": ""
   },
   "URAE3q": {
     "message": "Paused",
@@ -9621,6 +9120,18 @@
     ],
     "translation": "Platform"
   },
+  "lrPe65": {
+    "message": "Please choose an image file.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        239
+      ]
+    ],
+    "translation": ""
+  },
   "58AiWX": {
     "message": "Please confirm your new password",
     "placeholders": {},
@@ -9740,11 +9251,11 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        86
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        204
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9764,11 +9275,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        306
+        314
       ],
       [
         "src/views/board/index.tsx",
-        371
+        379
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9800,15 +9311,15 @@
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        86
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        80
+        118
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        110
+        148
       ],
       [
         "src/views/card/components/ChecklistNameInput.tsx",
@@ -9816,11 +9327,15 @@
       ],
       [
         "src/views/card/components/Checklists.tsx",
-        97
+        99
       ],
       [
         "src/views/card/components/Comment.tsx",
         92
+      ],
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        84
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -9852,11 +9367,11 @@
       ],
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        85
+        87
       ],
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        108
+        110
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
@@ -9864,11 +9379,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        239
       ],
       [
         "src/views/card/index.tsx",
-        252
+        253
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9960,11 +9475,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        112
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         179
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        199
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9989,18 +9508,17 @@
     ],
     "translation": "Lütfen tekrar deneyin."
   },
-  "nYNMZZ": {
-    "message": "Position in list (0 = first, leave empty for end)",
+  "rdUucN": {
+    "message": "Preview",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        187
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        222
       ]
     ],
-    "translation": "Listedeki konum (0 = ilk, sona eklemek için boş bırakın)",
-    "obsolete": true
+    "translation": ""
   },
   "1xwZj_": {
     "message": "Previous month",
@@ -10013,6 +9531,18 @@
       ]
     ],
     "translation": "Önceki ay"
+  },
+  "gf-jek": {
+    "message": "Previous weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        137
+      ]
+    ],
+    "translation": ""
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -10078,27 +9608,6 @@
     ],
     "translation": "Özel"
   },
-  "3fPjUY": {
-    "message": "Pro",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/select-plan/index.tsx",
-        96
-      ],
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        333
-      ],
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        70
-      ]
-    ],
-    "translation": "Pro",
-    "obsolete": true
-  },
   "oyRjD_": {
     "message": "Pro Plan",
     "placeholders": {},
@@ -10127,57 +9636,17 @@
     ],
     "translation": "Pro Plan ∞"
   },
-  "R275Pz": {
-    "message": "Pro Planınızla sınırsız koltuğunuz var. Yeni üyeler için ek ücret alınmaz!",
+  "k1ifdL": {
+    "message": "Processing...",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/members/components/InviteMemberForm.tsx",
-        321
+        "src/views/board/components/BoardBackground.tsx",
+        335
       ]
     ],
-    "translation": "Pro Planınızla sınırsız kullanıcı kontenjanınız var. Yeni üyeler için ek ücret yoktur!",
-    "obsolete": true
-  },
-  "IelE1h": {
-    "message": "Pro'ya yükselt",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        55
-      ]
-    ],
-    "translation": "Pro'ya yükselt",
-    "obsolete": true
-  },
-  "lsgnzd": {
-    "message": "Pro'ya yükseltilirken hata oluştu",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/NewWorkspaceForm.tsx",
-        146
-      ]
-    ],
-    "translation": "Pro'ya yükseltilirken hata oluştu",
-    "obsolete": true
-  },
-  "cWtfn1": {
-    "message": "Pro'ya yükseltin (29$/ay)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/workspace-details/index.tsx",
-        265
-      ]
-    ],
-    "translation": "Pro'ya yükseltin (29$/ay)",
-    "obsolete": true
+    "translation": ""
   },
   "0rPv1T": {
     "message": "Profile image updated",
@@ -10198,23 +9667,10 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        34
+        45
       ]
     ],
     "translation": "Profil resmi"
-  },
-  "wruKPE": {
-    "message": "Projenin geliştirilmesine destek olun",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        57
-      ]
-    ],
-    "translation": "Projenin geliştirilmesine destek olun",
-    "obsolete": true
   },
   "7d1a0d": {
     "message": "Public",
@@ -10235,7 +9691,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        129
       ]
     ],
     "translation": "Herkese açık pano URL'si panoya kopyalandı"
@@ -10263,19 +9719,6 @@
       ]
     ],
     "translation": "Soru"
-  },
-  "1H5u1m": {
-    "message": "Questions?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        147
-      ]
-    ],
-    "translation": "Sorularınız mı var?",
-    "obsolete": true
   },
   "kfOGMr": {
     "message": "Quick Win",
@@ -10363,6 +9806,10 @@
         73
       ],
       [
+        "src/views/card/components/CoverSelector.tsx",
+        134
+      ],
+      [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
         71
       ]
@@ -10388,7 +9835,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        640
       ]
     ],
     "translation": "Dosyayı kaldır"
@@ -10412,7 +9859,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        224
       ]
     ],
     "translation": "Favorilerden kaldır"
@@ -10507,7 +9954,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        75
       ]
     ],
     "translation": "Favorilerden kaldırıldı"
@@ -10638,7 +10085,32 @@
         79
       ]
     ],
-    "translation": "Şifreyi sıfırla | kan.bn"
+    "translation": "Şifreyi sıfırla | kan.bn",
+    "obsolete": true
+  },
+  "NILpqq": {
+    "message": "Reset password | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/reset-password/index.tsx",
+        79
+      ]
+    ],
+    "translation": ""
+  },
+  "L-rMC9": {
+    "message": "Reset to default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        369
+      ]
+    ],
+    "translation": ""
   },
   "e4hPSt": {
     "message": "Reset to role defaults",
@@ -10687,6 +10159,18 @@
       ]
     ],
     "translation": "İnceleme"
+  },
+  "tNX8oi": {
+    "message": "Right-click",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        520
+      ]
+    ],
+    "translation": ""
   },
   "_gaSVU": {
     "message": "Roadmap",
@@ -10743,19 +10227,6 @@
       ]
     ],
     "translation": "Rol güncellendi"
-  },
-  "RzxgOE": {
-    "message": "Roller ve izinler",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        164
-      ]
-    ],
-    "translation": "Roller ve izinler",
-    "obsolete": true
   },
   "YEOVrT": {
     "message": "SAML SSO",
@@ -10856,7 +10327,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        116
+        134
       ]
     ],
     "translation": "Ara"
@@ -10989,19 +10460,6 @@
     ],
     "translation": "Fiyatlandırmayı gör"
   },
-  "K3iLeO": {
-    "message": "See what our users are saying about Kan",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Testimonials.tsx",
-        238
-      ]
-    ],
-    "translation": "Kullanıcılarımızın Kan hakkında neler söylediğini görün",
-    "obsolete": true
-  },
   "Tt8CkH": {
     "message": "See what's next →",
     "placeholders": {},
@@ -11013,19 +10471,6 @@
       ]
     ],
     "translation": "Sırada neler olduğunu gör →"
-  },
-  "zYRVNp": {
-    "message": "Select a list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        125
-      ]
-    ],
-    "translation": "Bir liste seçin",
-    "obsolete": true
   },
   "E5eC82": {
     "message": "Select a member",
@@ -11090,19 +10535,6 @@
       ]
     ],
     "translation": "Kaynak seçin"
-  },
-  "l2PIAy": {
-    "message": "Self host with Github",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        84
-      ]
-    ],
-    "translation": "Github ile kendi sunucunda barındır",
-    "obsolete": true
   },
   "VXk54Y": {
     "message": "self-assigned the card",
@@ -11223,7 +10655,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        69
+        111
       ]
     ],
     "translation": "Parola ile girişi etkinleştirmek için bir parola belirleyin."
@@ -11236,6 +10668,10 @@
       [
         "src/views/board/components/CardDueDateModal.tsx",
         20
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        331
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
@@ -11251,11 +10687,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        107
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        119
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11315,7 +10751,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        30
+        41
       ]
     ],
     "translation": "Ayarlar | Hesap"
@@ -11387,7 +10823,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        42
       ]
     ],
     "translation": "Ayarlar | Çalışma Alanı"
@@ -11494,7 +10930,24 @@
         49
       ]
     ],
-    "translation": "Kayıt ol | kan.bn"
+    "translation": "Kayıt ol | kan.bn",
+    "obsolete": true
+  },
+  "hVrjau": {
+    "message": "Sign up | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/signup/index.tsx",
+        37
+      ],
+      [
+        "src/views/auth/signup/index.tsx",
+        49
+      ]
+    ],
+    "translation": ""
   },
   "WRkpB1": {
     "message": "Sign up disabled",
@@ -11555,71 +11008,6 @@
       ]
     ],
     "translation": "Basit ve şeffaf fiyatlandırma. Sınırsız pano ve kartla ücretsiz başlayın, ekibiniz büyüdükçe yükseltin. Gizli ücret yok, sözleşme yok."
-  },
-  "sBhOFG": {
-    "message": "Simple, visual task management that just works. Drag and drop cards, collaborate with your team, and get more done.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        139
-      ]
-    ],
-    "translation": "Sadece işe yarayan basit ve görsel görev yönetimi. Kartları sürükleyip bırakın, ekibinizle iş birliği yapın ve daha fazlasını başarın.",
-    "obsolete": true
-  },
-  "M9p3Vw": {
-    "message": "Sınırsız etkinlik günlüğü",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        41
-      ]
-    ],
-    "translation": "Sınırsız etkinlik günlüğü",
-    "obsolete": true
-  },
-  "7Ufoyg": {
-    "message": "Sınırsız liste",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        38
-      ]
-    ],
-    "translation": "Sınırsız liste",
-    "obsolete": true
-  },
-  "qaS-1_": {
-    "message": "Sınırsız ölçeklenmek isteyen ekipler için en iyisi",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        76
-      ]
-    ],
-    "translation": "Sınırsız ölçeklenmek isteyen ekipler için en iyisi",
-    "obsolete": true
-  },
-  "fziA2d": {
-    "message": "Sınırsız yorum",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        40
-      ]
-    ],
-    "translation": "Sınırsız yorum",
-    "obsolete": true
   },
   "zEcnBA": {
     "message": "SLA",
@@ -11688,7 +11076,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        332
+      ],
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        71
       ]
     ],
     "translation": "Bazı ekler yüklenemedi"
@@ -11729,19 +11121,6 @@
     ],
     "translation": "Bir şeyler ters gitti."
   },
-  "gpfJ3v": {
-    "message": "Sonsuza dek ücretsiz",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        34
-      ]
-    ],
-    "translation": "Sonsuza dek ücretsiz",
-    "obsolete": true
-  },
   "vnS6Rf": {
     "message": "SSO",
     "placeholders": {},
@@ -11754,19 +11133,6 @@
     ],
     "translation": "SSO"
   },
-  "R6pB8R": {
-    "message": "Star on Github",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        40
-      ]
-    ],
-    "translation": "GitHub'da yıldızla",
-    "obsolete": true
-  },
   "zyKa-I": {
     "message": "Star us on GitHub",
     "placeholders": {},
@@ -11778,27 +11144,6 @@
       ]
     ],
     "translation": "Bizi GitHub'da yıldızlayın"
-  },
-  "4-JaWo": {
-    "message": "Start free trial",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/SideNavigation.tsx",
-        233
-      ],
-      [
-        "src/components/SideNavigation.tsx",
-        234
-      ],
-      [
-        "src/components/SideNavigation.tsx",
-        244
-      ]
-    ],
-    "translation": "Ücretsiz denemeyi başlat",
-    "obsolete": true
   },
   "Y8yzGg": {
     "message": "Start free. Upgrade as your team grows. No hidden fees, no contracts.",
@@ -11835,6 +11180,50 @@
       ]
     ],
     "translation": "Durum"
+  },
+  "PexqXc": {
+    "message": "Storage is full, so this background will last until reload. Try a smaller image or URL.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        256
+      ]
+    ],
+    "translation": ""
+  },
+  "P7BQid": {
+    "message": "Stored in this browser only (board {boardPublicId}).",
+    "placeholders": {
+      "boardPublicId": [
+        "boardPublicId"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        375
+      ]
+    ],
+    "translation": ""
+  },
+  "M-4Iaj": {
+    "message": "Stored in this browser only.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        376
+      ],
+      [
+        "src/views/settings/AccountSettings.tsx",
+        75
+      ]
+    ],
+    "translation": ""
   },
   "hQRttt": {
     "message": "Submit",
@@ -11936,19 +11325,6 @@
     ],
     "translation": "Sistem"
   },
-  "cAgBMh": {
-    "message": "Tam kontrol ve sahiplik:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        70
-      ]
-    ],
-    "translation": "Tam kontrol ve sahiplik:",
-    "obsolete": true
-  },
   "KM6m8p": {
     "message": "Team",
     "placeholders": {},
@@ -12016,11 +11392,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        835
+        862
       ],
       [
         "src/views/board/index.tsx",
-        872
+        904
       ]
     ],
     "translation": "Şablon"
@@ -12080,7 +11456,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        122
       ]
     ],
     "translation": "Şablon URL'si panoya kopyalandı"
@@ -12108,19 +11484,6 @@
       ]
     ],
     "translation": "Şablonlar"
-  },
-  "-EkBs0": {
-    "message": "Tercihlerinizi güncelleyemedik. Lütfen tekrar deneyin.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        63
-      ]
-    ],
-    "translation": "Tercihlerinizi güncelleyemedik. Lütfen tekrar deneyin.",
-    "obsolete": true
   },
   "UCLeG0": {
     "message": "Terms of service",
@@ -12218,6 +11581,18 @@
     ],
     "translation": "Geri bildiriminiz için teşekkür ederiz!"
   },
+  "tKP93_": {
+    "message": "That image is too large even after compression. Try a smaller file or a URL.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        270
+      ]
+    ],
+    "translation": ""
+  },
   "NcFrgC": {
     "message": "The board has been archived.",
     "placeholders": {},
@@ -12225,7 +11600,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        66
       ]
     ],
     "translation": "Pano arşivlendi."
@@ -12253,23 +11628,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        67
       ]
     ],
     "translation": "Panonun arşivi kaldırıldı."
-  },
-  "nKBUeF": {
-    "message": "The card has been duplicated.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        62
-      ]
-    ],
-    "translation": "Kart çoğaltıldı.",
-    "obsolete": true
   },
   "CQLyFX": {
     "message": "The card is back in {listName}.",
@@ -12298,10 +11660,29 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        952
+        984
       ]
     ],
     "translation": "Kart artık {listName} listesinde."
+  },
+  "aKHJ5O": {
+    "message": "The card was created, but {failed} of {0} attachments could not be uploaded.",
+    "placeholders": {
+      "0": [
+        "sorted.length"
+      ],
+      "failed": [
+        "failed"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        75
+      ]
+    ],
+    "translation": ""
   },
   "kwssev": {
     "message": "The card was created, but {failedCount} of {0} attachments could not be uploaded.",
@@ -12317,7 +11698,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        333
       ]
     ],
     "translation": "Kart oluşturuldu, ancak {0} ekten {failedCount} tanesi yüklenemedi."
@@ -12333,19 +11714,6 @@
       ]
     ],
     "translation": "Girdiğiniz mevcut parola yanlış."
-  },
-  "lkz85l": {
-    "message": "The main difference between Kan and Trello is that Kan is open source, allowing anyone to view, modify, and contribute to our code. Our cloud offering also offers no restrictions on features for individual use, whereas Trello locks basic features such as the number of boards you can create behind a paywall.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        33
-      ]
-    ],
-    "translation": "Kan ile Trello arasındaki temel fark, Kan'ın açık kaynaklı olmasıdır; bu sayede herkes kodumuzu görüntüleyebilir, değiştirebilir ve koda katkıda bulunabilir. Ayrıca bulut hizmetimiz bireysel kullanım için özelliklerde hiçbir kısıtlama getirmez; Trello ise oluşturabileceğiniz pano sayısı gibi temel özellikleri ücretli plana kilitler.",
-    "obsolete": true
   },
   "6tDFBe": {
     "message": "The member's permissions have been updated.",
@@ -12374,19 +11742,6 @@
       ]
     ],
     "translation": "Üyenin rolü güncellendi."
-  },
-  "gUX7b-": {
-    "message": "The open source <0/> alternative to Trello",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        68
-      ]
-    ],
-    "translation": "Trello'ya açık kaynaklı <0/> alternatifi",
-    "obsolete": true
   },
   "0xD8Of": {
     "message": "The page you're looking for doesn't exist or has been moved.",
@@ -12523,7 +11878,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        424
       ]
     ],
     "translation": "Bu kart arşivlendi."
@@ -12692,6 +12047,46 @@
     ],
     "translation": "Talep kimliği panoya kopyalandı"
   },
+  "cklVjM": {
+    "message": "Timeline",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewToggle.tsx",
+        53
+      ]
+    ],
+    "translation": ""
+  },
+  "Tj0BHY": {
+    "message": "Timeline centred near {0}",
+    "placeholders": {
+      "0": [
+        "format(anchorDate, \"d MMMM yyyy\", { locale: dateLocale })"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        326
+      ]
+    ],
+    "translation": ""
+  },
+  "3RB5zC": {
+    "message": "Timeline centred on today",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        325
+      ]
+    ],
+    "translation": ""
+  },
   "MHrjPM": {
     "message": "Title",
     "placeholders": {},
@@ -12703,23 +12098,10 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        203
       ]
     ],
     "translation": "Başlık"
-  },
-  "wK4OTM": {
-    "message": "Title (optional)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        174
-      ]
-    ],
-    "translation": "Başlık (isteğe bağlı)",
-    "obsolete": true
   },
   "Se_UIp": {
     "message": "To Do",
@@ -12749,6 +12131,10 @@
       [
         "src/views/board/components/CardContextMenu.tsx",
         187
+      ],
+      [
+        "src/views/board/components/TimelineView.tsx",
+        149
       ]
     ],
     "translation": "Bugün"
@@ -12881,19 +12267,6 @@
     ],
     "translation": "Dünyanın dört bir yanındaki hızlı hareket eden ekiplerin güvendiği platform"
   },
-  "o-JCfN": {
-    "message": "Trusted by fast-moving teams<0/>around the world",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Logos.tsx",
-        67
-      ]
-    ],
-    "translation": "Dünyanın dört bir yanındaki<0/>hızlı hareket eden ekiplerin güvendiği platform",
-    "obsolete": true
-  },
   "cga9uy": {
     "message": "Try Kan free",
     "placeholders": {},
@@ -12909,19 +12282,6 @@
       ]
     ],
     "translation": "Kan'ı ücretsiz deneyin"
-  },
-  "ZAs2NN": {
-    "message": "Tüm Pro özellikler +",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        101
-      ]
-    ],
-    "translation": "Tüm Pro özellikler +",
-    "obsolete": true
   },
   "MeNxi1": {
     "message": "Turn the notes from today's planning call into cards on the Roadmap board.",
@@ -12947,30 +12307,17 @@
     ],
     "translation": "İki kart incelemede takılı kaldı: Faturalama sayfası ve Davet bağlantıları. İkisi de 3 gündür güncellenmedi."
   },
-  "ghqAiU": {
-    "message": "Type / for commands, @ to mention",
+  "R7wgG1": {
+    "message": "Type / for commands, @ to mention, $...$ for math",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/components/Editor.tsx",
-        491
+        510
       ]
     ],
-    "translation": "Komutlar için / yazın, bahsetmek için @ kullanın"
-  },
-  "8iP0S8": {
-    "message": "Ücretsiz plandaki her şey, ayrıca:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        52
-      ]
-    ],
-    "translation": "Ücretsiz plandaki her şey, ayrıca:",
-    "obsolete": true
+    "translation": ""
   },
   "bZSICm": {
     "message": "Unable to add checklist item",
@@ -12979,7 +12326,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        107
+        109
       ]
     ],
     "translation": "Kontrol listesi öğesi eklenemiyor"
@@ -13003,7 +12350,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        252
       ]
     ],
     "translation": "Etiket eklenemiyor"
@@ -13055,11 +12402,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        111
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         390
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        198
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13083,7 +12434,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        201
       ]
     ],
     "translation": "Kart oluşturulamıyor"
@@ -13095,7 +12446,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        84
+        86
       ]
     ],
     "translation": "Kontrol listesi oluşturulamıyor"
@@ -13159,7 +12510,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        85
       ]
     ],
     "translation": "Ek silinemiyor"
@@ -13195,7 +12546,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        109
+        147
       ]
     ],
     "translation": "Kontrol listesi öğesi silinemedi"
@@ -13272,19 +12623,6 @@
     ],
     "translation": "Pano taşınamadı"
   },
-  "K7k9u3": {
-    "message": "Unable to move card",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMoveListModal.tsx",
-        50
-      ]
-    ],
-    "translation": "Kart taşınamadı",
-    "obsolete": true
-  },
   "8yFGGF": {
     "message": "Unable to remove member",
     "placeholders": {},
@@ -13308,7 +12646,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        96
+        98
       ]
     ],
     "translation": "Kontrol listesi öğesi yeniden sıralanamadı"
@@ -13372,7 +12710,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        85
       ]
     ],
     "translation": "Pano güncellenemedi"
@@ -13412,7 +12750,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        370
+        378
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -13420,7 +12758,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        237
+        238
       ]
     ],
     "translation": "Kart güncellenemedi"
@@ -13444,7 +12782,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        79
+        117
       ]
     ],
     "translation": "Kontrol listesi öğesi güncellenemedi"
@@ -13460,6 +12798,18 @@
       ]
     ],
     "translation": "Yorum güncellenemedi"
+  },
+  "KLV1M-": {
+    "message": "Unable to update cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        83
+      ]
+    ],
+    "translation": ""
   },
   "C56tim": {
     "message": "Unable to update due date",
@@ -13492,7 +12842,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        305
+        313
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13564,7 +12914,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        432
       ]
     ],
     "translation": "Arşivden çıkar"
@@ -13576,7 +12926,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        204
       ]
     ],
     "translation": "Panoyu arşivden çıkar"
@@ -13608,6 +12958,18 @@
       ]
     ],
     "translation": "kartı arşivden çıkardı"
+  },
+  "KfagfW": {
+    "message": "Unassign",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        230
+      ]
+    ],
+    "translation": ""
   },
   "E8zYtd": {
     "message": "unassigned <0>{0}</0> from the card",
@@ -13672,19 +13034,6 @@
       ]
     ],
     "translation": "Sınırsız pano"
-  },
-  "ZU5IYI": {
-    "message": "Unlimited boards, unlimited lists, unlimited cards. No credit card required.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Cta.tsx",
-        57
-      ]
-    ],
-    "translation": "Sınırsız pano, sınırsız liste, sınırsız kart. Kredi kartı gerekmez.",
-    "obsolete": true
   },
   "Zz1qkk": {
     "message": "Unlimited cards",
@@ -13765,6 +13114,18 @@
       ]
     ],
     "translation": "Sınırsız koltuk"
+  },
+  "cJ44lA": {
+    "message": "Unscheduled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        278
+      ]
+    ],
+    "translation": ""
   },
   "EkH9pt": {
     "message": "Update",
@@ -13902,17 +13263,33 @@
     ],
     "translation": "Planınızı yükseltin"
   },
-  "b3Thhd": {
-    "message": "Upload failed",
+  "6MxxvO": {
+    "message": "Upload image",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentUpload.tsx",
-        44
+        "src/views/board/components/BoardBackground.tsx",
+        335
       ]
     ],
-    "translation": "Yükleme başarısız oldu"
+    "translation": ""
+  },
+  "NA3dE5": {
+    "message": "Uploading {uploadingCount} file(s)...",
+    "placeholders": {
+      "uploadingCount": [
+        "uploadingCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        184
+      ]
+    ],
+    "translation": ""
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14006,6 +13383,18 @@
     ],
     "translation": "URL en az 3 karakter uzunluğunda olmalıdır"
   },
+  "PTd_zR": {
+    "message": "Use image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        202
+      ]
+    ],
+    "translation": ""
+  },
   "QNtP5M": {
     "message": "Use template",
     "placeholders": {},
@@ -14058,44 +13447,17 @@
     ],
     "translation": "Kullanıcı zaten bu çalışma alanının üyesi"
   },
-  "qPP4lD": {
-    "message": "Üye davet etmek için Team planı gerekir. Çalışma alanınızı yükseltmek üzere yönlendirileceksiniz.",
+  "3WjwBP": {
+    "message": "Using default",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/members/components/InviteMemberForm.tsx",
-        336
+        "src/views/board/components/BoardBackground.tsx",
+        361
       ]
     ],
-    "translation": "Üye davet etmek için Team planı gerekir. Çalışma alanınızı yükseltmek üzere yönlendirileceksiniz.",
-    "obsolete": true
-  },
-  "M2zwdn": {
-    "message": "Üye davet etmek için Team veya Pro planı gerekir. Çalışma alanınızı yükseltmek üzere yönlendirileceksiniz.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/members/components/InviteMemberForm.tsx",
-        329
-      ]
-    ],
-    "translation": "Üye davet etmek için Team veya Pro planı gerekir. Çalışma alanınızı yükseltmek üzere yönlendirileceksiniz.",
-    "obsolete": true
-  },
-  "SPLN9O": {
-    "message": "Verilerinizin sahibi olun",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        73
-      ]
-    ],
-    "translation": "Verilerinizin sahibi olun",
-    "obsolete": true
+    "translation": ""
   },
   "vSJd18": {
     "message": "Video",
@@ -14145,19 +13507,6 @@
     ],
     "translation": "Yalnızca görüntüleme"
   },
-  "fSf2ee": {
-    "message": "View our roadmap.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        154
-      ]
-    ],
-    "translation": "Yol haritamızı görüntüleyin.",
-    "obsolete": true
-  },
   "U5dMR6": {
     "message": "View workspace",
     "placeholders": {},
@@ -14181,32 +13530,6 @@
       ]
     ],
     "translation": "Görünürlük"
-  },
-  "BJbLe4": {
-    "message": "We are using the <0>AGPL-3.0 license</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        94
-      ]
-    ],
-    "translation": "<0>AGPL-3.0 lisansını</0> kullanıyoruz.",
-    "obsolete": true
-  },
-  "9y1RcT": {
-    "message": "We're just getting started. ",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        152
-      ]
-    ],
-    "translation": "Daha yeni başlıyoruz. ",
-    "obsolete": true
   },
   "nB44E_": {
     "message": "We've sent a password reset link to {emailSentTo}.",
@@ -14387,7 +13710,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        68
       ]
     ],
     "translation": "Haftanın başlangıç günü"
@@ -14403,19 +13726,6 @@
       ]
     ],
     "translation": "Tekrar hoş geldiniz"
-  },
-  "xEbBrW": {
-    "message": "What license are you using?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        91
-      ]
-    ],
-    "translation": "Hangi lisansı kullanıyorsunuz?",
-    "obsolete": true
   },
   "1p_Gki": {
     "message": "What's holding up the launch?",
@@ -14473,32 +13783,6 @@
     ],
     "translation": "Kan ile Trello arasındaki fark nedir?"
   },
-  "mVZH9V": {
-    "message": "When Trello launched in 2011, it blew everyone away with its carefully designed simplicity, but over the years it lost its magic and grew into something closer to \"Jira Lite\". This project is our attempt to recapture the original magic of Trello's simplicity, in open source.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        25
-      ]
-    ],
-    "translation": "Trello 2011'de piyasaya çıktığında, özenle tasarlanmış sadeliğiyle herkesi büyüledi; ancak yıllar içinde büyüsünü kaybetti ve daha çok \"Jira Lite\" gibi bir şeye dönüştü. Bu proje, Trello'nun sadeliğindeki o özgün büyüyü açık kaynakta yeniden yakalama girişimimizdir.",
-    "obsolete": true
-  },
-  "SFnH1j": {
-    "message": "Why make an open source Trello?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        22
-      ]
-    ],
-    "translation": "Neden açık kaynaklı bir Trello yapalım?",
-    "obsolete": true
-  },
   "msdGrv": {
     "message": "Works with any MCP client",
     "placeholders": {},
@@ -14535,6 +13819,18 @@
     ],
     "translation": "Çalışma alanı"
   },
+  "zW1-Rh": {
+    "message": "Workspace color",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        77
+      ]
+    ],
+    "translation": ""
+  },
   "UlhdTP": {
     "message": "Workspace deleted",
     "placeholders": {},
@@ -14562,7 +13858,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        61
       ]
     ],
     "translation": "Çalışma alanı açıklaması"
@@ -14650,7 +13946,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        46
       ]
     ],
     "translation": "Çalışma alanı adı"
@@ -14742,23 +14038,22 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        53
       ]
     ],
     "translation": "Çalışma alanı URL'si"
   },
-  "DSGzV-": {
-    "message": "Workspace username",
+  "JyAxqy": {
+    "message": "Workspace wallpaper",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        178
+        "src/views/settings/AccountSettings.tsx",
+        50
       ]
     ],
-    "translation": "Çalışma alanı kullanıcı adı",
-    "obsolete": true
+    "translation": ""
   },
   "_8pTF_": {
     "message": "workspace-url",
@@ -14783,19 +14078,6 @@
       ]
     ],
     "translation": "Yazma"
-  },
-  "tOZp9v": {
-    "message": "Yapılandırılabilir kullanıcı rolleri ve izinleri",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        82
-      ]
-    ],
-    "translation": "Yapılandırılabilir kullanıcı rolleri ve izinleri",
-    "obsolete": true
   },
   "zkWmBh": {
     "message": "Yearly",
@@ -14833,19 +14115,6 @@
     ],
     "translation": "Evet, Kan AGPL-3.0 lisansı altındadır. Kodu inceleyebilir veya <0>GitHub deposundaki</0> talimatları izleyerek kendi sunucunuzda barındırabilirsiniz."
   },
-  "eZCGbT": {
-    "message": "Yes, we offer an forever free plan for individual use. No restrictions, no paywalls, no limits.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        86
-      ]
-    ],
-    "translation": "Evet, bireysel kullanım için sonsuza dek ücretsiz bir plan sunuyoruz. Kısıtlama yok, ücretli duvar yok, sınır yok.",
-    "obsolete": true
-  },
   "RtlIYB": {
     "message": "You are about to change your password.",
     "placeholders": {},
@@ -14853,7 +14122,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        110
       ]
     ],
     "translation": "Şifrenizi değiştirmek üzeresiniz."
@@ -14869,45 +14138,6 @@
       ]
     ],
     "translation": "Bunları daha sonra istediğiniz zaman ayarlardan değiştirebilirsiniz."
-  },
-  "oRGf3Q": {
-    "message": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and upgrading to a Team workspace subscription. All subscriptions help fund the development of the project!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        67
-      ]
-    ],
-    "translation": "<1>Çalışma alanı ayarlarınıza</1> gidip Team çalışma alanı aboneliğine geçerek <0>kan.bn/kan</0> gibi özel bir çalışma alanı URL'si edinebilirsiniz. Tüm abonelikler projenin geliştirilmesine destek olur!",
-    "obsolete": true
-  },
-  "kSxwQL": {
-    "message": "You can invite team members by clicking the \"Invite\" button in the top right corner of the <0>members page</0> and entering their email address. They will receive an email with a link to join the workspace.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        111
-      ]
-    ],
-    "translation": "<0>Üyeler sayfasının</0> sağ üst köşesindeki \"Davet Et\" düğmesine tıklayıp e-posta adreslerini girerek ekip üyelerini davet edebilirsiniz. Çalışma alanına katılmaları için bir bağlantı içeren bir e-posta alacaklardır.",
-    "obsolete": true
-  },
-  "vAj6xG": {
-    "message": "You can self-host by following the instructions in our <0>repo</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        127
-      ]
-    ],
-    "translation": "<0>Depomuzdaki</0> talimatları izleyerek kendi sunucunuzda barındırabilirsiniz.",
-    "obsolete": true
   },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
@@ -14936,11 +14166,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        906
+        938
       ],
       [
         "src/views/board/index.tsx",
-        1005
+        1050
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -15064,7 +14294,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        287
       ]
     ],
     "translation": "Hesabınızda zaten bir parola var. Parolanızı hesap ayarlarınızdan değiştirebilirsiniz."
@@ -15124,7 +14354,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        39
+        64
       ]
     ],
     "translation": "Dosyanız başarıyla yüklendi."

@@ -109,6 +109,10 @@ export class ChecklistController {
     return this.checklistService.createItem({
       checklistPublicId,
       title: input.title,
+      ...(input.dueDate !== undefined ? { dueDate: input.dueDate } : {}),
+      ...(input.assignedMemberPublicId !== undefined
+        ? { assignedMemberPublicId: input.assignedMemberPublicId }
+        : {}),
       userId: user.id,
     });
   }

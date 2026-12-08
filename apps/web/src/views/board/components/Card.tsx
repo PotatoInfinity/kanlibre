@@ -26,6 +26,8 @@ const Card = ({
   comments,
   attachments,
   dueDate: dueDateIso,
+  coverColor,
+  coverImageUrl,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -58,6 +60,8 @@ const Card = ({
   comments: { publicId: string }[];
   attachments: { publicId: string }[];
   dueDate?: string | null;
+  coverColor?: string | null;
+  coverImageUrl?: string | null;
 }) => {
   const { dateLocale } = useLocalisation();
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
@@ -90,6 +94,21 @@ const Card = ({
 
   return (
     <div className="flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-sm text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-colors hover:bg-white dark:bg-dark-200 dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:hover:bg-dark-300">
+      {coverImageUrl ? (
+        <div className="-mx-3 -mt-2 mb-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={coverImageUrl}
+            alt=""
+            className="h-24 w-full rounded-t-lg object-cover"
+          />
+        </div>
+      ) : coverColor ? (
+        <div
+          className="-mx-3 -mt-2 mb-2 h-8"
+          style={{ backgroundColor: coverColor }}
+        />
+      ) : null}
       {ticketNumber && (
         <span className="mb-1 text-xs text-light-800 dark:text-dark-800">
           {ticketNumber}

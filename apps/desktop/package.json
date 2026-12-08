@@ -1,0 +1,12 @@
+{
+  "name": "@kan/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "check-stack": "bash scripts/check-stack.sh",
+    "dev": "bash scripts/check-stack.sh && cargo tauri dev",
+    "build": "cargo tauri build",
+    "clean": "cargo clean --manifest-path src-tauri/Cargo.toml",
+    "format": "prettier --check . --ignore-path ../../.gitignore"
+  }
+}

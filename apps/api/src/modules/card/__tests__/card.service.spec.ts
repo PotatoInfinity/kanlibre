@@ -430,6 +430,8 @@ describe("CardService.update", () => {
     title: "Old",
     description: null,
     dueDate: null,
+    coverColor: null,
+    coverAttachmentPublicId: null,
     listId: 7,
     archivedAt: null,
     deletedAt: null,
@@ -441,6 +443,8 @@ describe("CardService.update", () => {
     title: "Old",
     description: null,
     dueDate: new Date("2026-04-01T00:00:00.000Z"),
+    coverColor: null,
+    coverAttachmentPublicId: null,
   };
 
   beforeEach(() => {
@@ -817,6 +821,8 @@ describe("paused members", () => {
       title: "Card",
       description: null,
       dueDate: null,
+      coverColor: null,
+      coverAttachmentPublicId: null,
       listId: 7,
       archivedAt: null,
       deletedAt: null,

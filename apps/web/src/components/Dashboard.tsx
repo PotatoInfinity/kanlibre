@@ -14,8 +14,15 @@ import { useGetUser } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 import { env } from "@kan/shared/env";
 
+import { twMerge } from "tailwind-merge";
+
 import { useClickOutside } from "~/hooks/useClickOutside";
 import { useModal } from "~/providers/modal";
+import {
+  BoardBackgroundLayer,
+  useAppBackground,
+  useWallpaperScopes,
+} from "~/views/board/components/BoardBackground";
 import { useWorkspace, WorkspaceProvider } from "~/providers/workspace";
 import { ChangePasswordFormConfirmation } from "~/views/settings/components/ChangePasswordConfirmation";
 import Button from "./Button";
@@ -156,6 +163,10 @@ export default function Dashboard({
   }, [user, userLoading, openModal]);
 
   const isDarkMode = resolvedTheme === "dark";
+  const { background: appBackground } = useAppBackground();
+  const { scopes: wallpaperScopes } = useWallpaperScopes();
+  const showAppWallpaper =
+    !!appBackground && wallpaperScopes.includes("other");
 
   return (
     <>
@@ -167,7 +178,14 @@ export default function Dashboard({
           background-color: ${!isDarkMode ? "var(--color-light-100)" : "var(--color-dark-100)"};
         }
       `}</style>
-      <div className="relative flex h-screen flex-col bg-light-50 md:bg-light-100 md:p-3 dark:bg-dark-50 md:dark:bg-dark-100">
+      <div
+        className={twMerge(
+          "relative flex h-screen flex-col md:p-3",
+          showAppWallpaper
+            ? "bg-transparent"
+            : "bg-light-50 md:bg-light-100 dark:bg-dark-50 md:dark:bg-dark-100",
+        )}
+      >
         {/* Mobile Header */}
         <div className="flex h-12 items-center justify-between border-b border-light-300 bg-light-50 px-3 md:hidden dark:border-dark-300 dark:bg-dark-50">
           <button
@@ -225,7 +243,15 @@ export default function Dashboard({
             />
           </div>
 
-          <div className="relative h-full min-h-0 w-full overflow-hidden md:rounded-lg md:border md:border-light-300 md:bg-light-50 md:dark:border-dark-300 md:dark:bg-dark-50">
+          <div
+            className={twMerge(
+              "relative h-full min-h-0 w-full overflow-hidden md:rounded-lg md:border md:border-light-300 md:dark:border-dark-300",
+              !showAppWallpaper && "md:bg-light-50 md:dark:bg-dark-50",
+            )}
+          >
+            {showAppWallpaper && (
+              <BoardBackgroundLayer background={appBackground} />
+            )}
             <div className="relative flex h-full min-h-0 w-full overflow-hidden">
               <div className="h-full w-full overflow-y-auto">{children}</div>
 

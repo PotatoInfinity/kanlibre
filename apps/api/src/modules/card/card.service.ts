@@ -9,6 +9,7 @@ import {
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
@@ -840,6 +841,8 @@ export class CardService {
     beforeCardPublicId?: string;
     listPublicId?: string;
     dueDate?: Date | null;
+    coverColor?: string | null;
+    coverAttachmentPublicId?: string | null;
     userId: string;
     userName: string;
   }) {
@@ -914,6 +917,8 @@ export class CardService {
           description: string | null;
           publicId: string;
           dueDate: Date | null;
+          coverColor: string | null;
+          coverAttachmentPublicId: string | null;
         }
       | undefined;
 
@@ -934,10 +939,32 @@ export class CardService {
         normalizedDescription ?? "",
       );
 
+    // A cover image must be an attachment on this same card.
+    if (
+      input.coverAttachmentPublicId !== undefined &&
+      input.coverAttachmentPublicId !== null
+    ) {
+      const attachments = await cardAttachmentRepo.getAllByCardId(
+        db,
+        existingCard.id,
+      );
+      const coverAttachment = attachments.find(
+        (attachment) => attachment.publicId === input.coverAttachmentPublicId,
+      );
+      if (!coverAttachment)
+        throw new BadRequestException(
+          `Attachment with public ID ${input.coverAttachmentPublicId} does not belong to this card`,
+        );
+      if (!coverAttachment.contentType.startsWith("image/"))
+        throw new BadRequestException(`Card covers must be image attachments`);
+    }
+
     if (
       input.title ||
       normalizedDescription !== undefined ||
-      input.dueDate !== undefined
+      input.dueDate !== undefined ||
+      input.coverColor !== undefined ||
+      input.coverAttachmentPublicId !== undefined
     ) {
       result = await cardRepo.update(
         db,
@@ -947,6 +974,12 @@ export class CardService {
             description: normalizedDescription,
           }),
           ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
+          ...(input.coverColor !== undefined && {
+            coverColor: input.coverColor,
+          }),
+          ...(input.coverAttachmentPublicId !== undefined && {
+            coverAttachmentPublicId: input.coverAttachmentPublicId,
+          }),
         },
         { cardPublicId: input.cardPublicId },
       );
@@ -1077,6 +1110,24 @@ export class CardService {
       previousDueDate?.getTime() !== input.dueDate?.getTime()
     ) {
       webhookChanges.dueDate = { from: previousDueDate, to: input.dueDate };
+    }
+    if (
+      input.coverColor !== undefined &&
+      existingCard.coverColor !== input.coverColor
+    ) {
+      webhookChanges.coverColor = {
+        from: existingCard.coverColor,
+        to: input.coverColor,
+      };
+    }
+    if (
+      input.coverAttachmentPublicId !== undefined &&
+      existingCard.coverAttachmentPublicId !== input.coverAttachmentPublicId
+    ) {
+      webhookChanges.coverAttachmentPublicId = {
+        from: existingCard.coverAttachmentPublicId,
+        to: input.coverAttachmentPublicId,
+      };
     }
     // newList is set exactly when listPublicId was given and resolved.
     const movedToList =
@@ -1470,6 +1521,8 @@ export class CardService {
               title: item.title,
               createdBy: userId,
               completed: false,
+              dueDate: item.dueDate,
+              assignedMemberPublicId: item.assignedMemberPublicId,
             });
           }
         }

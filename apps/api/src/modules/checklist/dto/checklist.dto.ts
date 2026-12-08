@@ -3,6 +3,25 @@ import { z } from "zod";
 
 import { stripHtml } from "@kan/shared/utils";
 
+const isoDate = z.iso.datetime();
+
+const assignedMemberPublicIdInput = z
+  .string()
+  .min(12)
+  .nullable()
+  .optional()
+  .describe(
+    "Public ID of the workspace member assigned to the item, or null to unassign.",
+  );
+
+const dueDateInput = isoDate
+  .transform((value) => new Date(value))
+  .nullable()
+  .optional()
+  .describe("Due date in ISO 8601, or null to clear it.");
+
+const dueDateOutput = isoDate.nullable();
+
 export const ChecklistResponseSchema = z.object({
   publicId: z.string(),
   name: z.string(),
@@ -32,6 +51,11 @@ export const ChecklistItemResponseSchema = z.object({
   publicId: z.string(),
   title: z.string(),
   completed: z.boolean(),
+  dueDate: dueDateOutput.describe("Due date in ISO 8601, if set."),
+  assignedMemberPublicId: z
+    .string()
+    .nullable()
+    .describe("Public ID of the assigned workspace member, if any."),
 });
 
 export class ChecklistItemResponseDto extends createZodDto(
@@ -58,6 +82,8 @@ export const CreateChecklistItemSchema = z.object({
     .max(500)
     .transform(stripHtml)
     .describe("Checklist item text."),
+  dueDate: dueDateInput,
+  assignedMemberPublicId: assignedMemberPublicIdInput,
 });
 
 export class CreateChecklistItemDto extends createZodDto(
@@ -73,6 +99,8 @@ export const UpdateChecklistItemSchema = z.object({
     .optional()
     .describe("New checklist item text."),
   completed: z.boolean().optional().describe("Whether the item is done."),
+  dueDate: dueDateInput,
+  assignedMemberPublicId: assignedMemberPublicIdInput,
   index: z
     .number()
     .int()

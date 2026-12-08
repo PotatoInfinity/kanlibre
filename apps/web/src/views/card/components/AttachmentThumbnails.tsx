@@ -1,18 +1,27 @@
 import Image from "next/image";
+import * as ContextMenu from "@radix-ui/react-context-menu";
 import { Dialog, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { Fragment, useEffect, useState } from "react";
 import {
   HiArrowDownTray,
+  HiArrowTopRightOnSquare,
   HiChevronLeft,
   HiChevronRight,
+  HiClipboardDocumentList,
   HiDocumentText,
+  HiEye,
   HiOutlineTrash,
   HiXMark,
 } from "react-icons/hi2";
 
 import { useDeleteAttachment } from "@kan/api-client/hooks";
 
+import {
+  menuContentClass,
+  menuItemClass,
+  menuSeparatorClass,
+} from "~/components/menuStyles";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
@@ -150,31 +159,129 @@ export function AttachmentThumbnails({
 
     const link = document.createElement("a");
     link.href = attachment.downloadUrl ?? attachment.url;
+    link.download = attachment.originalFilename ?? "attachment";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     link.style.display = "none";
     document.body.appendChild(link);
     link.click();
+    link.remove();
+  };
+
+  const handleOpenInNewTab = (attachment: Attachment) => {
+    const url = attachment.downloadUrl ?? attachment.url;
+    if (!url) {
+      showPopup({
+        header: t`Open failed`,
+        message: t`No download URL available for this attachment.`,
+        icon: "error",
+      });
+      return;
+    }
+    // Browsers sandbox web apps: they cannot reveal the file in Finder/Explorer.
+    // Opening in a new tab is the closest equivalent (then Save As / Show in folder).
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleCopyLink = async (attachment: Attachment) => {
+    const url = attachment.downloadUrl ?? attachment.url;
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      showPopup({
+        header: t`Link copied`,
+        message: t`Attachment URL copied to clipboard`,
+        icon: "success",
+      });
+    } catch {
+      showPopup({
+        header: t`Unable to copy link`,
+        message: t`Please try again.`,
+        icon: "error",
+      });
+    }
+  };
+
+  const handleDelete = (attachment: Attachment) => {
+    if (isReadOnly) return;
+    deleteAttachment.mutate({ attachmentPublicId: attachment.publicId });
   };
 
   const selectedAttachment =
     selectedIndex !== null ? imageAttachments[selectedIndex] : null;
 
+  const renderAttachmentMenu = (attachment: Attachment, index?: number) => (
+    <ContextMenu.Portal>
+      <ContextMenu.Content className={menuContentClass} collisionPadding={8}>
+        {index !== undefined && (
+          <ContextMenu.Item
+            className={menuItemClass}
+            onSelect={() => openViewer(index)}
+          >
+            <HiEye className="h-3 w-3" />
+            {t`Preview`}
+          </ContextMenu.Item>
+        )}
+        <ContextMenu.Item
+          className={menuItemClass}
+          onSelect={() => handleOpenInNewTab(attachment)}
+        >
+          <HiArrowTopRightOnSquare className="h-3 w-3" />
+          {t`Open (show in finder)`}
+        </ContextMenu.Item>
+        <ContextMenu.Item
+          className={menuItemClass}
+          onSelect={() => handleDownload(attachment)}
+        >
+          <HiArrowDownTray className="h-3 w-3" />
+          {t`Download`}
+        </ContextMenu.Item>
+        <ContextMenu.Item
+          className={menuItemClass}
+          onSelect={() => void handleCopyLink(attachment)}
+        >
+          <HiClipboardDocumentList className="h-3 w-3" />
+          {t`Copy link`}
+        </ContextMenu.Item>
+        {!isReadOnly && (
+          <>
+            <ContextMenu.Separator className={menuSeparatorClass} />
+            <ContextMenu.Item
+              className={menuItemClass}
+              onSelect={() => handleDelete(attachment)}
+            >
+              <HiOutlineTrash className="h-3 w-3" />
+              {t`Delete`}
+            </ContextMenu.Item>
+          </>
+        )}
+      </ContextMenu.Content>
+    </ContextMenu.Portal>
+  );
+
   return (
     <>
-      <div className="mb-3 flex flex-wrap gap-2 pt-1">
+      <div className="mb-3 flex flex-wrap gap-3 pt-1">
         {imageAttachments.map((attachment, index) => {
           if (!attachment.url) return null;
           return (
-            <AttachmentThumbnail
-              key={attachment.publicId}
-              attachment={{
-                publicId: attachment.publicId,
-                url: attachment.url,
-                originalFilename: attachment.originalFilename ?? "",
-                contentType: attachment.contentType,
-              }}
-              onClick={() => openViewer(index)}
-              isImage={true}
-            />
+            <ContextMenu.Root key={attachment.publicId}>
+              <ContextMenu.Trigger asChild>
+                <div>
+                  <AttachmentThumbnail
+                    attachment={{
+                      publicId: attachment.publicId,
+                      url: attachment.url,
+                      originalFilename: attachment.originalFilename ?? "",
+                      contentType: attachment.contentType,
+                    }}
+                    onClick={() => openViewer(index)}
+                    isImage={true}
+                  />
+                </div>
+              </ContextMenu.Trigger>
+              {renderAttachmentMenu(attachment, index)}
+            </ContextMenu.Root>
           );
         })}
       </div>
@@ -184,20 +291,26 @@ export function AttachmentThumbnails({
           {nonImageAttachments.map((attachment) => {
             if (!attachment.url) return null;
             return (
-              <FileListItem
-                key={attachment.publicId}
-                attachment={attachment}
-                onDownload={() => handleDownload(attachment)}
-                onDelete={
-                  isReadOnly
-                    ? undefined
-                    : () => {
-                        deleteAttachment.mutate({
-                          attachmentPublicId: attachment.publicId,
-                        });
+              <ContextMenu.Root key={attachment.publicId}>
+                <ContextMenu.Trigger asChild>
+                  <div>
+                    <FileListItem
+                      attachment={attachment}
+                      onDownload={() => handleDownload(attachment)}
+                      onDelete={
+                        isReadOnly
+                          ? undefined
+                          : () => {
+                              deleteAttachment.mutate({
+                                attachmentPublicId: attachment.publicId,
+                              });
+                            }
                       }
-                }
-              />
+                    />
+                  </div>
+                </ContextMenu.Trigger>
+                {renderAttachmentMenu(attachment)}
+              </ContextMenu.Root>
             );
           })}
         </div>
@@ -207,10 +320,7 @@ export function AttachmentThumbnails({
         <Dialog
           as="div"
           className="relative z-50"
-          onClose={() => {
-            // Dialog closing is handled by the background overlay click
-          }}
-          static
+          onClose={closeViewer}
         >
           <Transition.Child
             as={Fragment}
@@ -378,10 +488,16 @@ function AttachmentThumbnail({
   onClick: () => void;
   isImage: boolean;
 }) {
+  const shortName =
+    attachment.originalFilename.length > 18
+      ? `${attachment.originalFilename.slice(0, 15)}...`
+      : attachment.originalFilename;
   return (
     <button
       onClick={onClick}
-      className="relative h-16 w-16 overflow-hidden rounded-xl border border-light-300 transition-transform hover:scale-105 dark:border-dark-300"
+      onContextMenu={(e) => e.stopPropagation()}
+      title={`${attachment.originalFilename} — right-click for Open / Download / Copy / Delete`}
+      className="group relative h-24 w-24 overflow-hidden rounded-xl border border-light-300 bg-light-100 shadow-sm transition-all hover:scale-[1.03] hover:shadow-md dark:border-dark-300 dark:bg-dark-100"
       aria-label={`View ${attachment.originalFilename}`}
     >
       {isImage ? (
@@ -390,13 +506,19 @@ function AttachmentThumbnail({
           alt={attachment.originalFilename}
           fill
           className="object-cover"
-          sizes="64px"
+          sizes="96px"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-light-100 dark:bg-dark-100">
           <HiDocumentText className="h-6 w-6 text-light-700 dark:text-dark-700" />
         </div>
       )}
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/70 to-transparent px-1.5 pt-4 pb-1 text-left text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        {shortName}
+      </span>
+      <span className="pointer-events-none absolute top-1 right-1 rounded-full bg-black/55 px-1.5 py-0.5 text-[9px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+        {t`Right-click`}
+      </span>
     </button>
   );
 }

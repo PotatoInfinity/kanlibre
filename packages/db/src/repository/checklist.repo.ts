@@ -80,6 +80,8 @@ export const createItem = async (
     title: string;
     createdBy: string;
     completed?: boolean;
+    dueDate?: Date | null;
+    assignedMemberPublicId?: string | null;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -97,12 +99,17 @@ export const createItem = async (
           )),
         ),
         completed: checklistItemInput.completed ?? false,
+        dueDate: checklistItemInput.dueDate ?? null,
+        assignedMemberPublicId:
+          checklistItemInput.assignedMemberPublicId ?? null,
       })
       .returning({
         id: checklistItems.id,
         publicId: checklistItems.publicId,
         title: checklistItems.title,
         completed: checklistItems.completed,
+        dueDate: checklistItems.dueDate,
+        assignedMemberPublicId: checklistItems.assignedMemberPublicId,
       });
 
     return result;
@@ -141,7 +148,13 @@ export const getChecklistByPublicId = async (
 
 export const getItemsByChecklistId = (db: dbClient, checklistId: number) =>
   db.query.checklistItems.findMany({
-    columns: { publicId: true, title: true, completed: true },
+    columns: {
+      publicId: true,
+      title: true,
+      completed: true,
+      dueDate: true,
+      assignedMemberPublicId: true,
+    },
     where: and(
       eq(checklistItems.checklistId, checklistId),
       isNull(checklistItems.deletedAt),
@@ -182,13 +195,23 @@ export const getChecklistItemByPublicIdWithChecklist = async (
 
 export const updateItemById = async (
   db: dbClient,
-  args: { id: number; title?: string; completed?: boolean },
+  args: {
+    id: number;
+    title?: string;
+    completed?: boolean;
+    dueDate?: Date | null;
+    assignedMemberPublicId?: string | null;
+  },
 ) => {
   const [result] = await db
     .update(checklistItems)
     .set({
       ...(args.title !== undefined ? { title: args.title } : {}),
       ...(args.completed !== undefined ? { completed: args.completed } : {}),
+      ...(args.dueDate !== undefined ? { dueDate: args.dueDate } : {}),
+      ...(args.assignedMemberPublicId !== undefined
+        ? { assignedMemberPublicId: args.assignedMemberPublicId }
+        : {}),
       updatedAt: new Date(),
     })
     .where(eq(checklistItems.id, args.id))
@@ -196,6 +219,8 @@ export const updateItemById = async (
       publicId: checklistItems.publicId,
       title: checklistItems.title,
       completed: checklistItems.completed,
+      dueDate: checklistItems.dueDate,
+      assignedMemberPublicId: checklistItems.assignedMemberPublicId,
     });
 
   return result;
@@ -298,6 +323,8 @@ export const bulkCreateItems = async (
     createdBy: string;
     index: number;
     completed: boolean;
+    dueDate?: Date | null;
+    assignedMemberPublicId?: string | null;
   }[],
 ) => {
   if (checklistItemInput.length === 0) return [];
@@ -313,6 +340,8 @@ export const bulkCreateItems = async (
       ({ index: _index, ...item }, i) => ({
         publicId: generateUID(),
         ...item,
+        dueDate: item.dueDate ?? null,
+        assignedMemberPublicId: item.assignedMemberPublicId ?? null,
         position: keys[i],
       }),
     );
@@ -322,6 +351,8 @@ export const bulkCreateItems = async (
       publicId: checklistItems.publicId,
       title: checklistItems.title,
       completed: checklistItems.completed,
+      dueDate: checklistItems.dueDate,
+      assignedMemberPublicId: checklistItems.assignedMemberPublicId,
     });
   });
 };
@@ -359,6 +390,8 @@ export const reorderItem = async (
         publicId: checklistItems.publicId,
         title: checklistItems.title,
         completed: checklistItems.completed,
+        dueDate: checklistItems.dueDate,
+        assignedMemberPublicId: checklistItems.assignedMemberPublicId,
       });
 
     if (!updated)

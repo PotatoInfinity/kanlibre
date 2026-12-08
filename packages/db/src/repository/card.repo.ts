@@ -285,6 +285,8 @@ export const update = async (
     title?: string;
     description?: string | null;
     dueDate?: Date | null;
+    coverColor?: string | null;
+    coverAttachmentPublicId?: string | null;
   },
   args: {
     cardPublicId: string;
@@ -296,6 +298,12 @@ export const update = async (
       title: cardInput.title,
       description: cardInput.description,
       dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
+      coverColor:
+        cardInput.coverColor !== undefined ? cardInput.coverColor : undefined,
+      coverAttachmentPublicId:
+        cardInput.coverAttachmentPublicId !== undefined
+          ? cardInput.coverAttachmentPublicId
+          : undefined,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -305,6 +313,8 @@ export const update = async (
       title: cards.title,
       description: cards.description,
       dueDate: cards.dueDate,
+      coverColor: cards.coverColor,
+      coverAttachmentPublicId: cards.coverAttachmentPublicId,
     });
 
   return result;
@@ -319,6 +329,8 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       description: true,
       listId: true,
       dueDate: true,
+      coverColor: true,
+      coverAttachmentPublicId: true,
       archivedAt: true,
       deletedAt: true,
     },
@@ -509,6 +521,8 @@ export const getWithListAndMembersByPublicId = async (
       title: true,
       description: true,
       dueDate: true,
+      coverColor: true,
+      coverAttachmentPublicId: true,
       createdBy: true,
       cardNumber: true,
       listId: true,
@@ -551,6 +565,8 @@ export const getWithListAndMembersByPublicId = async (
               publicId: true,
               title: true,
               completed: true,
+              dueDate: true,
+              assignedMemberPublicId: true,
             },
             where: isNull(checklistItems.deletedAt),
             orderBy: [asc(checklistItems.position), asc(checklistItems.id)],
@@ -695,6 +711,8 @@ export const reorder = async (
         title: true,
         description: true,
         dueDate: true,
+        coverColor: true,
+        coverAttachmentPublicId: true,
       },
       where: eq(cards.id, card.id),
     });
@@ -781,6 +799,19 @@ export const unarchive = async (
 
     return card ? list : null;
   });
+};
+
+export const clearCoverByAttachmentPublicId = async (
+  db: dbClient,
+  attachmentPublicId: string,
+) => {
+  const [result] = await db
+    .update(cards)
+    .set({ coverAttachmentPublicId: null, updatedAt: new Date() })
+    .where(eq(cards.coverAttachmentPublicId, attachmentPublicId))
+    .returning({ id: cards.id });
+
+  return result;
 };
 
 export const getArchivedByBoardId = async (

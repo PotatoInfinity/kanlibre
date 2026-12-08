@@ -7,6 +7,8 @@ interface ChecklistItem {
   publicId: string;
   title: string;
   completed: boolean;
+  dueDate: string | null;
+  assignedMemberPublicId: string | null;
   clientId?: string;
 }
 

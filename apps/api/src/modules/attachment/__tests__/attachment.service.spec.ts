@@ -185,6 +185,9 @@ describe("AttachmentService.delete", () => {
     const softDelete = vi
       .spyOn(cardAttachmentRepo, "softDelete")
       .mockResolvedValue(undefined);
+    const clearCover = vi
+      .spyOn(cardRepo, "clearCoverByAttachmentPublicId")
+      .mockResolvedValue(undefined);
 
     const result = await service.delete({
       attachmentPublicId: "attachment_1",
@@ -193,6 +196,10 @@ describe("AttachmentService.delete", () => {
 
     expect(result).toEqual({ success: true });
     expect(softDelete).toHaveBeenCalled();
+    expect(clearCover).toHaveBeenCalledWith(
+      expect.anything(),
+      "attachment_1",
+    );
     expect(cardActivityRepo.create).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ type: "card.updated.attachment.removed" }),

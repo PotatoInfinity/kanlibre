@@ -330,6 +330,13 @@
       "when": 1796137493323,
       "tag": "20261201150453_AddCardSearchVector",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796728067325,
+      "tag": "20261208110747_AddCardCoversAndChecklistItemMeta",
+      "breakpoints": true
     }
   ]
 }

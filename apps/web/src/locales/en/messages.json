@@ -1,4 +1,20 @@
 {
+  "5-avmR": {
+    "message": " ({failedCount} failed)",
+    "placeholders": {
+      "failedCount": [
+        "failedCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        189
+      ]
+    ],
+    "translation": " ({failedCount} failed)"
+  },
   "X0N0PA": {
     "message": " (edited)",
     "placeholders": {},
@@ -55,22 +71,24 @@
     ],
     "translation": "{0, plural, one {# list} other {# lists}}"
   },
-  "J_hVSQ": {
-    "message": "{0}",
+  "LmFLot": {
+    "message": "{0} – {1}",
     "placeholders": {
       "0": [
-        "isTemplate ? \"Templates\" : \"Boards\""
+        "format(first, \"d MMM\", { locale: dateLocale })"
+      ],
+      "1": [
+        "format(last, \"d MMM yyyy\", { locale: dateLocale })"
       ]
     },
     "comments": [],
     "origin": [
       [
-        "src/views/boards/index.tsx",
-        62
+        "src/views/board/components/TimelineView.tsx",
+        120
       ]
     ],
-    "translation": "{0}",
-    "obsolete": true
+    "translation": "{0} – {1}"
   },
   "JArWcF": {
     "message": "{0} | {1}",
@@ -92,7 +110,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "{0} | {1}"
@@ -129,6 +147,22 @@
     ],
     "translation": "{0} cards due"
   },
+  "hBzxvK": {
+    "message": "{0} files uploaded successfully.",
+    "placeholders": {
+      "0": [
+        "sorted.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        65
+      ]
+    ],
+    "translation": "{0} files uploaded successfully."
+  },
   "mU-M00": {
     "message": "{0} has been added to your favorites.",
     "placeholders": {
@@ -140,7 +174,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        77
       ]
     ],
     "translation": "{0} has been added to your favorites."
@@ -156,7 +190,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        78
       ]
     ],
     "translation": "{0} has been removed from your favorites."
@@ -172,7 +206,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        558
       ]
     ],
     "translation": "{0} labels"
@@ -188,7 +222,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        863
+        895
       ]
     ],
     "translation": "{0} not found"
@@ -256,19 +290,6 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}"
-  },
-  "9lFfqv": {
-    "message": "/month",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        207
-      ]
-    ],
-    "translation": "/month",
-    "obsolete": true
   },
   "h_eDNV": {
     "message": "+ {overflowCount} more",
@@ -346,19 +367,6 @@
     ],
     "translation": "1 user"
   },
-  "o8adVG": {
-    "message": "10mb file uploads",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        172
-      ]
-    ],
-    "translation": "10mb file uploads",
-    "obsolete": true
-  },
   "zeHgZY": {
     "message": "10MB file uploads",
     "placeholders": {},
@@ -370,23 +378,6 @@
       ]
     ],
     "translation": "10MB file uploads"
-  },
-  "gkxGkF": {
-    "message": "14 day free trial · Switch plans or cancel anytime",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        67
-      ],
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        214
-      ]
-    ],
-    "translation": "14 day free trial · Switch plans or cancel anytime",
-    "obsolete": true
   },
   "31OyXI": {
     "message": "14-day free trial · cancel anytime",
@@ -430,20 +421,20 @@
         12
       ]
     ],
-    "translation": "404 - Page Not Found | kan.bn"
+    "translation": "404 - Page Not Found | kan.bn",
+    "obsolete": true
   },
-  "_rn4RE": {
-    "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
+  "KTnP2A": {
+    "message": "404 - Page Not Found | kanlibre",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/home/index.tsx",
-        74
+        "src/pages/404.tsx",
+        12
       ]
     ],
-    "translation": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
-    "obsolete": true
+    "translation": "404 - Page Not Found | kanlibre"
   },
   "CK1KoJ": {
     "message": "A simpler, faster alternative to Trello.",
@@ -456,6 +447,18 @@
       ]
     ],
     "translation": "A simpler, faster alternative to Trello."
+  },
+  "MjnKJa": {
+    "message": "Accent used for this workspace across the app.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        78
+      ]
+    ],
+    "translation": "Accent used for this workspace across the app."
   },
   "AeXO77": {
     "message": "Account",
@@ -505,32 +508,6 @@
     ],
     "translation": "Actions"
   },
-  "JEt3q7": {
-    "message": "Activate | kan.bn",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        46
-      ]
-    ],
-    "translation": "Activate | kan.bn",
-    "obsolete": true
-  },
-  "mkehy7": {
-    "message": "Activate your account",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        56
-      ]
-    ],
-    "translation": "Activate your account",
-    "obsolete": true
-  },
   "F6pfE9": {
     "message": "Active",
     "placeholders": {},
@@ -558,7 +535,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        546
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -591,19 +568,6 @@
     ],
     "translation": "Activity logs"
   },
-  "UGCIzB": {
-    "message": "Add / edit label",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        54
-      ]
-    ],
-    "translation": "Add / edit label",
-    "obsolete": true
-  },
   "B3xxao": {
     "message": "Add a card",
     "placeholders": {},
@@ -623,7 +587,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        158
+        160
       ]
     ],
     "translation": "Add an item..."
@@ -682,10 +646,6 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentUpload.tsx",
-        116
-      ],
-      [
         "src/views/card/components/Dropdown.tsx",
         129
       ]
@@ -698,8 +658,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/card/components/AttachmentUpload.tsx",
+        174
+      ],
+      [
         "src/views/card/components/Checklists.tsx",
-        202
+        204
       ]
     ],
     "translation": "Add checklist item"
@@ -720,47 +684,17 @@
     ],
     "translation": "Add comment..."
   },
-  "ngBZOd": {
-    "message": "Add comment... (type '/' to open commands or '@' to mention)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/card/components/Comment.tsx",
-        190
-      ],
-      [
-        "src/views/card/components/NewCommentForm.tsx",
-        94
-      ]
-    ],
-    "translation": "Add comment... (type '/' to open commands or '@' to mention)",
-    "obsolete": true
-  },
-  "tsqtLt": {
-    "message": "Add description...",
+  "cw0Ria": {
+    "message": "Add description... (Markdown + $LaTeX$ supported)",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/components/Editor.tsx",
-        492
+        511
       ]
     ],
-    "translation": "Add description..."
-  },
-  "gL_7jw": {
-    "message": "Add description... (type '/' to open commands or '@' to mention)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Editor.tsx",
-        487
-      ]
-    ],
-    "translation": "Add description... (type '/' to open commands or '@' to mention)",
-    "obsolete": true
+    "translation": "Add description... (Markdown + $LaTeX$ supported)"
   },
   "abUZlY": {
     "message": "Add details...",
@@ -769,7 +703,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        179
+        275
       ]
     ],
     "translation": "Add details..."
@@ -821,7 +755,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        224
       ]
     ],
     "translation": "Add to favorites"
@@ -1000,7 +934,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        74
       ]
     ],
     "translation": "Added to favorites"
@@ -1144,6 +1078,18 @@
     ],
     "translation": "AI agents via MCP"
   },
+  "xCF4Iu": {
+    "message": "All cards have due dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        286
+      ]
+    ],
+    "translation": "All cards have due dates"
+  },
   "h2ztFt": {
     "message": "All Free features +",
     "placeholders": {},
@@ -1180,19 +1126,6 @@
     ],
     "translation": "All of the essentials, none of the bloat."
   },
-  "ZAs2NN": {
-    "message": "All Pro features +",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        101
-      ]
-    ],
-    "translation": "All Pro features +",
-    "obsolete": true
-  },
   "UQbwrz": {
     "message": "All systems operational",
     "placeholders": {},
@@ -1224,7 +1157,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        102
       ]
     ],
     "translation": "Allow workspace members to see each other's email addresses"
@@ -1425,6 +1358,18 @@
     ],
     "translation": "Applicants"
   },
+  "DB8zMK": {
+    "message": "Apply",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        356
+      ]
+    ],
+    "translation": "Apply"
+  },
   "yb_fjw": {
     "message": "Approval",
     "placeholders": {},
@@ -1444,7 +1389,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        204
       ]
     ],
     "translation": "Archive board"
@@ -1492,7 +1437,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        161
       ]
     ],
     "translation": "Archived cards"
@@ -1689,6 +1634,30 @@
     ],
     "translation": "Ask your agent…"
   },
+  "8S050t": {
+    "message": "Assign checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        293
+      ]
+    ],
+    "translation": "Assign checklist item"
+  },
+  "lXGdbb": {
+    "message": "Assigned",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        224
+      ]
+    ],
+    "translation": "Assigned"
+  },
   "PyYD_v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
@@ -1724,14 +1693,26 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        621
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        622
       ]
     ],
     "translation": "Attach files"
+  },
+  "wa4ao7": {
+    "message": "Attach image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        198
+      ]
+    ],
+    "translation": "Attach image"
   },
   "iVIGZb": {
     "message": "Attachment uploaded",
@@ -1740,10 +1721,34 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        38
+        61
       ]
     ],
     "translation": "Attachment uploaded"
+  },
+  "66npCv": {
+    "message": "Attachment URL copied to clipboard",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        193
+      ]
+    ],
+    "translation": "Attachment URL copied to clipboard"
+  },
+  "HtaFSZ": {
+    "message": "Attachments uploaded",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        61
+      ]
+    ],
+    "translation": "Attachments uploaded"
   },
   "1rWxEw": {
     "message": "Awaiting Customer",
@@ -1768,6 +1773,74 @@
       ]
     ],
     "translation": "Back"
+  },
+  "6JA6R_": {
+    "message": "Backdrop for screens outside boards. Tick boards to also use it where a board has no wallpaper of its own.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        51
+      ]
+    ],
+    "translation": "Backdrop for screens outside boards. Tick boards to also use it where a board has no wallpaper of its own."
+  },
+  "GtJbUa": {
+    "message": "Background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        429
+      ]
+    ],
+    "translation": "Background"
+  },
+  "UEjkDK": {
+    "message": "Background reset",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        304
+      ]
+    ],
+    "translation": "Background reset"
+  },
+  "nmTM9F": {
+    "message": "Background set for this session",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        253
+      ]
+    ],
+    "translation": "Background set for this session"
+  },
+  "lsRTEs": {
+    "message": "Background updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        253
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        261
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        293
+      ]
+    ],
+    "translation": "Background updated"
   },
   "KNKCTb": {
     "message": "Backlog",
@@ -1841,45 +1914,6 @@
     ],
     "translation": "Best for large organizations with advanced needs"
   },
-  "UoSI-i": {
-    "message": "Best for small and growing teams that need collaboration",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        53
-      ]
-    ],
-    "translation": "Best for small and growing teams that need collaboration",
-    "obsolete": true
-  },
-  "zt_6cS": {
-    "message": "Best for small teams who want to collaborate and move faster together.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/select-plan/index.tsx",
-        91
-      ]
-    ],
-    "translation": "Best for small teams who want to collaborate and move faster together.",
-    "obsolete": true
-  },
-  "qaS-1_": {
-    "message": "Best for teams that want to scale without limits",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        76
-      ]
-    ],
-    "translation": "Best for teams that want to scale without limits",
-    "obsolete": true
-  },
   "jewQ8W": {
     "message": "Best for teams who want to collaborate and move faster together.",
     "placeholders": {},
@@ -1948,6 +1982,18 @@
     ],
     "translation": "Billing portal"
   },
+  "wsPpyh": {
+    "message": "Block Math (LaTeX)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Editor.tsx",
+        430
+      ]
+    ],
+    "translation": "Block Math (LaTeX)"
+  },
   "OLMhPm": {
     "message": "Blockquote",
     "placeholders": {},
@@ -1955,7 +2001,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        414
       ]
     ],
     "translation": "Blockquote"
@@ -1983,7 +2029,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        835
+        862
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1991,7 +2037,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2000,19 +2046,6 @@
     ],
     "translation": "Board"
   },
-  "YhvWXb": {
-    "message": "Board analytics",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        85
-      ]
-    ],
-    "translation": "Board analytics",
-    "obsolete": true
-  },
   "i0ZMQl": {
     "message": "Board archived",
     "placeholders": {},
@@ -2020,10 +2053,54 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        63
       ]
     ],
     "translation": "Board archived"
+  },
+  "cBBSNH": {
+    "message": "Board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        797
+      ]
+    ],
+    "translation": "Board background"
+  },
+  "XY1vAO": {
+    "message": "Board background image set.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        255
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        262
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        294
+      ]
+    ],
+    "translation": "Board background image set."
+  },
+  "v6akRA": {
+    "message": "Board background restored to default.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        305
+      ]
+    ],
+    "translation": "Board background restored to default."
   },
   "UVGutp": {
     "message": "Board labels",
@@ -2056,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        150
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2100,7 +2177,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        853
+        885
       ]
     ],
     "translation": "Board name"
@@ -2148,7 +2225,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        253
       ]
     ],
     "translation": "Board options"
@@ -2172,7 +2249,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        64
       ]
     ],
     "translation": "Board unarchived"
@@ -2208,7 +2285,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        123
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2228,19 +2305,6 @@
       ]
     ],
     "translation": "Board URL is required"
-  },
-  "TmvrjU": {
-    "message": "Board URL must be at least 3 characters long",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/UpdateBoardSlugForm.tsx",
-        42
-      ]
-    ],
-    "translation": "Board URL must be at least 3 characters long",
-    "obsolete": true
   },
   "qzdST2": {
     "message": "Board visibility",
@@ -2294,6 +2358,10 @@
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         157
+      ],
+      [
+        "src/views/settings/AccountSettings.tsx",
+        67
       ]
     ],
     "translation": "Boards"
@@ -2353,7 +2421,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        401
+        404
       ]
     ],
     "translation": "Bullet List"
@@ -2861,7 +2929,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "Card"
@@ -2929,7 +2997,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        951
+        983
       ]
     ],
     "translation": "Card moved"
@@ -2941,11 +3009,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        418
       ],
       [
         "src/views/card/index.tsx",
-        479
+        480
       ]
     ],
     "translation": "Card not found"
@@ -2977,7 +3045,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        415
       ]
     ],
     "translation": "Card title"
@@ -3038,6 +3106,34 @@
     ],
     "translation": "Cards you archive will appear here."
   },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        193
+      ]
+    ],
+    "translation": "Change background"
+  },
+  "yCYQc7": {
+    "message": "Change board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        418
+      ],
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        419
+      ]
+    ],
+    "translation": "Change board background"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3045,11 +3141,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        107
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        119
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3069,7 +3165,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        57
+        99
       ]
     ],
     "translation": "Change the application font size."
@@ -3081,7 +3177,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        92
       ]
     ],
     "translation": "Change your language preferences."
@@ -3118,19 +3214,6 @@
     ],
     "translation": "Changelog"
   },
-  "pFGfsR": {
-    "message": "Check out some of our favorite open source projects.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/oss-friends/index.tsx",
-        30
-      ]
-    ],
-    "translation": "Check out some of our favorite open source projects.",
-    "obsolete": true
-  },
   "5IXWmO": {
     "message": "Check your inbox",
     "placeholders": {},
@@ -3158,7 +3241,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        134
+        136
       ]
     ],
     "translation": "Checklist name"
@@ -3247,6 +3330,18 @@
     ],
     "translation": "Clear custom permissions"
   },
+  "UAzNjT": {
+    "message": "Clear date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        389
+      ]
+    ],
+    "translation": "Clear date"
+  },
   "u8JHrO": {
     "message": "Clear filters",
     "placeholders": {},
@@ -3290,7 +3385,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        295
       ],
       [
         "src/components/WhatsNew.tsx",
@@ -3298,7 +3393,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        426
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3306,7 +3401,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        409
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3330,7 +3425,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        419
       ]
     ],
     "translation": "Code Block"
@@ -3370,19 +3465,6 @@
       ]
     ],
     "translation": "Collaboration"
-  },
-  "AUYALh": {
-    "message": "Coming soon",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        67
-      ]
-    ],
-    "translation": "Coming soon",
-    "obsolete": true
   },
   "dYbQ1T": {
     "message": "Comment options",
@@ -3440,19 +3522,6 @@
     ],
     "translation": "Complete"
   },
-  "cAgBMh": {
-    "message": "Complete control and ownership:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        70
-      ]
-    ],
-    "translation": "Complete control and ownership:",
-    "obsolete": true
-  },
   "Lt-ZP3": {
     "message": "completed a checklist item",
     "placeholders": {},
@@ -3481,19 +3550,6 @@
     ],
     "translation": "completed checklist item <0>{0}</0>"
   },
-  "tOZp9v": {
-    "message": "Configurable user roles and permissions",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        82
-      ]
-    ],
-    "translation": "Configurable user roles and permissions",
-    "obsolete": true
-  },
   "t0dTPm": {
     "message": "Configure webhooks to receive notifications when cards are created, updated, moved, or deleted.",
     "placeholders": {},
@@ -3517,19 +3573,6 @@
       ]
     ],
     "translation": "Configure which actions are allowed for each workspace role. These permissions apply to all members with that role."
-  },
-  "86XI28": {
-    "message": "Confirm your email preferences:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        81
-      ]
-    ],
-    "translation": "Confirm your email preferences:",
-    "obsolete": true
   },
   "479pdJ": {
     "message": "Confirm your new password",
@@ -3602,19 +3645,6 @@
       ]
     ],
     "translation": "Connect Trello"
-  },
-  "sDLCvT": {
-    "message": "Connect your favorite tools to streamline your workflow.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        122
-      ]
-    ],
-    "translation": "Connect your favorite tools to streamline your workflow.",
-    "obsolete": true
   },
   "MCIXdZ": {
     "message": "Connect your GitHub account to import projects.",
@@ -3799,7 +3829,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        134
       ]
     ],
     "translation": "Copy board link"
@@ -3820,57 +3850,17 @@
     ],
     "translation": "Copy card link"
   },
-  "0utuU6": {
-    "message": "Copy checklists",
+  "y1eoq1": {
+    "message": "Copy link",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        251
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        244
       ]
     ],
-    "translation": "Copy checklists",
-    "obsolete": true
-  },
-  "fDQ7hA": {
-    "message": "Copy labels",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        215
-      ]
-    ],
-    "translation": "Copy labels",
-    "obsolete": true
-  },
-  "1bJKhj": {
-    "message": "Copy link to card",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        66
-      ]
-    ],
-    "translation": "Copy link to card",
-    "obsolete": true
-  },
-  "uvH2xS": {
-    "message": "Copy members",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        233
-      ]
-    ],
-    "translation": "Copy members",
-    "obsolete": true
+    "translation": "Copy link"
   },
   "FO91Ip": {
     "message": "Copy public link",
@@ -3879,7 +3869,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        141
       ]
     ],
     "translation": "Copy public link"
@@ -3912,6 +3902,18 @@
     ],
     "translation": "Core features"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        125
+      ]
+    ],
+    "translation": "Cover"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -3939,7 +3941,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        653
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3967,7 +3969,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        664
       ]
     ],
     "translation": "Create card"
@@ -3979,7 +3981,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        151
+        153
       ]
     ],
     "translation": "Create checklist"
@@ -4083,7 +4085,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        520
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4099,11 +4101,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        159
+        165
       ],
       [
         "src/views/board/index.tsx",
-        1016
+        1061
       ]
     ],
     "translation": "Create new list"
@@ -4143,7 +4145,7 @@
       ],
       [
         "src/components/WorkspaceMenu.tsx",
-        184
+        209
       ]
     ],
     "translation": "Create workspace"
@@ -4204,6 +4206,18 @@
     ],
     "translation": "Crop your avatar"
   },
+  "FY-WNz": {
+    "message": "Current board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        317
+      ]
+    ],
+    "translation": "Current board background"
+  },
   "MtNNDo": {
     "message": "Current list",
     "placeholders": {},
@@ -4228,6 +4242,18 @@
     ],
     "translation": "Current password is required"
   },
+  "BnJsqB": {
+    "message": "Custom background active",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        361
+      ]
+    ],
+    "translation": "Custom background active"
+  },
   "nqdIhs": {
     "message": "Custom board templates",
     "placeholders": {},
@@ -4239,36 +4265,6 @@
       ]
     ],
     "translation": "Custom board templates"
-  },
-  "A42Dqn": {
-    "message": "Custom branding",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        172
-      ],
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        83
-      ]
-    ],
-    "translation": "Custom branding",
-    "obsolete": true
-  },
-  "GAD3Dx": {
-    "message": "Custom domain",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        74
-      ]
-    ],
-    "translation": "Custom domain",
-    "obsolete": true
   },
   "2M84k3": {
     "message": "Custom permissions",
@@ -4293,49 +4289,6 @@
       ]
     ],
     "translation": "Custom SLA"
-  },
-  "u2-JIh": {
-    "message": "Custom URLs require upgrading to a Pro plan",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/NewWorkspaceForm.tsx",
-        283
-      ]
-    ],
-    "translation": "Custom URLs require upgrading to a Pro plan",
-    "obsolete": true
-  },
-  "7RpHg_": {
-    "message": "Custom username",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        180
-      ],
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        181
-      ]
-    ],
-    "translation": "Custom username",
-    "obsolete": true
-  },
-  "ZDPJBc": {
-    "message": "Custom usernames require upgrading to a Pro plan",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/workspace-details/index.tsx",
-        241
-      ]
-    ],
-    "translation": "Custom usernames require upgrading to a Pro plan",
-    "obsolete": true
   },
   "5Y8Qur": {
     "message": "Custom usernames require upgrading to a Team plan",
@@ -4365,19 +4318,6 @@
     ],
     "translation": "Custom workspace URL"
   },
-  "OwneeH": {
-    "message": "Custom workspace username",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        58
-      ]
-    ],
-    "translation": "Custom workspace username",
-    "obsolete": true
-  },
   "n-xLOH": {
     "message": "Customer Support",
     "placeholders": {},
@@ -4406,6 +4346,18 @@
     ],
     "translation": "Dark"
   },
+  "mYGY3B": {
+    "message": "Date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        345
+      ]
+    ],
+    "translation": "Date"
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -4430,19 +4382,6 @@
     ],
     "translation": "Dedicated account manager"
   },
-  "P8Cunr": {
-    "message": "Default username",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        179
-      ]
-    ],
-    "translation": "Default username",
-    "obsolete": true
-  },
   "cnGeoo": {
     "message": "Delete",
     "placeholders": {},
@@ -4463,6 +4402,10 @@
       [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         51
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        254
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -4494,11 +4437,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        84
+        126
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        134
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4514,7 +4457,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        235
       ]
     ],
     "translation": "Delete board"
@@ -4546,7 +4489,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        193
+        195
       ]
     ],
     "translation": "Delete checklist"
@@ -4582,7 +4525,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        235
       ]
     ],
     "translation": "Delete template"
@@ -4610,11 +4553,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        115
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        124
       ]
     ],
     "translation": "Delete workspace"
@@ -4766,7 +4709,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        37
+        79
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4822,19 +4765,6 @@
       ]
     ],
     "translation": "Do you offer a free plan?"
-  },
-  "jDRt4n": {
-    "message": "Do you want to unsubscribe?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        78
-      ]
-    ],
-    "translation": "Do you want to unsubscribe?",
-    "obsolete": true
   },
   "JyXBgS": {
     "message": "docs",
@@ -4936,6 +4866,18 @@
     ],
     "translation": "Done"
   },
+  "mzI_c-": {
+    "message": "Download",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        237
+      ]
+    ],
+    "translation": "Download"
+  },
   "R3FsF4": {
     "message": "Download failed",
     "placeholders": {},
@@ -4943,10 +4885,34 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        153
       ]
     ],
     "translation": "Download failed"
+  },
+  "NTFscZ": {
+    "message": "Drag images here, paste from clipboard, or browse",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        187
+      ]
+    ],
+    "translation": "Drag images here, paste from clipboard, or browse"
+  },
+  "Bj3dQe": {
+    "message": "Drop images to attach",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        186
+      ]
+    ],
+    "translation": "Drop images to attach"
   },
   "XicmhT": {
     "message": "Due date",
@@ -4963,11 +4929,11 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        575
       ],
       [
         "src/views/card/index.tsx",
-        147
+        148
       ]
     ],
     "translation": "Due date"
@@ -5020,19 +4986,6 @@
     ],
     "translation": "Due tomorrow"
   },
-  "euc6Ns": {
-    "message": "Duplicate",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        279
-      ]
-    ],
-    "translation": "Duplicate",
-    "obsolete": true
-  },
   "BTDPLo": {
     "message": "Duplicate card",
     "placeholders": {},
@@ -5048,19 +5001,6 @@
       ]
     ],
     "translation": "Duplicate card"
-  },
-  "06EQqT": {
-    "message": "Duplicating…",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        279
-      ]
-    ],
-    "translation": "Duplicating…",
-    "obsolete": true
   },
   "ePK91l": {
     "message": "Edit",
@@ -5101,7 +5041,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        188
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -5225,7 +5165,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        40
+        82
       ]
     ],
     "translation": "Email"
@@ -5265,23 +5205,10 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        101
       ]
     ],
     "translation": "Email visibility"
-  },
-  "bFREhu": {
-    "message": "End of list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        194
-      ]
-    ],
-    "translation": "End of list",
-    "obsolete": true
   },
   "SUXBxp": {
     "message": "Engineering",
@@ -5643,32 +5570,6 @@
     ],
     "translation": "Error updating workspace URL"
   },
-  "YaZDYI": {
-    "message": "Error upgrading subscription",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        43
-      ]
-    ],
-    "translation": "Error upgrading subscription",
-    "obsolete": true
-  },
-  "lsgnzd": {
-    "message": "Error upgrading to Pro",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/NewWorkspaceForm.tsx",
-        146
-      ]
-    ],
-    "translation": "Error upgrading to Pro",
-    "obsolete": true
-  },
   "CYWHT-": {
     "message": "Error uploading profile image",
     "placeholders": {},
@@ -5712,32 +5613,6 @@
       ]
     ],
     "translation": "Every active workspace member is already on this board."
-  },
-  "8iP0S8": {
-    "message": "Everything in the free plan, plus:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        52
-      ]
-    ],
-    "translation": "Everything in the free plan, plus:",
-    "obsolete": true
-  },
-  "ANyn0x": {
-    "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        33
-      ]
-    ],
-    "translation": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
-    "obsolete": true
   },
   "t-R8-P": {
     "message": "Execution",
@@ -5886,7 +5761,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        45
+        74
       ]
     ],
     "translation": "Failed to upload attachment. Please try again."
@@ -6039,19 +5914,6 @@
     ],
     "translation": "Filters"
   },
-  "l31EoQ": {
-    "message": "Find answers to common questions about Kan. Can't find what you're looking for? Feel free to <0>contact us</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        150
-      ]
-    ],
-    "translation": "Find answers to common questions about Kan. Can't find what you're looking for? Feel free to <0>contact us</0>.",
-    "obsolete": true
-  },
   "Hd6x1U": {
     "message": "Find it under Archived cards in the board's menu.",
     "placeholders": {},
@@ -6083,23 +5945,10 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        56
+        98
       ]
     ],
     "translation": "Font size"
-  },
-  "-3TYXa": {
-    "message": "For long-term sustainability, we recognise all good open source projects need a source of revenue. Ours comes from the paid cloud offering for workspaces with multiple users and for custom workspace slugs. There's no obligation to use it, and you can self-host the software on your own infrastructure free of charge.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        41
-      ]
-    ],
-    "translation": "For long-term sustainability, we recognise all good open source projects need a source of revenue. Ours comes from the paid cloud offering for workspaces with multiple users and for custom workspace slugs. There's no obligation to use it, and you can self-host the software on your own infrastructure free of charge.",
-    "obsolete": true
   },
   "GbjlZL": {
     "message": "Forgot password | kan.bn",
@@ -6111,7 +5960,20 @@
         58
       ]
     ],
-    "translation": "Forgot password | kan.bn"
+    "translation": "Forgot password | kan.bn",
+    "obsolete": true
+  },
+  "emHWRt": {
+    "message": "Forgot password | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/forgot-password/index.tsx",
+        58
+      ]
+    ],
+    "translation": "Forgot password | kanlibre"
   },
   "UNMVei": {
     "message": "Forgot password?",
@@ -6201,19 +6063,6 @@
     ],
     "translation": "Free Plan"
   },
-  "gpfJ3v": {
-    "message": "Free, forever",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        34
-      ]
-    ],
-    "translation": "Free, forever",
-    "obsolete": true
-  },
   "6uBU1F": {
     "message": "Full API access",
     "placeholders": {},
@@ -6290,23 +6139,6 @@
     ],
     "translation": "Get started"
   },
-  "c3b0B0": {
-    "message": "Get Started",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        31
-      ],
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        49
-      ]
-    ],
-    "translation": "Get Started",
-    "obsolete": true
-  },
   "6FsGbN": {
     "message": "Get started by creating a new {0}",
     "placeholders": {
@@ -6330,7 +6162,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        998
+        1043
       ]
     ],
     "translation": "Get started by creating a new list"
@@ -6346,45 +6178,6 @@
       ]
     ],
     "translation": "Get started for free"
-  },
-  "oW13KZ": {
-    "message": "Get started for free today",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Cta.tsx",
-        54
-      ]
-    ],
-    "translation": "Get started for free today",
-    "obsolete": true
-  },
-  "-OhFss": {
-    "message": "Get started for free, with no usage limits. For collaboration, upgrade to a plan that fits the size of your team.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        92
-      ]
-    ],
-    "translation": "Get started for free, with no usage limits. For collaboration, upgrade to a plan that fits the size of your team.",
-    "obsolete": true
-  },
-  "rD6UIt": {
-    "message": "Get started on Cloud",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        78
-      ]
-    ],
-    "translation": "Get started on Cloud",
-    "obsolete": true
   },
   "7hktsm": {
     "message": "Getting started",
@@ -6617,7 +6410,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        379
+        382
       ]
     ],
     "translation": "Heading 1"
@@ -6629,7 +6422,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        385
+        388
       ]
     ],
     "translation": "Heading 2"
@@ -6641,7 +6434,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        391
+        394
       ]
     ],
     "translation": "Heading 3"
@@ -6682,19 +6475,6 @@
     ],
     "translation": "HMAC secret for signature verification"
   },
-  "LrcnbT": {
-    "message": "Host Kan on your own infrastructure. Ideal for organisations that need complete control over their data.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        69
-      ]
-    ],
-    "translation": "Host Kan on your own infrastructure. Ideal for organisations that need complete control over their data.",
-    "obsolete": true
-  },
   "_-JB0E": {
     "message": "How do AI agents work with Kan?",
     "placeholders": {},
@@ -6706,19 +6486,6 @@
       ]
     ],
     "translation": "How do AI agents work with Kan?"
-  },
-  "WI4eGo": {
-    "message": "How do I get a custom URL?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        64
-      ]
-    ],
-    "translation": "How do I get a custom URL?",
-    "obsolete": true
   },
   "yV7o5I": {
     "message": "How do I import my Trello boards?",
@@ -6744,19 +6511,6 @@
     ],
     "translation": "How do I invite team members?"
   },
-  "KuSt9W": {
-    "message": "How do I self-host?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        124
-      ]
-    ],
-    "translation": "How do I self-host?",
-    "obsolete": true
-  },
   "jyxL4H": {
     "message": "How does the free trial work?",
     "placeholders": {},
@@ -6768,19 +6522,6 @@
       ]
     ],
     "translation": "How does the free trial work?"
-  },
-  "UeDFpo": {
-    "message": "How is the project funded?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        38
-      ]
-    ],
-    "translation": "How is the project funded?",
-    "obsolete": true
   },
   "6S8zjx": {
     "message": "https://www.youtube.com/watch?v=...",
@@ -6870,6 +6611,18 @@
     ],
     "translation": "Ideas to improve this page..."
   },
+  "xYrhQc": {
+    "message": "Image too large",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        269
+      ]
+    ],
+    "translation": "Image too large"
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -6954,19 +6707,6 @@
     ],
     "translation": "Importing from Trello"
   },
-  "g2xBxu": {
-    "message": "Importing your Trello boards into Kan is easy. You can follow our step-by-step guide <0>here</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        49
-      ]
-    ],
-    "translation": "Importing your Trello boards into Kan is easy. You can follow our step-by-step guide <0>here</0>.",
-    "obsolete": true
-  },
   "02i3WU": {
     "message": "Imports",
     "placeholders": {},
@@ -7031,18 +6771,17 @@
     ],
     "translation": "Inactive"
   },
-  "6mbe4b": {
-    "message": "Individuals",
+  "8ILdxQ": {
+    "message": "Inline Math (LaTeX)",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/pricing/components/Pricing.tsx",
-        28
+        "src/components/Editor.tsx",
+        424
       ]
     ],
-    "translation": "Individuals",
-    "obsolete": true
+    "translation": "Inline Math (LaTeX)"
   },
   "nbfdhU": {
     "message": "Integrations",
@@ -7103,6 +6842,18 @@
       ]
     ],
     "translation": "Invalid invitation"
+  },
+  "sBZMWb": {
+    "message": "Invalid URL",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        283
+      ]
+    ],
+    "translation": "Invalid URL"
   },
   "MFKlMB": {
     "message": "Invite",
@@ -7196,19 +6947,6 @@
     ],
     "translation": "Invite member"
   },
-  "M2zwdn": {
-    "message": "Inviting members requires a Team or Pro plan. You'll be redirected to upgrade your workspace.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/members/components/InviteMemberForm.tsx",
-        329
-      ]
-    ],
-    "translation": "Inviting members requires a Team or Pro plan. You'll be redirected to upgrade your workspace.",
-    "obsolete": true
-  },
   "7tEnCk": {
     "message": "Inviting members requires a Team plan. You'll be redirected to upgrade your workspace.",
     "placeholders": {},
@@ -7220,19 +6958,6 @@
       ]
     ],
     "translation": "Inviting members requires a Team plan. You'll be redirected to upgrade your workspace."
-  },
-  "qPP4lD": {
-    "message": "Inviting members requires a Team Plan. You'll be redirected to upgrade your workspace.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/members/components/InviteMemberForm.tsx",
-        336
-      ]
-    ],
-    "translation": "Inviting members requires a Team Plan. You'll be redirected to upgrade your workspace.",
-    "obsolete": true
   },
   "WozTuy": {
     "message": "Is Kan open source?",
@@ -7272,7 +6997,20 @@
         18
       ]
     ],
-    "translation": "Join workspace | kan.bn"
+    "translation": "Join workspace | kan.bn",
+    "obsolete": true
+  },
+  "6yakXw": {
+    "message": "Join workspace | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/invite/index.tsx",
+        18
+      ]
+    ],
+    "translation": "Join workspace | kanlibre"
   },
   "wM8xd8": {
     "message": "Junior",
@@ -7362,32 +7100,6 @@
     ],
     "translation": "Kanban for teams and agents"
   },
-  "aWDhU5": {
-    "message": "Kanban is better with a team. Perfect for small and growing teams looking to collaborate.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        51
-      ]
-    ],
-    "translation": "Kanban is better with a team. Perfect for small and growing teams looking to collaborate.",
-    "obsolete": true
-  },
-  "Xjj_kS": {
-    "message": "Kanban reimagined",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        136
-      ]
-    ],
-    "translation": "Kanban reimagined",
-    "obsolete": true
-  },
   "JbXXUW": {
     "message": "Keep in mind that this action is irreversible.",
     "placeholders": {},
@@ -7423,7 +7135,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        183
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7435,7 +7147,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        524
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7451,7 +7163,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        128
       ]
     ],
     "translation": "Labels"
@@ -7487,7 +7199,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        49
+        91
       ]
     ],
     "translation": "Language"
@@ -7503,45 +7215,6 @@
       ]
     ],
     "translation": "Large"
-  },
-  "8Is1ih": {
-    "message": "Launch offer",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        159
-      ]
-    ],
-    "translation": "Launch offer",
-    "obsolete": true
-  },
-  "EEHmPC": {
-    "message": "Launch offer: Get unlimited members with Pro",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/members/index.tsx",
-        276
-      ]
-    ],
-    "translation": "Launch offer: Get unlimited members with Pro",
-    "obsolete": true
-  },
-  "sDuhfK": {
-    "message": "Launch offer: unlimited seats for just $29/month with Pro",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        98
-      ]
-    ],
-    "translation": "Launch offer: unlimited seats for just $29/month with Pro",
-    "obsolete": true
   },
   "zwWKhA": {
     "message": "Learn more",
@@ -7603,32 +7276,6 @@
     ],
     "translation": "License"
   },
-  "aDzbuM": {
-    "message": "License activated",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        112
-      ]
-    ],
-    "translation": "License activated",
-    "obsolete": true
-  },
-  "K3LUJr": {
-    "message": "License activation failed",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        126
-      ]
-    ],
-    "translation": "License activation failed",
-    "obsolete": true
-  },
   "1njn7W": {
     "message": "Light",
     "placeholders": {},
@@ -7664,11 +7311,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        107
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         387
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        192
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7696,7 +7347,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        119
       ]
     ],
     "translation": "List"
@@ -7807,7 +7458,20 @@
         34
       ]
     ],
-    "translation": "Login | kan.bn"
+    "translation": "Login | kan.bn",
+    "obsolete": true
+  },
+  "mFPkHD": {
+    "message": "Login | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/login/index.tsx",
+        34
+      ]
+    ],
+    "translation": "Login | kanlibre"
   },
   "nOhz3x": {
     "message": "Logout",
@@ -7832,19 +7496,6 @@
       ]
     ],
     "translation": "Long-term"
-  },
-  "RHZu7R": {
-    "message": "Loved by teams worldwide",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Testimonials.tsx",
-        235
-      ]
-    ],
-    "translation": "Loved by teams worldwide",
-    "obsolete": true
   },
   "O9jVbx": {
     "message": "Low Priority",
@@ -7877,27 +7528,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        172
       ]
     ],
     "translation": "Make template"
-  },
-  "hB02vO": {
-    "message": "Manage members",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMembersModal.tsx",
-        33
-      ],
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        42
-      ]
-    ],
-    "translation": "Manage members",
-    "obsolete": true
   },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
@@ -8074,7 +7708,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        482
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8082,7 +7716,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        138
       ],
       [
         "src/views/members/index.tsx",
@@ -8199,32 +7833,6 @@
     ],
     "translation": "Move to"
   },
-  "51UCsN": {
-    "message": "Move to another list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMenu.tsx",
-        48
-      ]
-    ],
-    "translation": "Move to another list",
-    "obsolete": true
-  },
-  "J4-OTA": {
-    "message": "Move to list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMoveListModal.tsx",
-        79
-      ]
-    ],
-    "translation": "Move to list",
-    "obsolete": true
-  },
   "S3wq2O": {
     "message": "Move to workspace",
     "placeholders": {},
@@ -8232,7 +7840,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        215
       ]
     ],
     "translation": "Move to workspace"
@@ -8407,7 +8015,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        410
       ]
     ],
     "translation": "New card"
@@ -8419,7 +8027,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        118
+        120
       ]
     ],
     "translation": "New checklist"
@@ -8471,7 +8079,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        919
+        951
       ]
     ],
     "translation": "New list"
@@ -8608,6 +8216,18 @@
     ],
     "translation": "Next week"
   },
+  "fOiTMr": {
+    "message": "Next weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        154
+      ]
+    ],
+    "translation": "Next weeks"
+  },
   "_glL9Q": {
     "message": "No {0}",
     "placeholders": {
@@ -8696,18 +8316,17 @@
     ],
     "translation": "No cards due"
   },
-  "OpNhRn": {
-    "message": "No credit card required",
+  "TSFysD": {
+    "message": "No cover",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/home/index.tsx",
-        88
+        "src/views/card/components/CoverSelector.tsx",
+        171
       ]
     ],
-    "translation": "No credit card required",
-    "obsolete": true
+    "translation": "No cover"
   },
   "MK16u2": {
     "message": "No dates",
@@ -8728,7 +8347,11 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        154
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        176
       ]
     ],
     "translation": "No download URL available for this attachment."
@@ -8757,19 +8380,6 @@
     ],
     "translation": "No keyboard shortcuts registered."
   },
-  "HOMO91": {
-    "message": "No license key was provided. Please try activating again.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        123
-      ]
-    ],
-    "translation": "No license key was provided. Please try activating again.",
-    "obsolete": true
-  },
   "hXMFoN": {
     "message": "No lists",
     "placeholders": {},
@@ -8777,7 +8387,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        994
+        1039
       ]
     ],
     "translation": "No lists"
@@ -8789,7 +8399,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        999
+        1044
       ]
     ],
     "translation": "No lists have been created yet"
@@ -8858,6 +8468,18 @@
     ],
     "translation": "No webhooks configured. Add a webhook to receive notifications."
   },
+  "1m5qrS": {
+    "message": "Not an image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        238
+      ]
+    ],
+    "translation": "Not an image"
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -8925,7 +8547,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        127
       ]
     ],
     "translation": "Once you delete your account, there is no going back. This action cannot be undone."
@@ -8937,7 +8559,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        116
       ]
     ],
     "translation": "Once you delete your workspace, there is no going back. This action cannot be undone."
@@ -8954,6 +8576,18 @@
     ],
     "translation": "One of your boards"
   },
+  "dqedNm": {
+    "message": "Open (show in finder)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        230
+      ]
+    ],
+    "translation": "Open (show in finder)"
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -8961,10 +8595,22 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        45
+        56
       ]
     ],
     "translation": "Open command menu"
+  },
+  "FcfTPi": {
+    "message": "Open failed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        175
+      ]
+    ],
+    "translation": "Open failed"
   },
   "Alx2_L": {
     "message": "Open in new tab",
@@ -9026,19 +8672,6 @@
     ],
     "translation": "Open source friends"
   },
-  "qfUS_w": {
-    "message": "Open Source Friends",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/oss-friends/index.tsx",
-        27
-      ]
-    ],
-    "translation": "Open Source Friends",
-    "obsolete": true
-  },
   "BzEFor": {
     "message": "or",
     "placeholders": {},
@@ -9058,7 +8691,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        409
       ]
     ],
     "translation": "Ordered List"
@@ -9075,22 +8708,17 @@
     ],
     "translation": "Organize and find cards quickly with powerful filtering tools."
   },
-  "Un80BR": {
-    "message": "OSS Friends",
+  "OuMAAv": {
+    "message": "Other screens",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/home/components/Footer.tsx",
-        43
-      ],
-      [
-        "src/views/oss-friends/index.tsx",
-        21
+        "src/views/settings/AccountSettings.tsx",
+        68
       ]
     ],
-    "translation": "OSS Friends",
-    "obsolete": true
+    "translation": "Other screens"
   },
   "ddrz1m": {
     "message": "Overdue",
@@ -9115,19 +8743,6 @@
       ]
     ],
     "translation": "Overrides cleared"
-  },
-  "SPLN9O": {
-    "message": "Own your data",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        73
-      ]
-    ],
-    "translation": "Own your data",
-    "obsolete": true
   },
   "8F1i42": {
     "message": "Page not found",
@@ -9160,7 +8775,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        285
       ]
     ],
     "translation": "Password already set"
@@ -9244,6 +8859,30 @@
       ]
     ],
     "translation": "Passwords do not match"
+  },
+  "A7Fj8s": {
+    "message": "Paste an https:// image URL or data URL.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        284
+      ]
+    ],
+    "translation": "Paste an https:// image URL or data URL."
+  },
+  "2SXFU_": {
+    "message": "Paste image URL...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        347
+      ]
+    ],
+    "translation": "Paste image URL..."
   },
   "URAE3q": {
     "message": "Paused",
@@ -9481,6 +9120,18 @@
     ],
     "translation": "Platform"
   },
+  "lrPe65": {
+    "message": "Please choose an image file.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        239
+      ]
+    ],
+    "translation": "Please choose an image file."
+  },
   "58AiWX": {
     "message": "Please confirm your new password",
     "placeholders": {},
@@ -9600,11 +9251,11 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        86
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        204
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9624,11 +9275,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        306
+        314
       ],
       [
         "src/views/board/index.tsx",
-        371
+        379
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9660,15 +9311,15 @@
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        86
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        80
+        118
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        110
+        148
       ],
       [
         "src/views/card/components/ChecklistNameInput.tsx",
@@ -9676,11 +9327,15 @@
       ],
       [
         "src/views/card/components/Checklists.tsx",
-        97
+        99
       ],
       [
         "src/views/card/components/Comment.tsx",
         92
+      ],
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        84
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -9712,11 +9367,11 @@
       ],
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        85
+        87
       ],
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        108
+        110
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
@@ -9724,11 +9379,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        239
       ],
       [
         "src/views/card/index.tsx",
-        252
+        253
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9820,11 +9475,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        112
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         179
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        199
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9849,18 +9508,17 @@
     ],
     "translation": "Please try again."
   },
-  "nYNMZZ": {
-    "message": "Position in list (0 = first, leave empty for end)",
+  "rdUucN": {
+    "message": "Preview",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        187
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        222
       ]
     ],
-    "translation": "Position in list (0 = first, leave empty for end)",
-    "obsolete": true
+    "translation": "Preview"
   },
   "1xwZj_": {
     "message": "Previous month",
@@ -9873,6 +9531,18 @@
       ]
     ],
     "translation": "Previous month"
+  },
+  "gf-jek": {
+    "message": "Previous weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        137
+      ]
+    ],
+    "translation": "Previous weeks"
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -9938,27 +9608,6 @@
     ],
     "translation": "Private"
   },
-  "3fPjUY": {
-    "message": "Pro",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/select-plan/index.tsx",
-        96
-      ],
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        333
-      ],
-      [
-        "src/views/pricing/components/PricingTiers.tsx",
-        70
-      ]
-    ],
-    "translation": "Pro",
-    "obsolete": true
-  },
   "oyRjD_": {
     "message": "Pro Plan",
     "placeholders": {},
@@ -9987,6 +9636,18 @@
     ],
     "translation": "Pro Plan ∞"
   },
+  "k1ifdL": {
+    "message": "Processing...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        335
+      ]
+    ],
+    "translation": "Processing..."
+  },
   "0rPv1T": {
     "message": "Profile image updated",
     "placeholders": {},
@@ -10006,7 +9667,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        34
+        45
       ]
     ],
     "translation": "Profile picture"
@@ -10030,7 +9691,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        129
       ]
     ],
     "translation": "Public board URL copied to clipboard"
@@ -10058,19 +9719,6 @@
       ]
     ],
     "translation": "Question"
-  },
-  "1H5u1m": {
-    "message": "Questions?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        147
-      ]
-    ],
-    "translation": "Questions?",
-    "obsolete": true
   },
   "kfOGMr": {
     "message": "Quick Win",
@@ -10158,6 +9806,10 @@
         73
       ],
       [
+        "src/views/card/components/CoverSelector.tsx",
+        134
+      ],
+      [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
         71
       ]
@@ -10183,7 +9835,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        640
       ]
     ],
     "translation": "Remove file"
@@ -10207,7 +9859,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        224
       ]
     ],
     "translation": "Remove from favorites"
@@ -10302,7 +9954,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        75
       ]
     ],
     "translation": "Removed from favorites"
@@ -10433,7 +10085,32 @@
         79
       ]
     ],
-    "translation": "Reset password | kan.bn"
+    "translation": "Reset password | kan.bn",
+    "obsolete": true
+  },
+  "NILpqq": {
+    "message": "Reset password | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/reset-password/index.tsx",
+        79
+      ]
+    ],
+    "translation": "Reset password | kanlibre"
+  },
+  "L-rMC9": {
+    "message": "Reset to default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        369
+      ]
+    ],
+    "translation": "Reset to default"
   },
   "e4hPSt": {
     "message": "Reset to role defaults",
@@ -10482,6 +10159,18 @@
       ]
     ],
     "translation": "Review"
+  },
+  "tNX8oi": {
+    "message": "Right-click",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        520
+      ]
+    ],
+    "translation": "Right-click"
   },
   "_gaSVU": {
     "message": "Roadmap",
@@ -10538,32 +10227,6 @@
       ]
     ],
     "translation": "Role updated"
-  },
-  "RzxgOE": {
-    "message": "Roles & permissions",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        164
-      ]
-    ],
-    "translation": "Roles & permissions",
-    "obsolete": true
-  },
-  "vAR_I8": {
-    "message": "Run on your own infrastructure",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        72
-      ]
-    ],
-    "translation": "Run on your own infrastructure",
-    "obsolete": true
   },
   "YEOVrT": {
     "message": "SAML SSO",
@@ -10664,7 +10327,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        116
+        134
       ]
     ],
     "translation": "Search"
@@ -10797,19 +10460,6 @@
     ],
     "translation": "See pricing"
   },
-  "K3iLeO": {
-    "message": "See what our users are saying about Kan",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Testimonials.tsx",
-        238
-      ]
-    ],
-    "translation": "See what our users are saying about Kan",
-    "obsolete": true
-  },
   "Tt8CkH": {
     "message": "See what's next →",
     "placeholders": {},
@@ -10821,19 +10471,6 @@
       ]
     ],
     "translation": "See what's next →"
-  },
-  "zYRVNp": {
-    "message": "Select a list",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        125
-      ]
-    ],
-    "translation": "Select a list",
-    "obsolete": true
   },
   "E5eC82": {
     "message": "Select a member",
@@ -10898,32 +10535,6 @@
       ]
     ],
     "translation": "Select source"
-  },
-  "ppaRWv": {
-    "message": "Self Host",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        64
-      ]
-    ],
-    "translation": "Self Host",
-    "obsolete": true
-  },
-  "l2PIAy": {
-    "message": "Self host with Github",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        84
-      ]
-    ],
-    "translation": "Self host with Github",
-    "obsolete": true
   },
   "VXk54Y": {
     "message": "self-assigned the card",
@@ -11044,7 +10655,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        69
+        111
       ]
     ],
     "translation": "Set a password to enable password-based login."
@@ -11057,6 +10668,10 @@
       [
         "src/views/board/components/CardDueDateModal.tsx",
         20
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        331
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
@@ -11072,11 +10687,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        107
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        119
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11136,7 +10751,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        30
+        41
       ]
     ],
     "translation": "Settings | Account"
@@ -11208,7 +10823,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        42
       ]
     ],
     "translation": "Settings | Workspace"
@@ -11273,36 +10888,6 @@
     ],
     "translation": "Sign In"
   },
-  "jbGGzf": {
-    "message": "Sign in or create an account to activate your {partnerName} license",
-    "placeholders": {
-      "partnerName": [
-        "partnerName"
-      ]
-    },
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        62
-      ]
-    ],
-    "translation": "Sign in or create an account to activate your {partnerName} license",
-    "obsolete": true
-  },
-  "4dGN6E": {
-    "message": "Sign in or create an account to activate your license",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        67
-      ]
-    ],
-    "translation": "Sign in or create an account to activate your license",
-    "obsolete": true
-  },
   "fcWrnU": {
     "message": "Sign out",
     "placeholders": {},
@@ -11345,7 +10930,24 @@
         49
       ]
     ],
-    "translation": "Sign up | kan.bn"
+    "translation": "Sign up | kan.bn",
+    "obsolete": true
+  },
+  "hVrjau": {
+    "message": "Sign up | kanlibre",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/signup/index.tsx",
+        37
+      ],
+      [
+        "src/views/auth/signup/index.tsx",
+        49
+      ]
+    ],
+    "translation": "Sign up | kanlibre"
   },
   "WRkpB1": {
     "message": "Sign up disabled",
@@ -11406,19 +11008,6 @@
       ]
     ],
     "translation": "Simple, transparent pricing. Start free with unlimited boards and cards, upgrade as your team grows. No hidden fees, no contracts."
-  },
-  "sBhOFG": {
-    "message": "Simple, visual task management that just works. Drag and drop cards, collaborate with your team, and get more done.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        139
-      ]
-    ],
-    "translation": "Simple, visual task management that just works. Drag and drop cards, collaborate with your team, and get more done.",
-    "obsolete": true
   },
   "zEcnBA": {
     "message": "SLA",
@@ -11487,7 +11076,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        332
+      ],
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        71
       ]
     ],
     "translation": "Some attachments failed"
@@ -11516,32 +11109,6 @@
     ],
     "translation": "Some of our favourite open source projects."
   },
-  "J9-zIR": {
-    "message": "Something went wrong during activation. Please try again.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        73
-      ]
-    ],
-    "translation": "Something went wrong during activation. Please try again.",
-    "obsolete": true
-  },
-  "r-dxEH": {
-    "message": "Something went wrong during license activation.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        129
-      ]
-    ],
-    "translation": "Something went wrong during license activation.",
-    "obsolete": true
-  },
   "kf83Ld": {
     "message": "Something went wrong.",
     "placeholders": {},
@@ -11566,19 +11133,6 @@
     ],
     "translation": "SSO"
   },
-  "R6pB8R": {
-    "message": "Star on Github",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        40
-      ]
-    ],
-    "translation": "Star on Github",
-    "obsolete": true
-  },
   "zyKa-I": {
     "message": "Star us on GitHub",
     "placeholders": {},
@@ -11590,40 +11144,6 @@
       ]
     ],
     "translation": "Star us on GitHub"
-  },
-  "veIDCY": {
-    "message": "Start 14 day free trial",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        113
-      ]
-    ],
-    "translation": "Start 14 day free trial",
-    "obsolete": true
-  },
-  "4-JaWo": {
-    "message": "Start free trial",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/SideNavigation.tsx",
-        233
-      ],
-      [
-        "src/components/SideNavigation.tsx",
-        234
-      ],
-      [
-        "src/components/SideNavigation.tsx",
-        244
-      ]
-    ],
-    "translation": "Start free trial",
-    "obsolete": true
   },
   "Y8yzGg": {
     "message": "Start free. Upgrade as your team grows. No hidden fees, no contracts.",
@@ -11660,6 +11180,50 @@
       ]
     ],
     "translation": "Status"
+  },
+  "PexqXc": {
+    "message": "Storage is full, so this background will last until reload. Try a smaller image or URL.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        256
+      ]
+    ],
+    "translation": "Storage is full, so this background will last until reload. Try a smaller image or URL."
+  },
+  "P7BQid": {
+    "message": "Stored in this browser only (board {boardPublicId}).",
+    "placeholders": {
+      "boardPublicId": [
+        "boardPublicId"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        375
+      ]
+    ],
+    "translation": "Stored in this browser only (board {boardPublicId})."
+  },
+  "M-4Iaj": {
+    "message": "Stored in this browser only.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        376
+      ],
+      [
+        "src/views/settings/AccountSettings.tsx",
+        75
+      ]
+    ],
+    "translation": "Stored in this browser only."
   },
   "hQRttt": {
     "message": "Submit",
@@ -11729,19 +11293,6 @@
     ],
     "translation": "Sunday"
   },
-  "uZg2-w": {
-    "message": "Supercharge your workspace for just $29/month. Here's what you'll get:",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        59
-      ]
-    ],
-    "translation": "Supercharge your workspace for just $29/month. Here's what you'll get:",
-    "obsolete": true
-  },
   "XYLcNv": {
     "message": "Support",
     "placeholders": {},
@@ -11757,19 +11308,6 @@
       ]
     ],
     "translation": "Support"
-  },
-  "wruKPE": {
-    "message": "Support the development of the project",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        57
-      ]
-    ],
-    "translation": "Support the development of the project",
-    "obsolete": true
   },
   "D-NlUC": {
     "message": "System",
@@ -11854,11 +11392,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        835
+        862
       ],
       [
         "src/views/board/index.tsx",
-        872
+        904
       ]
     ],
     "translation": "Template"
@@ -11918,7 +11456,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        122
       ]
     ],
     "translation": "Template URL copied to clipboard"
@@ -12043,18 +11581,17 @@
     ],
     "translation": "Thank you for your feedback!"
   },
-  "ssK7k-": {
-    "message": "That license key could not be found. Please contact support.",
+  "tKP93_": {
+    "message": "That image is too large even after compression. Try a smaller file or a URL.",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/components/Dashboard.tsx",
-        121
+        "src/views/board/components/BoardBackground.tsx",
+        270
       ]
     ],
-    "translation": "That license key could not be found. Please contact support.",
-    "obsolete": true
+    "translation": "That image is too large even after compression. Try a smaller file or a URL."
   },
   "NcFrgC": {
     "message": "The board has been archived.",
@@ -12063,7 +11600,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        66
       ]
     ],
     "translation": "The board has been archived."
@@ -12091,23 +11628,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        67
       ]
     ],
     "translation": "The board has been unarchived."
-  },
-  "nKBUeF": {
-    "message": "The card has been duplicated.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        62
-      ]
-    ],
-    "translation": "The card has been duplicated.",
-    "obsolete": true
   },
   "CQLyFX": {
     "message": "The card is back in {listName}.",
@@ -12136,10 +11660,29 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        952
+        984
       ]
     ],
     "translation": "The card is now in {listName}."
+  },
+  "aKHJ5O": {
+    "message": "The card was created, but {failed} of {0} attachments could not be uploaded.",
+    "placeholders": {
+      "0": [
+        "sorted.length"
+      ],
+      "failed": [
+        "failed"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        75
+      ]
+    ],
+    "translation": "The card was created, but {failed} of {0} attachments could not be uploaded."
   },
   "kwssev": {
     "message": "The card was created, but {failedCount} of {0} attachments could not be uploaded.",
@@ -12155,7 +11698,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        333
       ]
     ],
     "translation": "The card was created, but {failedCount} of {0} attachments could not be uploaded."
@@ -12171,19 +11714,6 @@
       ]
     ],
     "translation": "The current password you entered is incorrect."
-  },
-  "lkz85l": {
-    "message": "The main difference between Kan and Trello is that Kan is open source, allowing anyone to view, modify, and contribute to our code. Our cloud offering also offers no restrictions on features for individual use, whereas Trello locks basic features such as the number of boards you can create behind a paywall.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        33
-      ]
-    ],
-    "translation": "The main difference between Kan and Trello is that Kan is open source, allowing anyone to view, modify, and contribute to our code. Our cloud offering also offers no restrictions on features for individual use, whereas Trello locks basic features such as the number of boards you can create behind a paywall.",
-    "obsolete": true
   },
   "6tDFBe": {
     "message": "The member's permissions have been updated.",
@@ -12212,19 +11742,6 @@
       ]
     ],
     "translation": "The member's role has been updated."
-  },
-  "gUX7b-": {
-    "message": "The open source <0/> alternative to Trello",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/index.tsx",
-        68
-      ]
-    ],
-    "translation": "The open source <0/> alternative to Trello",
-    "obsolete": true
   },
   "0xD8Of": {
     "message": "The page you're looking for doesn't exist or has been moved.",
@@ -12361,7 +11878,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        424
       ]
     ],
     "translation": "This card is archived."
@@ -12530,6 +12047,46 @@
     ],
     "translation": "Ticket ID copied to clipboard"
   },
+  "cklVjM": {
+    "message": "Timeline",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewToggle.tsx",
+        53
+      ]
+    ],
+    "translation": "Timeline"
+  },
+  "Tj0BHY": {
+    "message": "Timeline centred near {0}",
+    "placeholders": {
+      "0": [
+        "format(anchorDate, \"d MMMM yyyy\", { locale: dateLocale })"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        326
+      ]
+    ],
+    "translation": "Timeline centred near {0}"
+  },
+  "3RB5zC": {
+    "message": "Timeline centred on today",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimelineView.tsx",
+        325
+      ]
+    ],
+    "translation": "Timeline centred on today"
+  },
   "MHrjPM": {
     "message": "Title",
     "placeholders": {},
@@ -12541,23 +12098,10 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        203
       ]
     ],
     "translation": "Title"
-  },
-  "wK4OTM": {
-    "message": "Title (optional)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        174
-      ]
-    ],
-    "translation": "Title (optional)",
-    "obsolete": true
   },
   "Se_UIp": {
     "message": "To Do",
@@ -12587,6 +12131,10 @@
       [
         "src/views/board/components/CardContextMenu.tsx",
         187
+      ],
+      [
+        "src/views/board/components/TimelineView.tsx",
+        149
       ]
     ],
     "translation": "Today"
@@ -12719,19 +12267,6 @@
     ],
     "translation": "Trusted by fast-moving teams around the world"
   },
-  "o-JCfN": {
-    "message": "Trusted by fast-moving teams<0/>around the world",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Logos.tsx",
-        67
-      ]
-    ],
-    "translation": "Trusted by fast-moving teams<0/>around the world",
-    "obsolete": true
-  },
   "cga9uy": {
     "message": "Try Kan free",
     "placeholders": {},
@@ -12772,17 +12307,17 @@
     ],
     "translation": "Two cards are stuck in review: Billing page and Invite links. Neither has been updated in 3 days."
   },
-  "ghqAiU": {
-    "message": "Type / for commands, @ to mention",
+  "R7wgG1": {
+    "message": "Type / for commands, @ to mention, $...$ for math",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/components/Editor.tsx",
-        491
+        510
       ]
     ],
-    "translation": "Type / for commands, @ to mention"
+    "translation": "Type / for commands, @ to mention, $...$ for math"
   },
   "bZSICm": {
     "message": "Unable to add checklist item",
@@ -12791,7 +12326,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        107
+        109
       ]
     ],
     "translation": "Unable to add checklist item"
@@ -12815,7 +12350,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        252
       ]
     ],
     "translation": "Unable to add label"
@@ -12867,11 +12402,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        111
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         390
+      ],
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        198
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12895,7 +12434,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        201
       ]
     ],
     "translation": "Unable to create card"
@@ -12907,7 +12446,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        84
+        86
       ]
     ],
     "translation": "Unable to create checklist"
@@ -12971,7 +12510,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        85
       ]
     ],
     "translation": "Unable to delete attachment"
@@ -13007,7 +12546,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        109
+        147
       ]
     ],
     "translation": "Unable to delete checklist item"
@@ -13084,19 +12623,6 @@
     ],
     "translation": "Unable to move board"
   },
-  "K7k9u3": {
-    "message": "Unable to move card",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/board/components/CardContextMoveListModal.tsx",
-        50
-      ]
-    ],
-    "translation": "Unable to move card",
-    "obsolete": true
-  },
   "8yFGGF": {
     "message": "Unable to remove member",
     "placeholders": {},
@@ -13120,7 +12646,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        96
+        98
       ]
     ],
     "translation": "Unable to reorder checklist item"
@@ -13184,7 +12710,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        85
       ]
     ],
     "translation": "Unable to update board"
@@ -13224,7 +12750,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        370
+        378
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -13232,7 +12758,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        237
+        238
       ]
     ],
     "translation": "Unable to update card"
@@ -13256,7 +12782,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        79
+        117
       ]
     ],
     "translation": "Unable to update checklist item"
@@ -13272,6 +12798,18 @@
       ]
     ],
     "translation": "Unable to update comment"
+  },
+  "KLV1M-": {
+    "message": "Unable to update cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        83
+      ]
+    ],
+    "translation": "Unable to update cover"
   },
   "C56tim": {
     "message": "Unable to update due date",
@@ -13304,7 +12842,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        305
+        313
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13376,7 +12914,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        432
       ]
     ],
     "translation": "Unarchive"
@@ -13388,7 +12926,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        204
       ]
     ],
     "translation": "Unarchive board"
@@ -13420,6 +12958,18 @@
       ]
     ],
     "translation": "unarchived the card"
+  },
+  "KfagfW": {
+    "message": "Unassign",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        230
+      ]
+    ],
+    "translation": "Unassign"
   },
   "E8zYtd": {
     "message": "unassigned <0>{0}</0> from the card",
@@ -13461,19 +13011,6 @@
     ],
     "translation": "Under Review"
   },
-  "M9p3Vw": {
-    "message": "Unlimited activity log",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        41
-      ]
-    ],
-    "translation": "Unlimited activity log",
-    "obsolete": true
-  },
   "1wCGT0": {
     "message": "Unlimited boards",
     "placeholders": {},
@@ -13498,19 +13035,6 @@
     ],
     "translation": "Unlimited boards"
   },
-  "ZU5IYI": {
-    "message": "Unlimited boards, unlimited lists, unlimited cards. No credit card required.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Cta.tsx",
-        57
-      ]
-    ],
-    "translation": "Unlimited boards, unlimited lists, unlimited cards. No credit card required.",
-    "obsolete": true
-  },
   "Zz1qkk": {
     "message": "Unlimited cards",
     "placeholders": {},
@@ -13522,19 +13046,6 @@
       ]
     ],
     "translation": "Unlimited cards"
-  },
-  "fziA2d": {
-    "message": "Unlimited comments",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        40
-      ]
-    ],
-    "translation": "Unlimited comments",
-    "obsolete": true
   },
   "FUGIff": {
     "message": "Unlimited features are subject to our <0>fair use policy</0>.",
@@ -13568,19 +13079,6 @@
     ],
     "translation": "Unlimited file uploads"
   },
-  "7Ufoyg": {
-    "message": "Unlimited lists",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        38
-      ]
-    ],
-    "translation": "Unlimited lists",
-    "obsolete": true
-  },
   "uXKtPH": {
     "message": "unlimited members",
     "placeholders": {},
@@ -13605,19 +13103,6 @@
     ],
     "translation": "Unlimited members"
   },
-  "8AwlaR": {
-    "message": "Unlimited members and a custom workspace username for teams ready to scale.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/select-plan/index.tsx",
-        99
-      ]
-    ],
-    "translation": "Unlimited members and a custom workspace username for teams ready to scale.",
-    "obsolete": true
-  },
   "i5yNAO": {
     "message": "Unlimited seats",
     "placeholders": {},
@@ -13630,35 +13115,17 @@
     ],
     "translation": "Unlimited seats"
   },
-  "Ws-3X-": {
-    "message": "Unlimited seats and advanced features for growing teams.",
+  "cJ44lA": {
+    "message": "Unscheduled",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/pricing/components/PricingTiers.tsx",
-        75
+        "src/views/board/components/TimelineView.tsx",
+        278
       ]
     ],
-    "translation": "Unlimited seats and advanced features for growing teams.",
-    "obsolete": true
-  },
-  "SMaFdc": {
-    "message": "Unsubscribe",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        68
-      ],
-      [
-        "src/pages/unsubscribe/index.tsx",
-        93
-      ]
-    ],
-    "translation": "Unsubscribe",
-    "obsolete": true
+    "translation": "Unscheduled"
   },
   "EkH9pt": {
     "message": "Update",
@@ -13784,32 +13251,6 @@
     ],
     "translation": "Upgrade"
   },
-  "IelE1h": {
-    "message": "Upgrade to Pro",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/settings/components/UpgradeToProConfirmation.tsx",
-        55
-      ]
-    ],
-    "translation": "Upgrade to Pro",
-    "obsolete": true
-  },
-  "cWtfn1": {
-    "message": "Upgrade to Pro ($29/month)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/onboarding/workspace-details/index.tsx",
-        265
-      ]
-    ],
-    "translation": "Upgrade to Pro ($29/month)",
-    "obsolete": true
-  },
   "21QsyA": {
     "message": "Upgrade your plan",
     "placeholders": {},
@@ -13822,17 +13263,33 @@
     ],
     "translation": "Upgrade your plan"
   },
-  "b3Thhd": {
-    "message": "Upload failed",
+  "6MxxvO": {
+    "message": "Upload image",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentUpload.tsx",
-        44
+        "src/views/board/components/BoardBackground.tsx",
+        335
       ]
     ],
-    "translation": "Upload failed"
+    "translation": "Upload image"
+  },
+  "NA3dE5": {
+    "message": "Uploading {uploadingCount} file(s)...",
+    "placeholders": {
+      "uploadingCount": [
+        "uploadingCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentUpload.tsx",
+        184
+      ]
+    ],
+    "translation": "Uploading {uploadingCount} file(s)..."
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -13926,6 +13383,18 @@
     ],
     "translation": "URL must be at least 3 characters long"
   },
+  "PTd_zR": {
+    "message": "Use image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CoverSelector.tsx",
+        202
+      ]
+    ],
+    "translation": "Use image"
+  },
   "QNtP5M": {
     "message": "Use template",
     "placeholders": {},
@@ -13978,6 +13447,18 @@
     ],
     "translation": "User is already a member of this workspace"
   },
+  "3WjwBP": {
+    "message": "Using default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackground.tsx",
+        361
+      ]
+    ],
+    "translation": "Using default"
+  },
   "vSJd18": {
     "message": "Video",
     "placeholders": {},
@@ -14014,19 +13495,6 @@
     ],
     "translation": "View and manage your billing and subscription."
   },
-  "aiHZVP": {
-    "message": "View docs",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/pricing/components/Pricing.tsx",
-        67
-      ]
-    ],
-    "translation": "View docs",
-    "obsolete": true
-  },
   "F8DaWi": {
     "message": "View only",
     "placeholders": {},
@@ -14038,19 +13506,6 @@
       ]
     ],
     "translation": "View only"
-  },
-  "fSf2ee": {
-    "message": "View our roadmap.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        154
-      ]
-    ],
-    "translation": "View our roadmap.",
-    "obsolete": true
   },
   "U5dMR6": {
     "message": "View workspace",
@@ -14075,62 +13530,6 @@
       ]
     ],
     "translation": "Visibility"
-  },
-  "BJbLe4": {
-    "message": "We are using the <0>AGPL-3.0 license</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        94
-      ]
-    ],
-    "translation": "We are using the <0>AGPL-3.0 license</0>.",
-    "obsolete": true
-  },
-  "-EkBs0": {
-    "message": "We couldn't update your preferences. Please try again.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        63
-      ]
-    ],
-    "translation": "We couldn't update your preferences. Please try again.",
-    "obsolete": true
-  },
-  "7sdSkl": {
-    "message": "We sent a link to {magicLinkRecipient}",
-    "placeholders": {
-      "magicLinkRecipient": [
-        "magicLinkRecipient"
-      ]
-    },
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/partner/activate.tsx",
-        60
-      ]
-    ],
-    "translation": "We sent a link to {magicLinkRecipient}",
-    "obsolete": true
-  },
-  "9y1RcT": {
-    "message": "We're just getting started. ",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Features.tsx",
-        152
-      ]
-    ],
-    "translation": "We're just getting started. ",
-    "obsolete": true
   },
   "nB44E_": {
     "message": "We've sent a password reset link to {emailSentTo}.",
@@ -14311,7 +13710,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        68
       ]
     ],
     "translation": "Week start day"
@@ -14327,19 +13726,6 @@
       ]
     ],
     "translation": "Welcome back"
-  },
-  "xEbBrW": {
-    "message": "What license are you using?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        91
-      ]
-    ],
-    "translation": "What license are you using?",
-    "obsolete": true
   },
   "1p_Gki": {
     "message": "What's holding up the launch?",
@@ -14397,32 +13783,6 @@
     ],
     "translation": "What's the difference between Kan and Trello?"
   },
-  "mVZH9V": {
-    "message": "When Trello launched in 2011, it blew everyone away with its carefully designed simplicity, but over the years it lost its magic and grew into something closer to \"Jira Lite\". This project is our attempt to recapture the original magic of Trello's simplicity, in open source.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        25
-      ]
-    ],
-    "translation": "When Trello launched in 2011, it blew everyone away with its carefully designed simplicity, but over the years it lost its magic and grew into something closer to \"Jira Lite\". This project is our attempt to recapture the original magic of Trello's simplicity, in open source.",
-    "obsolete": true
-  },
-  "SFnH1j": {
-    "message": "Why make an open source Trello?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        22
-      ]
-    ],
-    "translation": "Why make an open source Trello?",
-    "obsolete": true
-  },
   "msdGrv": {
     "message": "Works with any MCP client",
     "placeholders": {},
@@ -14459,18 +13819,17 @@
     ],
     "translation": "Workspace"
   },
-  "LTGE7Y": {
-    "message": "Workspace created successfully. You can upgrade later in settings.",
+  "zW1-Rh": {
+    "message": "Workspace color",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/components/NewWorkspaceForm.tsx",
-        147
+        "src/views/settings/WorkspaceSettings.tsx",
+        77
       ]
     ],
-    "translation": "Workspace created successfully. You can upgrade later in settings.",
-    "obsolete": true
+    "translation": "Workspace color"
   },
   "UlhdTP": {
     "message": "Workspace deleted",
@@ -14499,7 +13858,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        61
       ]
     ],
     "translation": "Workspace description"
@@ -14587,7 +13946,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        46
       ]
     ],
     "translation": "Workspace name"
@@ -14679,23 +14038,22 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        53
       ]
     ],
     "translation": "Workspace URL"
   },
-  "DSGzV-": {
-    "message": "Workspace username",
+  "JyAxqy": {
+    "message": "Workspace wallpaper",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/pricing/components/FeatureComparisonTable.tsx",
-        178
+        "src/views/settings/AccountSettings.tsx",
+        50
       ]
     ],
-    "translation": "Workspace username",
-    "obsolete": true
+    "translation": "Workspace wallpaper"
   },
   "_8pTF_": {
     "message": "workspace-url",
@@ -14757,19 +14115,6 @@
     ],
     "translation": "Yes, Kan is licensed under AGPL-3.0. You can browse the code or self-host it by following the instructions in our <0>GitHub repo</0>."
   },
-  "eZCGbT": {
-    "message": "Yes, we offer an forever free plan for individual use. No restrictions, no paywalls, no limits.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        86
-      ]
-    ],
-    "translation": "Yes, we offer an forever free plan for individual use. No restrictions, no paywalls, no limits.",
-    "obsolete": true
-  },
   "RtlIYB": {
     "message": "You are about to change your password.",
     "placeholders": {},
@@ -14777,7 +14122,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        110
       ]
     ],
     "translation": "You are about to change your password."
@@ -14793,58 +14138,6 @@
       ]
     ],
     "translation": "You can always change these later in settings."
-  },
-  "aelko-": {
-    "message": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and purchasing a pro workspace subscription. All subscriptions help fund the development of the project!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        67
-      ]
-    ],
-    "translation": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and purchasing a pro workspace subscription. All subscriptions help fund the development of the project!",
-    "obsolete": true
-  },
-  "oRGf3Q": {
-    "message": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and upgrading to a Team workspace subscription. All subscriptions help fund the development of the project!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        67
-      ]
-    ],
-    "translation": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and upgrading to a Team workspace subscription. All subscriptions help fund the development of the project!",
-    "obsolete": true
-  },
-  "kSxwQL": {
-    "message": "You can invite team members by clicking the \"Invite\" button in the top right corner of the <0>members page</0> and entering their email address. They will receive an email with a link to join the workspace.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        111
-      ]
-    ],
-    "translation": "You can invite team members by clicking the \"Invite\" button in the top right corner of the <0>members page</0> and entering their email address. They will receive an email with a link to join the workspace.",
-    "obsolete": true
-  },
-  "vAj6xG": {
-    "message": "You can self-host by following the instructions in our <0>repo</0>.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/home/components/Faqs.tsx",
-        127
-      ]
-    ],
-    "translation": "You can self-host by following the instructions in our <0>repo</0>.",
-    "obsolete": true
   },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
@@ -14873,11 +14166,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        906
+        938
       ],
       [
         "src/views/board/index.tsx",
-        1005
+        1050
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -14917,32 +14210,6 @@
       ]
     ],
     "translation": "You have been signed up successfully."
-  },
-  "raHesj": {
-    "message": "You have been unsubscribed!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        98
-      ]
-    ],
-    "translation": "You have been unsubscribed!",
-    "obsolete": true
-  },
-  "R275Pz": {
-    "message": "You have unlimited seats with your Pro Plan. There is no additional charge for new members!",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/views/members/components/InviteMemberForm.tsx",
-        321
-      ]
-    ],
-    "translation": "You have unlimited seats with your Pro Plan. There is no additional charge for new members!",
-    "obsolete": true
   },
   "MdN5zD": {
     "message": "You need to be an admin to manage workspace permissions.",
@@ -15027,7 +14294,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        287
       ]
     ],
     "translation": "Your account already has a password. You can change it from your account settings."
@@ -15087,7 +14354,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        39
+        64
       ]
     ],
     "translation": "Your file has been uploaded successfully."
@@ -15127,32 +14394,6 @@
       ]
     ],
     "translation": "Your GitHub account is connected."
-  },
-  "ygpeZ8": {
-    "message": "Your license has been activated successfully.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        113
-      ]
-    ],
-    "translation": "Your license has been activated successfully.",
-    "obsolete": true
-  },
-  "-A6Wuq": {
-    "message": "Your license is not active. Please check your account.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Dashboard.tsx",
-        122
-      ]
-    ],
-    "translation": "Your license is not active. Please check your account.",
-    "obsolete": true
   },
   "Ozt2vv": {
     "message": "Your password has been changed.",
@@ -15249,19 +14490,6 @@
       ]
     ],
     "translation": "Your Trello account is connected."
-  },
-  "25fAUC": {
-    "message": "Your unsubscribe link is missing a token. Please open the latest email and try again.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/pages/unsubscribe/index.tsx",
-        33
-      ]
-    ],
-    "translation": "Your unsubscribe link is missing a token. Please open the latest email and try again.",
-    "obsolete": true
   },
   "GRAGsB": {
     "message": "Your workspace",

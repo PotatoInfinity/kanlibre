@@ -25,6 +25,7 @@ import {
 import { colours } from "@kan/shared/constants";
 import {
   convertDueDateFiltersToRanges,
+  generateAttachmentUrl,
   generateSlug,
   generateUID,
 } from "@kan/shared/utils";
@@ -47,6 +48,67 @@ type WithIsoDueDates<B> = B extends { lists: (infer L)[] }
         : never)[];
     }
   : never;
+
+type CoverAttachment = {
+  publicId: string;
+  s3Key?: string | null;
+  contentType?: string | null;
+};
+
+type WithCoverImageUrls<B> = B extends { lists: (infer L)[] }
+  ? Omit<B, "lists"> & {
+      lists: (L extends { cards: (infer C)[] }
+        ? Omit<L, "cards"> & {
+            cards: (Omit<C, "attachments"> & {
+              coverImageUrl: string | null;
+              attachments: { publicId: string }[];
+            })[];
+          }
+        : never)[];
+    }
+  : never;
+
+// Resolves signed cover-image URLs and strips raw S3 keys before response.
+const withCoverImageUrls = async <B>(
+  board: B,
+): Promise<WithCoverImageUrls<B>> => {
+  const b = board as unknown as {
+    lists: {
+      cards: Record<string, unknown> & {
+        coverAttachmentPublicId: string | null;
+        attachments?: CoverAttachment[];
+      }[];
+    }[];
+  };
+  const lists = await Promise.all(
+    b.lists.map(async (list) => ({
+      ...list,
+      cards: await Promise.all(
+        list.cards.map(async (card) => {
+          const cover = card.coverAttachmentPublicId
+            ? card.attachments?.find(
+                (a) =>
+                  a.publicId === card.coverAttachmentPublicId &&
+                  a.contentType?.startsWith("image/") &&
+                  a.s3Key,
+              )
+            : undefined;
+          const coverImageUrl = cover?.s3Key
+            ? await generateAttachmentUrl(cover.s3Key)
+            : null;
+          return {
+            ...card,
+            coverImageUrl,
+            attachments: (card.attachments ?? []).map((a) => ({
+              publicId: a.publicId,
+            })),
+          };
+        }),
+      ),
+    })),
+  );
+  return { ...b, lists } as unknown as WithCoverImageUrls<B>;
+};
 
 const withIsoDueDates = <
   B extends { lists: { cards: { dueDate: Date | null }[] }[] },
@@ -190,11 +252,13 @@ export class BoardService {
       ),
     );
 
-    return withIsoDueDates({
-      ...result,
-      members,
-      workspace: workspaceWithAvatarUrls,
-    });
+    return withIsoDueDates(
+      await withCoverImageUrls({
+        ...result,
+        members,
+        workspace: workspaceWithAvatarUrls,
+      }),
+    );
   }
 
   async bySlug(input: {
@@ -243,7 +307,7 @@ export class BoardService {
         `Board with slug ${input.boardSlug} not found`,
       );
 
-    return withIsoDueDates(result);
+    return withIsoDueDates(await withCoverImageUrls(result));
   }
 
   async create(input: {

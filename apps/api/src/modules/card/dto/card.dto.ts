@@ -114,6 +114,22 @@ export const UpdateCardSchema = z.object({
   dueDate: dueDateInput.describe(
     "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
   ),
+  coverColor: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .nullable()
+    .optional()
+    .describe(
+      "Card cover colour as a hex string, e.g. #f97316, or null to remove the cover.",
+    ),
+  coverAttachmentPublicId: z
+    .string()
+    .min(12)
+    .nullable()
+    .optional()
+    .describe(
+      "Public ID of an image attachment on this card to use as the cover, or null to remove it.",
+    ),
 });
 
 export class UpdateCardDto extends createZodDto(UpdateCardSchema) {}
@@ -192,6 +208,8 @@ export const CardDetailSchema = z.object({
   cardNumber: z.number().nullable(),
   index: z.number(),
   dueDate: isoDate.nullable(),
+  coverColor: z.string().nullable(),
+  coverAttachmentPublicId: z.string().nullable(),
   createdBy: z.string().nullable(),
   archivedAt: isoDate.nullable(),
   labels: z.array(labelSchema),
@@ -215,6 +233,8 @@ export const CardDetailSchema = z.object({
           publicId: z.string(),
           title: z.string(),
           completed: z.boolean(),
+          dueDate: isoDate.nullable(),
+          assignedMemberPublicId: z.string().nullable(),
           index: z.number(),
         }),
       ),

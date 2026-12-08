@@ -287,6 +287,12 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /** @nullable */
+  coverColor: string | null;
+  /** @nullable */
+  coverAttachmentPublicId: string | null;
+  /** @nullable */
+  coverImageUrl: string | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   /** The card's members, found in the board's members. */
@@ -476,6 +482,12 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /** @nullable */
+  coverColor: string | null;
+  /** @nullable */
+  coverAttachmentPublicId: string | null;
+  /** @nullable */
+  coverImageUrl: string | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
@@ -686,6 +698,13 @@ export type CardDetailDtoOutputChecklistsItemItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /** @nullable */
+  assignedMemberPublicId: string | null;
   index: number;
 };
 
@@ -770,6 +789,10 @@ export interface CardDetailDtoOutput {
      */
   dueDate: string | null;
   /** @nullable */
+  coverColor: string | null;
+  /** @nullable */
+  coverAttachmentPublicId: string | null;
+  /** @nullable */
   createdBy: string | null;
   /**
      * @nullable
@@ -815,6 +838,18 @@ export interface UpdateCardDto {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate?: string | null;
+  /**
+     * Card cover colour as a hex string, e.g. #f97316, or null to remove the cover.
+     * @nullable
+     * @pattern ^#[0-9a-fA-F]{6}$
+     */
+  coverColor?: string | null;
+  /**
+     * Public ID of an image attachment on this card to use as the cover, or null to remove it.
+     * @minLength 12
+     * @nullable
+     */
+  coverAttachmentPublicId?: string | null;
 }
 
 export interface DuplicateCardDto {
@@ -1030,6 +1065,17 @@ export type ChecklistDetailResponseDtoOutputItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * Due date in ISO 8601, if set.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * Public ID of the assigned workspace member, if any.
+     * @nullable
+     */
+  assignedMemberPublicId: string | null;
   /** Zero-based position in the checklist. */
   index: number;
 };
@@ -1057,12 +1103,35 @@ export interface CreateChecklistItemDto {
      * @maxLength 500
      */
   title: string;
+  /**
+     * Due date in ISO 8601, or null to clear it.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+  /**
+     * Public ID of the workspace member assigned to the item, or null to unassign.
+     * @minLength 12
+     * @nullable
+     */
+  assignedMemberPublicId?: string | null;
 }
 
 export interface ChecklistItemResponseDtoOutput {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * Due date in ISO 8601, if set.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * Public ID of the assigned workspace member, if any.
+     * @nullable
+     */
+  assignedMemberPublicId: string | null;
 }
 
 export interface UpdateChecklistItemDto {
@@ -1074,6 +1143,18 @@ export interface UpdateChecklistItemDto {
   title?: string;
   /** Whether the item is done. */
   completed?: boolean;
+  /**
+     * Due date in ISO 8601, or null to clear it.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+  /**
+     * Public ID of the workspace member assigned to the item, or null to unassign.
+     * @minLength 12
+     * @nullable
+     */
+  assignedMemberPublicId?: string | null;
   /**
      * Zero-based position within the checklist.
      * @minimum 0

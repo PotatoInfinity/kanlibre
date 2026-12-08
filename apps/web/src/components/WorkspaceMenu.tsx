@@ -1,7 +1,7 @@
 import { useRouter } from "next/navigation";
 import { Button, Menu, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { HiCheck, HiMagnifyingGlass, HiPlus } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
@@ -17,6 +17,10 @@ import {
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
+import {
+  getWorkspaceBadgeClass,
+  readWorkspaceColor,
+} from "~/utils/workspaceAppearance";
 import CommandPallette from "./CommandPallette";
 import { Tooltip } from "./Tooltip";
 
@@ -33,6 +37,13 @@ export default function WorkspaceMenu({
   });
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [, setColorTick] = useState(0);
+
+  useEffect(() => {
+    const bump = () => setColorTick((t) => t + 1);
+    window.addEventListener("kan:workspace-color", bump);
+    return () => window.removeEventListener("kan:workspace-color", bump);
+  }, []);
 
   const commandPaletteShortcut = useMemo(
     () => ({
@@ -87,7 +98,14 @@ export default function WorkspaceMenu({
                 )}
                 title={isCollapsed ? workspace.name : undefined}
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-indigo-700">
+                <span
+                  className={twMerge(
+                    "inline-flex h-6 w-6 items-center justify-center rounded-md",
+                    getWorkspaceBadgeClass(
+                      readWorkspaceColor(workspace.publicId),
+                    ),
+                  )}
+                >
                   <span className="text-xs leading-none font-bold text-white">
                     {workspace.name.charAt(0).toUpperCase()}
                   </span>
@@ -120,7 +138,7 @@ export default function WorkspaceMenu({
                   )}
                   onClick={() => setIsOpen(true)}
                 >
-                  <HiMagnifyingGlass className="h-4 w-4" aria-hidden="true" />
+                  <HiMagnifyingGlass className="h-4 w-4 shrink-0 translate-x-[0.5px] translate-y-[0.5px]" aria-hidden="true" />
                 </Button>
               </Tooltip>
             </div>
@@ -149,7 +167,14 @@ export default function WorkspaceMenu({
                   onClick={() => switchWorkspace(availableWorkspace)}
                   className={menuItemClass}
                 >
-                  <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] bg-indigo-700 text-[10px] leading-none font-medium text-white">
+                  <span
+                    className={twMerge(
+                      "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] text-[10px] leading-none font-medium text-white",
+                      getWorkspaceBadgeClass(
+                        readWorkspaceColor(availableWorkspace.publicId),
+                      ),
+                    )}
+                  >
                     {availableWorkspace.name.charAt(0).toUpperCase()}
                   </span>
                   <span className="truncate">{availableWorkspace.name}</span>

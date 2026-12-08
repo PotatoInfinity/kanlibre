@@ -143,6 +143,10 @@ export class ChecklistTools {
     return this.checklistService.createItem({
       checklistPublicId: args.checklistPublicId,
       title: args.title,
+      ...(args.dueDate !== undefined ? { dueDate: args.dueDate } : {}),
+      ...(args.assignedMemberPublicId !== undefined
+        ? { assignedMemberPublicId: args.assignedMemberPublicId }
+        : {}),
       userId: user.id,
     });
   }
@@ -150,7 +154,7 @@ export class ChecklistTools {
   @Tool({
     name: "update_checklist_item",
     description:
-      "Update a checklist item's title or completed state, or move it (index, afterItemPublicId or beforeItemPublicId), on behalf of the current user.",
+      "Update a checklist item's title, completed state, due date or assignee, or move it (index, afterItemPublicId or beforeItemPublicId), on behalf of the current user.",
     parameters: UpdateChecklistItemWithIdSchema,
   })
   @McpResponse(ChecklistItemResponseDto)

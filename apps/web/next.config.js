@@ -44,6 +44,9 @@ const config = {
   typescript: { ignoreBuildErrors: true },
 
   images: {
+    // Local self-host: avatars/attachments come from MinIO on localhost,
+    // which resolves to a private IP. Next 16 blocks that by default.
+    dangerouslyAllowLocalIP: true,
     remotePatterns: (() => {
       /** @type {Array<{protocol: "http" | "https", hostname: string}>} */
       const patterns = [

@@ -341,6 +341,8 @@ export const getByPublicId = async (
               listId: true,
               dueDate: true,
               cardNumber: true,
+              coverColor: true,
+              coverAttachmentPublicId: true,
             },
             with: {
               labels: {
@@ -372,6 +374,8 @@ export const getByPublicId = async (
                 attachments: {
                   columns: {
                     publicId: true,
+                    s3Key: true,
+                    contentType: true,
                   },
                   where: isNull(cardAttachments.deletedAt),
                   orderBy: asc(cardAttachments.createdAt),
@@ -671,6 +675,8 @@ export const getBySlug = async (
               listId: true,
               dueDate: true,
               cardNumber: true,
+              coverColor: true,
+              coverAttachmentPublicId: true,
             },
             with: {
               labels: {

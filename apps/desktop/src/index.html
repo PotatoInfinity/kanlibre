@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanlibre</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #111;
+        color: #eee;
+      }
+      main {
+        text-align: center;
+        max-width: 32rem;
+        padding: 2rem;
+      }
+      button {
+        padding: 0.6rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #444;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+    </style>
+    <script>
+      async function stackIsUp() {
+        try {
+          await fetch("http://localhost:3000/login", { mode: "no-cors" });
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      async function go() {
+        if (await stackIsUp()) {
+          window.location.replace("http://localhost:3000");
+          return;
+        }
+        document.querySelector("p").textContent =
+          "Start Postgres, MinIO, the API, and the web app, then retry.";
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        document.querySelector("button").addEventListener("click", go);
+        setTimeout(go, 800);
+      });
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Kanlibre</h1>
+      <p>Connecting to the local Kan web app…</p>
+      <button type="button">Retry</button>
+    </main>
+  </body>
+</html>

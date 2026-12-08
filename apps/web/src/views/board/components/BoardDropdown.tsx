@@ -7,6 +7,7 @@ import {
   HiOutlineDocumentDuplicate,
   HiOutlineInboxStack,
   HiOutlineLink,
+  HiOutlinePhoto,
   HiOutlineStar,
   HiOutlineTag,
   HiOutlineTrash,
@@ -187,6 +188,13 @@ export default function BoardDropdown({
             label: t`Edit board URL`,
             action: () => openModal("UPDATE_BOARD_SLUG"),
             icon: <HiLink className="h-[16px] w-[16px] text-dark-900" />,
+          },
+          {
+            label: t`Change background`,
+            action: () => openModal("BOARD_BACKGROUND"),
+            icon: (
+              <HiOutlinePhoto className="h-[16px] w-[16px] text-dark-900" />
+            ),
           },
         ]
       : []),

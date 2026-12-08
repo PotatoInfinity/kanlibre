@@ -1,8 +1,9 @@
 ![github-background](https://github.com/user-attachments/assets/f728f52e-bf67-4357-9ba2-c24c437488e3)
 
 <div align="center">
-  <h3 align="center">Kan</h3>
-  <p>The open-source project management alternative to Trello.</p>
+  <h3 align="center">Kanlibre</h3>
+  <p>Free, unlocked, local-first Kan — with a desktop app.</p>
+  <p><em>A fork of <a href="https://github.com/kanbn/kan">kanbn/kan</a> with every paywall removed, new features added, and a Tauri desktop shell. All original Kan functionality is preserved. Licensed under AGPLv3, same as upstream.</em></p>
 </div>
 
 <p align="center">
@@ -31,6 +32,51 @@
 - **Integrations (coming soon)**: Connect your favourite tools
 
 See our [roadmap](https://kan.bn/kan/roadmap) for upcoming features.
+
+## Why Kanlibre
+
+Self-hosting upstream Kan already unlocks the paid gates, but you still have to strip the cloud code paths yourself, wire up storage, and live in a browser tab. Kanlibre ships all of that done, plus features Trello users miss.
+
+### New features
+
+- **Card covers** — colour swatch or image cover on every card, visible on tiles and in the card modal
+- **Timeline view** — boards, calendar, and a 6-week timeline with unscheduled lane and click-through
+- **Checklist upgrades** — assignees and due dates per item, overdue highlighting
+- **Board wallpapers** — per-board image with reset to the original default
+- **Workspace wallpaper + colour** — global backdrop with per-screen scopes (boards / other screens), custom workspace accent
+- **Image attachments, upgraded** — drag-and-drop, paste from clipboard, file picker, gallery preview with right-click actions
+- **Markdown + LaTeX in cards** — write `**markdown**` and `$E = mc^2$`, rendered with KaTeX
+- **Avatars that work locally** — MinIO S3-compatible storage bundle, no cloud bucket needed
+- **Kanlibre desktop app** — lightweight Tauri wrapper (`apps/desktop`), auto-starting backend services
+
+### Paid features, unblocked for free
+
+No Stripe keys, no subscriptions, no seat limits — enforced by running outside `cloud` mode:
+
+- Unlimited members and workspaces
+- Invite links
+- Calendar view
+- Custom board/workspace URLs
+- MCP server access
+- No per-seat billing code paths
+
+## Run it (macOS)
+
+Prerequisites: Homebrew, Node 24+, pnpm 9.
+
+```bash
+git clone <your-kanlibre-url>.git kanlibre && cd kanlibre
+brew install postgresql@15 minio
+brew services start postgresql@15 minio
+pnpm install
+cp .env.example .env  # then fill POSTGRES_URL, BETTER_AUTH_SECRET, MinIO S3 vars
+pnpm db:migrate
+pnpm dev              # web on :3000, api on :4000
+```
+
+Desktop app + always-on services: see [apps/desktop/README.md](./apps/desktop/README.md).
+
+To publish your own copy: `gh repo create kanlibre --public --source=. --push`.
 
 ## Screenshot
 

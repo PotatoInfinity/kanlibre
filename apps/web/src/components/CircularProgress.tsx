@@ -6,6 +6,20 @@ interface CircularProgressProps {
   className?: string;
 }
 
+export function getChecklistColor(progress: number): string {
+  if (progress >= 100) return "text-green-500";
+  if (progress >= 70) return "text-blue-500";
+  if (progress >= 40) return "text-amber-500";
+  return "text-red-500";
+}
+
+export function getChecklistBarColor(progress: number): string {
+  if (progress >= 100) return "bg-green-500";
+  if (progress >= 70) return "bg-blue-500";
+  if (progress >= 40) return "bg-amber-500";
+  return "bg-red-500";
+}
+
 const CircularProgress = ({
   progress,
   size = "md",
@@ -13,7 +27,8 @@ const CircularProgress = ({
 }: CircularProgressProps) => {
   const radius = 40;
   const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (progress / 100) * circumference;
+  const clamped = Math.min(100, Math.max(0, progress));
+  const strokeDashoffset = circumference - (clamped / 100) * circumference;
 
   return (
     <div className={twMerge("relative", className)}>
@@ -47,7 +62,7 @@ const CircularProgress = ({
           strokeLinecap="round"
           className={twMerge(
             "transition-all duration-300 ease-in-out",
-            progress === 100 ? "text-green-500" : "text-blue-500",
+            getChecklistColor(progress),
           )}
         />
       </svg>

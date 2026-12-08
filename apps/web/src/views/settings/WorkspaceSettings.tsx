@@ -10,6 +10,12 @@ import { PageHead } from "~/components/PageHead";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
+import { twMerge } from "tailwind-merge";
+
+import {
+  useWorkspaceColor,
+  WORKSPACE_COLORS,
+} from "~/utils/workspaceAppearance";
 import { DeleteWorkspaceConfirmation } from "./components/DeleteWorkspaceConfirmation";
 import { SettingsRow } from "./components/SettingsRow";
 import UpdateWeekStartDayForm from "./components/UpdateWeekStartDayForm";
@@ -22,6 +28,8 @@ export default function WorkspaceSettings() {
   const { modalContentType, openModal, isOpen } = useModal();
   const { workspace } = useWorkspace();
   const { canEditWorkspace } = usePermissions();
+  const { colorId: workspaceColorId, setColor: setWorkspaceColor } =
+    useWorkspaceColor(workspace.publicId);
   const { data: workspaceData } = useGetWorkspace(workspace.publicId, {
     query: {
       enabled: !!workspace.publicId && workspace.publicId.length >= 12,
@@ -63,6 +71,31 @@ export default function WorkspaceSettings() {
               weekStartDay={workspaceData?.weekStartDay ?? 1}
               disabled={!canEditWorkspace}
             />
+          </SettingsRow>
+          <SettingsRow
+            stacked
+            title={t`Workspace color`}
+            description={t`Accent used for this workspace across the app.`}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              {WORKSPACE_COLORS.map((color) => (
+                <button
+                  key={color.id}
+                  type="button"
+                  title={color.label}
+                  aria-label={color.label}
+                  aria-pressed={workspaceColorId === color.id}
+                  disabled={!canEditWorkspace}
+                  onClick={() => setWorkspaceColor(color.id)}
+                  className={twMerge(
+                    "h-8 w-8 rounded-full transition-transform hover:scale-110 disabled:cursor-not-allowed disabled:opacity-60",
+                    color.badgeClass,
+                    workspaceColorId === color.id &&
+                      "ring-2 ring-light-950 ring-offset-2 ring-offset-white dark:ring-dark-950 dark:ring-offset-dark-50",
+                  )}
+                />
+              ))}
+            </div>
           </SettingsRow>
           <SettingsRow
             title={t`Email visibility`}

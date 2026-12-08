@@ -49,7 +49,7 @@ import { LabelForm } from "~/components/LabelForm";
 import Modal from "~/components/modal";
 import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
-import PatternedBackground from "~/components/PatternedBackground";
+import { BoardBackgroundLayer, BoardBackgroundPanel, useAppBackground, useBoardBackground, useWallpaperScopes } from "./components/BoardBackground";
 import { Tooltip } from "~/components/Tooltip";
 import { EditYouTubeModal } from "~/components/YouTubeEmbed/EditYouTubeModal";
 import { useBoardEvents } from "~/hooks/useBoardEvents";
@@ -69,6 +69,7 @@ import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfir
 import { findCardInList } from "./boardUpdates";
 import BoardDropdown from "./components/BoardDropdown";
 import CalendarView from "./components/CalendarView";
+import TimelineView from "./components/TimelineView";
 import { CardContextMenu } from "./components/CardContextMenu";
 import { CardDueDateModal } from "./components/CardDueDateModal";
 import CardList from "./components/CardList";
@@ -109,6 +110,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const { workspace, selectWorkspaceById } = useWorkspace();
   const {
     openModal,
+    closeModal,
     modalContentType,
     entityId,
     isOpen,
@@ -142,6 +144,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const cardReturnQuery = router.asPath.includes("?")
     ? `?returnUrl=${encodeURIComponent(router.asPath)}`
     : "";
+  const { background: boardBackground, setBackground: setBoardBackground } =
+    useBoardBackground(boardId ?? undefined);
+  const { background: appBackground } = useAppBackground();
+  const { scopes: wallpaperScopes } = useWallpaperScopes();
 
   const openNewListForm = useCallback(
     (publicBoardId: string) => {
@@ -198,16 +204,18 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const upgradeUrl = `/upgrade/select-plan?plan=team&workspacePublicId=${workspace.publicId}&returnUrl=${encodeURIComponent(router.asPath)}`;
 
   const requestedView: BoardView =
-    router.query.view === "calendar" ? "calendar" : "board";
+    router.query.view === "calendar" || router.query.view === "timeline"
+      ? router.query.view
+      : "board";
 
   const view: BoardView = isTemplate ? "board" : requestedView;
 
   const handleViewChange = (nextView: BoardView) => {
     const nextQuery = { ...router.query };
-    if (nextView === "calendar") {
-      nextQuery.view = "calendar";
-    } else {
+    if (nextView === "board") {
       delete nextQuery.view;
+    } else {
+      nextQuery.view = nextView;
     }
 
     void router.push({ pathname: router.pathname, query: nextQuery });
@@ -780,6 +788,25 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           <MoveBoardForm boardPublicId={boardId ?? ""} />
         </Modal>
 
+        {!isTemplate && (
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "BOARD_BACKGROUND"}
+          >
+            <div className="p-5">
+              <h2 className="mb-3 text-sm font-semibold text-neutral-900 dark:text-dark-1000">{t`Board background`}</h2>
+              {boardId && (
+                <BoardBackgroundPanel
+                  boardPublicId={boardId}
+                  background={boardBackground}
+                  onChange={setBoardBackground}
+                  onDone={closeModal}
+                />
+              )}
+            </div>
+          </Modal>
+        )}
+
         <Modal
           modalSize="sm"
           isVisible={isOpen && modalContentType === "CREATE_TEMPLATE"}
@@ -835,7 +862,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         title={`${boardData?.name ?? (isTemplate ? t`Template` : t`Board`)} | ${workspace.name}`}
       />
       <div className="relative flex h-full flex-col">
-        <PatternedBackground />
+        <BoardBackgroundLayer
+          background={
+            boardBackground ??
+            (wallpaperScopes.includes("boards") ? appBackground : null)
+          }
+        />
         <div className="z-10 flex w-full flex-col justify-between p-6 md:flex-row md:p-8">
           {isLoading && !boardData && (
             <div className="flex h-[2.3rem] items-center">
@@ -970,6 +1002,19 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 upgradeUrl={upgradeUrl}
                 onDateClick={openNewCardForDate}
                 onCardDrop={handleCalendarCardDrop}
+              />
+            )
+          ) : view === "timeline" ? (
+            boardData && (
+              <TimelineView
+                lists={boardData.lists}
+                cardPrefix={boardData.workspace.cardPrefix}
+                weekStartsOn={workspace.weekStartDay}
+                isTemplate={!!isTemplate}
+                boardId={boardId ?? ""}
+                cardReturnQuery={cardReturnQuery}
+                onDateClick={openNewCardForDate}
+                canCreateCard={canCreateCard}
               />
             )
           ) : (

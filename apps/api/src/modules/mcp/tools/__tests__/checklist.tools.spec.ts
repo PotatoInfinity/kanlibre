@@ -135,6 +135,8 @@ describe("ChecklistTools", () => {
       publicId: "item_1",
       title: "Do the thing",
       completed: false,
+      dueDate: null,
+      assignedMemberPublicId: null,
     });
 
     const result = await tools.createChecklistItem(
@@ -147,6 +149,8 @@ describe("ChecklistTools", () => {
       publicId: "item_1",
       title: "Do the thing",
       completed: false,
+      dueDate: null,
+      assignedMemberPublicId: null,
     });
     expect(mockChecklistService.createItem).toHaveBeenCalledWith({
       checklistPublicId: "checklist_12345",
@@ -160,6 +164,8 @@ describe("ChecklistTools", () => {
       publicId: "item_12345",
       title: "Do the thing",
       completed: true,
+      dueDate: null,
+      assignedMemberPublicId: null,
     });
 
     const result = await tools.updateChecklistItem(
@@ -172,12 +178,16 @@ describe("ChecklistTools", () => {
       publicId: "item_12345",
       title: "Do the thing",
       completed: true,
+      dueDate: null,
+      assignedMemberPublicId: null,
     });
     expect(mockChecklistService.updateItem).toHaveBeenCalledWith({
       checklistItemPublicId: "item_12345",
       userId: "user_1",
       title: undefined,
       completed: true,
+      dueDate: undefined,
+      assignedMemberPublicId: undefined,
       index: undefined,
     });
   });

@@ -75,6 +75,8 @@ export const checklistItems = pgTable(
     checklistId: bigint("checklistId", { mode: "number" })
       .notNull()
       .references(() => checklists.id, { onDelete: "cascade" }),
+    dueDate: timestamp("dueDate"),
+    assignedMemberPublicId: varchar("assignedMemberPublicId", { length: 12 }),
     createdBy: uuid("createdBy").references(() => users.id, {
       onDelete: "set null",
     }),

@@ -213,6 +213,9 @@ export class AttachmentService {
       deletedAt: new Date(),
     });
 
+    // A deleted attachment can't stay a card's cover.
+    await cardRepo.clearCoverByAttachmentPublicId(db, input.attachmentPublicId);
+
     await cardActivityRepo.create(db, {
       type: "card.updated.attachment.removed",
       cardId: attachment.cardId,

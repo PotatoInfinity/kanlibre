@@ -15,7 +15,7 @@ import { AuthLayout } from "../auth/components/AuthLayout";
 const PageWrapper = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
-      <PageHead title={t`Join workspace | kan.bn`} />
+      <PageHead title={t`Join workspace | kanlibre`} />
       {children}
     </>
   );

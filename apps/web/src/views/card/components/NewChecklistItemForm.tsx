@@ -67,6 +67,8 @@ const NewChecklistItemForm = ({
             clientId: optimisticPublicId,
             title: vars.data.title,
             completed: false,
+            dueDate: null,
+            assignedMemberPublicId: null,
           };
           const updatedChecklists = old.checklists.map((cl) =>
             cl.publicId === checklistPublicId

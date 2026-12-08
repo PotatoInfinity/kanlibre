@@ -18,7 +18,7 @@ import { HiPlus, HiXMark } from "react-icons/hi2";
 
 import { useUpdateChecklistItem } from "@kan/api-client/hooks";
 
-import CircularProgress from "~/components/CircularProgress";
+import CircularProgress, { getChecklistBarColor } from "~/components/CircularProgress";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
@@ -30,6 +30,8 @@ interface ChecklistItem {
   publicId: string;
   title: string;
   completed: boolean;
+  dueDate: string | null;
+  assignedMemberPublicId: string | null;
   clientId?: string;
 }
 
@@ -160,10 +162,10 @@ export default function Checklists({
             const completedItems = checklist.items.filter(
               (item) => item.completed,
             );
+            const total = checklist.items.length;
             const progress =
-              checklist.items.length > 0 && completedItems.length > 0
-                ? (completedItems.length / checklist.items.length) * 100
-                : 2;
+              total > 0 ? (completedItems.length / total) * 100 : 0;
+            const rounded = Math.round(progress);
 
             return (
               <div key={checklist.publicId} className="mb-4">
@@ -225,6 +227,22 @@ export default function Checklists({
                     </div>
                   )}
                 </div>
+                <div className="mb-3 ml-1 flex items-center gap-2">
+                  <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-light-200 dark:bg-dark-200">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${getChecklistBarColor(rounded)}`}
+                      style={{ width: `${rounded}%` }}
+                      role="progressbar"
+                      aria-valuenow={rounded}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`Checklist progress ${rounded} percent`}
+                    />
+                  </div>
+                  <span className="shrink-0 text-[11px] font-medium text-light-900 tabular-nums dark:text-dark-700">
+                    {rounded}%
+                  </span>
+                </div>
 
                 <SortableContext
                   items={itemIdsByChecklist.get(checklist.publicId) ?? []}
@@ -238,6 +256,9 @@ export default function Checklists({
                           publicId: item.publicId,
                           title: item.title,
                           completed: item.completed,
+                          dueDate: item.dueDate ?? null,
+                          assignedMemberPublicId:
+                            item.assignedMemberPublicId ?? null,
                           clientId: item.clientId,
                         }}
                         cardPublicId={cardPublicId}

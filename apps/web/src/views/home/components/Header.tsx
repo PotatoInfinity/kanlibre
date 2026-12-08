@@ -75,7 +75,7 @@ const Header = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             <div className="my-auto flex items-center justify-between">
               <Link href="/">
                 <h1 className="text-base font-bold tracking-tight text-neutral-900 dark:text-dark-1000">
-                  kan.bn
+                  kanlibre
                 </h1>
               </Link>
             </div>

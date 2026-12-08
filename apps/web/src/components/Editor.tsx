@@ -44,6 +44,9 @@ import {
 import { twMerge } from "tailwind-merge";
 import tippy from "tippy.js";
 import { Markdown } from "tiptap-markdown";
+import "katex/dist/katex.min.css";
+
+import { Mathematics, migrateMathStrings } from "@tiptap/extension-mathematics";
 
 import { getAvatarUrl } from "~/utils/helpers";
 import Avatar from "./Avatar";
@@ -417,6 +420,22 @@ const getCommandItems = (disableHeadings: boolean): SlashCommandItem[] => {
       icon: <HiOutlineCodeBracketSquare />,
       command: ({ editor }) => editor.chain().focus().toggleCodeBlock().run(),
     },
+    {
+      title: t`Inline Math (LaTeX)`,
+      icon: <span className="font-serif text-sm font-bold italic">fx</span>,
+      command: ({ editor }) =>
+        editor.chain().focus().insertInlineMath({ latex: "E = mc^2" }).run(),
+    },
+    {
+      title: t`Block Math (LaTeX)`,
+      icon: <span className="font-serif text-sm font-bold italic">∑</span>,
+      command: ({ editor }) =>
+        editor
+          .chain()
+          .focus()
+          .insertBlockMath({ latex: "\\sum_{i=1}^{n} x_i" })
+          .run(),
+    },
   ];
 };
 
@@ -488,8 +507,8 @@ export default function Editor({
           placeholder: ({ editor }) => {
             if (readOnly) return "";
             return editor.isFocused
-              ? t`Type / for commands, @ to mention`
-              : (placeholder ?? t`Add description...`);
+              ? t`Type / for commands, @ to mention, $...$ for math`
+              : (placeholder ?? t`Add description... (Markdown + $LaTeX$ supported)`);
           },
         }),
         SlashCommands.configure({
@@ -561,9 +580,22 @@ export default function Editor({
           superscriptTwo: false,
           superscriptThree: false,
         }),
+        Mathematics.configure({
+          katexOptions: {
+            throwOnError: false,
+            trust: true,
+          },
+        }),
         ...(enableYouTubeEmbed ? [YouTubeNode] : []),
       ],
       content,
+      onCreate: ({ editor }) => {
+        try {
+          migrateMathStrings(editor);
+        } catch {
+          // Pasted $...$ stays as text if migration fails; math buttons still work.
+        }
+      },
       onUpdate: ({ editor }) => onChangeRef.current?.(editor.getHTML()),
       onBlur: ({ event }) => {
         if (
@@ -641,6 +673,25 @@ export default function Editor({
         .tiptap [data-youtube] {
           margin: 1rem 0;
         }
+        .tiptap [data-type="inline-math"] {
+          padding: 0 0.25rem;
+          border-radius: 0.25rem;
+          cursor: pointer;
+        }
+        .tiptap [data-type="inline-math"]:hover {
+          background: rgba(59, 130, 246, 0.12);
+        }
+        .tiptap [data-type="block-math"] {
+          margin: 1rem 0;
+          padding: 0.75rem 1rem;
+          border-radius: 0.5rem;
+          background: rgba(125, 125, 125, 0.08);
+          overflow-x: auto;
+          cursor: pointer;
+        }
+        .tiptap .katex-display {
+          margin: 0;
+        }
       `}</style>
       {!readOnly && editor && <EditorBubbleMenu editor={editor} />}
       <EditorContent
@@ -682,6 +733,14 @@ function EditorBubbleMenu({ editor }: { editor: TiptapEditor }) {
       keys: ["meta", "e"],
       onClick: () => editor.chain().focus().toggleCode().run(),
       active: editor.isActive("code"),
+    },
+    {
+      title: "Inline math ($...$)",
+      icon: <span className="font-serif text-xs font-bold italic">fx</span>,
+      keys: ["meta", "m"],
+      onClick: () =>
+        editor.chain().focus().insertInlineMath({ latex: "E = mc^2" }).run(),
+      active: editor.isActive("inlineMath"),
     },
   ];
   return (

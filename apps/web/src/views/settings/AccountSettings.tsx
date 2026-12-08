@@ -8,6 +8,12 @@ import FeedbackModal from "~/components/FeedbackModal";
 import { FontSizeSelector } from "~/components/FontSizeSelector";
 import { LanguageSelector } from "~/components/LanguageSelector";
 import Modal from "~/components/modal";
+import {
+  BoardBackgroundPanel,
+  useAppBackground,
+  useWallpaperScopes,
+  WALLPAPER_SCOPE_OPTIONS,
+} from "~/views/board/components/BoardBackground";
 import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
 import { useModal } from "~/providers/modal";
@@ -18,6 +24,11 @@ import { SettingsRow } from "./components/SettingsRow";
 import UpdateDisplayNameForm from "./components/UpdateDisplayNameForm";
 
 export default function AccountSettings() {
+  const {
+    background: appBackground,
+    setBackground: setAppBackground,
+  } = useAppBackground();
+  const { scopes: wallpaperScopes, toggleScope } = useWallpaperScopes();
   const { modalContentType, openModal, isOpen } = useModal();
   const isCredentialsEnabled =
     env("NEXT_PUBLIC_ALLOW_CREDENTIALS")?.toLowerCase() === "true";
@@ -33,6 +44,37 @@ export default function AccountSettings() {
         <div className="py-3">
           <SettingsRow stacked title={t`Profile picture`}>
             <Avatar userId={data?.id} userImage={data?.image} />
+          </SettingsRow>
+          <SettingsRow
+            stacked
+            title={t`Workspace wallpaper`}
+            description={t`Backdrop for screens outside boards. Tick boards to also use it where a board has no wallpaper of its own.`}
+          >
+            <div className="max-w-sm">
+              <div className="mb-3 flex flex-col gap-2">
+                {WALLPAPER_SCOPE_OPTIONS.map((option) => (
+                  <label
+                    key={option.id}
+                    className="flex cursor-pointer items-center gap-2 text-sm text-light-950 dark:text-dark-950"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={wallpaperScopes.includes(option.id)}
+                      onChange={() => toggleScope(option.id)}
+                      className="h-4 w-4 rounded-sm border-light-500 accent-blue-600"
+                    />
+                    {option.id === "boards"
+                      ? t`Boards`
+                      : t`Other screens`}
+                  </label>
+                ))}
+              </div>
+              <BoardBackgroundPanel
+                background={appBackground}
+                onChange={setAppBackground}
+                scopeNote={t`Stored in this browser only.`}
+              />
+            </div>
           </SettingsRow>
           <SettingsRow stacked title={t`Display name`}>
             <UpdateDisplayNameForm displayName={data?.name ?? ""} />
